@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#271717",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#00504c",
+                    "tertiary-fixed-dim": "#71d7cf",
+                    "border": "#E5E5E5",
+                    "on-background": "#271717",
+                    "surface-container-low": "#fff0ef",
+                    "outline": "#8f6f6e",
+                    "on-primary-fixed-variant": "#92001c",
+                    "secondary": "#984800",
+                    "on-primary-container": "#fffbff",
+                    "on-error": "#ffffff",
+                    "inverse-surface": "#3e2c2b",
+                    "primary": "#b7122a",
+                    "text-secondary": "#6E6E6E",
+                    "surface": "#F8F8F8",
+                    "on-secondary": "#ffffff",
+                    "text-primary": "#1C1C1C",
+                    "on-primary-fixed": "#410007",
+                    "on-error-container": "#93000a",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "secondary-container": "#fd811a",
+                    "surface-container-high": "#ffe1e0",
+                    "surface-variant": "#f9dcda",
+                    "tertiary-container": "#00837c",
+                    "surface-container-highest": "#f9dcda",
+                    "surface-tint": "#bb162c",
+                    "secondary-fixed-dim": "#ffb689",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#5b403f",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#733500",
+                    "on-tertiary-fixed": "#00201e",
+                    "on-secondary-fixed": "#311300",
+                    "error": "#D32F2F",
+                    "surface-container": "#ffe9e8",
+                    "on-tertiary-container": "#f3fffd",
+                    "tertiary": "#006762",
+                    "text-muted": "#9E9E9E",
+                    "tertiary-fixed": "#8ef4eb",
+                    "primary-container": "#db313f",
+                    "primary-dark": "#C81E2A",
+                    "inverse-on-surface": "#ffedeb",
+                    "surface-bright": "#fff8f7",
+                    "background": "#fff8f7",
+                    "surface-dim": "#f0d3d2",
+                    "secondary-fixed": "#ffdbc8",
+                    "on-secondary-container": "#5f2b00",
+                    "primary-fixed": "#ffdad8",
+                    "outline-variant": "#e4bebc",
+                    "success": "#2E7D32",
+                    "inverse-primary": "#ffb3b1",
+                    "warning": "#F5A623",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "16px",
+                    "xxl": "32px",
+                    "md": "12px",
+                    "xl": "24px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "screen-edge": "16px",
+                    "gutter": "12px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "title-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "caption": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .error-shake {
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+        }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+        .bento-card {
+            transition: all 0.3s ease;
+        }
+        .bento-card:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface antialiased min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="bg-surface-container-lowest dark:bg-on-surface border-b border-outline-variant dark:border-outline fixed top-0 w-full z-50 flex items-center px-screen-edge h-14">
+<button class="mr-4 p-2 rounded-full hover:bg-surface-variant transition-colors active:scale-95 duration-100 ease-in-out">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Delivery Partner</h1>
+</header>
+<main class="flex-grow pt-20 pb-24 px-screen-edge max-w-lg mx-auto w-full">
+<!-- Animated Visual Feedback Container -->
+<div class="relative w-full aspect-square max-h-[280px] mb-8 flex items-center justify-center overflow-hidden rounded-xl bg-error-container/20">
+<div class="absolute inset-0 opacity-10">
+
+</div>
+<div class="relative z-10 flex flex-col items-center">
+<div class="bg-error text-on-error rounded-full p-6 error-shake shadow-xl shadow-error/20 mb-4">
+<span class="material-symbols-outlined text-[64px]" style="font-variation-settings: 'FILL' 1;">report</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface-variant">Verification Rejected</h2>
+</div>
+</div>
+<!-- Main Reason Card -->
+<div class="bento-card bg-error-container border border-error/20 p-xl rounded-xl mb-xl shadow-sm">
+<div class="flex items-start gap-md mb-md">
+<span class="material-symbols-outlined text-error mt-1">error</span>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-error-container">Issues identified with your application</span>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">Please upload correct documents as per feedback.</p>
+</div>
+</div>
+<!-- Detailed Feedback Items (Asymmetric Grid/Bento Style) -->
+<div class="grid grid-cols-1 gap-sm">
+<div class="bg-white/60 p-md rounded-lg flex justify-between items-center border border-error/10">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-error">badge</span>
+<span class="font-label-md text-label-md">ID Proof (Front)</span>
+</div>
+<span class="text-caption font-caption bg-error/10 text-error px-2 py-0.5 rounded">Blurry Image</span>
+</div>
+<div class="bg-white/60 p-md rounded-lg flex justify-between items-center border border-error/10">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-error">description</span>
+<span class="font-label-md text-label-md">Address Proof</span>
+</div>
+<span class="text-caption font-caption bg-error/10 text-error px-2 py-0.5 rounded">Expired Document</span>
+</div>
+</div>
+</div>
+<!-- Action Items -->
+<div class="space-y-md">
+<button class="w-full h-12 bg-primary text-on-primary font-title-sm text-title-sm rounded-xl shadow-lg active:scale-[0.98] transition-all hover:bg-primary-dark">
+                Resubmit Application
+            </button>
+<button class="w-full h-12 bg-transparent border-2 border-outline-variant text-on-surface-variant font-title-sm text-title-sm rounded-xl active:scale-[0.98] transition-all hover:bg-surface-variant">
+                Logout
+            </button>
+</div>
+<!-- Support Shortcut -->
+<div class="mt-xxl bg-surface p-xl rounded-xl border border-outline-variant flex items-center justify-between group cursor-pointer hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-md">
+<div class="bg-tertiary-container/10 p-3 rounded-full text-tertiary">
+<span class="material-symbols-outlined">support_agent</span>
+</div>
+<div>
+<h4 class="font-title-sm text-title-sm text-on-surface">Need help?</h4>
+<p class="font-caption text-caption text-text-secondary">Talk to our onboarding team</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface-container-lowest dark:bg-on-surface border-t border-outline-variant dark:border-outline shadow-lg flex justify-around items-center h-16 px-2">
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim bg-primary-fixed dark:bg-primary-fixed-dim/20 rounded-xl px-4 py-1 active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">assignment_ind</span>
+<span class="font-label-md text-label-md">Registration</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Earnings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">support_agent</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for the error icon
+        document.addEventListener('DOMContentLoaded', () => {
+            const shakeElement = document.querySelector('.error-shake');
+            setInterval(() => {
+                shakeElement.classList.remove('error-shake');
+                void shakeElement.offsetWidth; // trigger reflow
+                shakeElement.classList.add('error-shake');
+            }, 5000);
+        });
+    </script>
+</body></html>

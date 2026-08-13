@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>COZY Delivery Partner - Active Delivery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#bb162c",
+                    "on-tertiary-fixed": "#00201e",
+                    "surface-container-highest": "#f9dcda",
+                    "inverse-surface": "#3e2c2b",
+                    "secondary-container": "#fd811a",
+                    "primary-container": "#db313f",
+                    "surface": "#F8F8F8",
+                    "on-secondary-fixed": "#311300",
+                    "on-background": "#271717",
+                    "outline-variant": "#e4bebc",
+                    "error": "#D32F2F",
+                    "background": "#fff8f7",
+                    "inverse-on-surface": "#ffedeb",
+                    "surface-bright": "#fff8f7",
+                    "tertiary-fixed-dim": "#71d7cf",
+                    "tertiary-fixed": "#8ef4eb",
+                    "on-tertiary": "#ffffff",
+                    "warning": "#F5A623",
+                    "tertiary": "#006762",
+                    "primary-dark": "#C81E2A",
+                    "tertiary-container": "#00837c",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "surface-container-high": "#ffe1e0",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#fffbff",
+                    "on-secondary-fixed-variant": "#733500",
+                    "error-container": "#ffdad6",
+                    "primary-fixed": "#ffdad8",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#ffb689",
+                    "on-primary": "#ffffff",
+                    "primary": "#b7122a",
+                    "surface-dim": "#f0d3d2",
+                    "surface-container-low": "#fff0ef",
+                    "on-surface-variant": "#5b403f",
+                    "surface-container": "#ffe9e8",
+                    "on-primary-fixed-variant": "#92001c",
+                    "on-primary-fixed": "#410007",
+                    "text-secondary": "#6E6E6E",
+                    "inverse-primary": "#ffb3b1",
+                    "on-secondary-container": "#5f2b00",
+                    "on-tertiary-container": "#f3fffd",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "secondary-fixed": "#ffdbc8",
+                    "text-primary": "#1C1C1C",
+                    "outline": "#8f6f6e",
+                    "on-tertiary-fixed-variant": "#00504c",
+                    "border": "#E5E5E5",
+                    "on-surface": "#271717",
+                    "text-muted": "#9E9E9E",
+                    "success": "#2E7D32",
+                    "secondary": "#984800",
+                    "surface-variant": "#f9dcda"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "screen-edge": "16px",
+                    "base": "4px",
+                    "xs": "4px",
+                    "xl": "24px",
+                    "gutter": "12px",
+                    "sm": "8px",
+                    "md": "12px",
+                    "lg": "16px",
+                    "xxl": "32px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "title-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "caption": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-md-mobile": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["22px", {"lineHeight": "28px", "fontWeight": "700"}],
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-map-overlay {
+            background: linear-gradient(to top, rgba(248, 248, 248, 1) 0%, rgba(248, 248, 248, 0) 100%);
+        }
+        .pulse {
+            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.5; }
+            50% { transform: scale(1.05); opacity: 0.2; }
+            100% { transform: scale(0.95); opacity: 0.5; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-24">
+<!-- Top App Bar -->
+<header class="bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline w-full top-0 sticky flex items-center justify-between px-screen-edge h-14 w-full z-40">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 duration-100 hover:bg-surface-container-high transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md-mobile text-on-surface">Delivery Details</h1>
+</div>
+<button class="active:scale-95 duration-100 hover:bg-surface-container-high transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed">help</span>
+</button>
+</header>
+<main class="relative">
+<!-- Map Visualization -->
+<div class="h-[397px] w-full relative overflow-hidden bg-surface-container">
+<div class="w-full h-full bg-cover bg-center" data-alt="A detailed digital map illustration of a modern city grid with clean white streets and soft grey buildings. A vibrant red delivery route line curves between points. Minimalist pins mark the current delivery location. The lighting is bright and professional, following a light-mode corporate aesthetic with subtle shadows and high contrast accents." data-location="New York City" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDEfjcK2cGPmyVsFQk4W0B61P7YdgTcxyMchwJu_qBMHvY402bIGTNTe8Uf3vHNo5GSYPw4CXJuNQ33brnDGtYLdnm72WID5iHNq9BDs992s82rP_AlzdpEUWPLYHtY_FPxv_p53FRueQAHpfFaIrjEnacatsdXIpvyizMo2Z0eG_1UqwtpYrZ56BM6QZnm7NbEy0onHWx2qhDydATiQeKAASBY4Apb1Dh5EVMC-njZAbNdDOnBZvJl')"></div>
+<div class="absolute inset-0 bg-map-overlay"></div>
+<!-- Floating Map Markers -->
+<div class="absolute top-1/4 left-1/3 flex flex-col items-center">
+<div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center shadow-lg border-2 border-white pulse">
+<span class="material-symbols-outlined text-white text-sm" style="font-variation-settings: 'FILL' 1;">directions_bike</span>
+</div>
+</div>
+<div class="absolute bottom-1/3 right-1/4 flex flex-col items-center">
+<div class="w-10 h-10 bg-secondary-container rounded-lg flex items-center justify-center shadow-lg border-2 border-white">
+<span class="material-symbols-outlined text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+</div>
+<div class="mt-1 bg-white px-2 py-0.5 rounded shadow-sm">
+<p class="text-caption font-label-md text-primary">Spicy Bistro</p>
+</div>
+</div>
+</div>
+<!-- Delivery Status Content -->
+<div class="px-screen-edge -mt-20 relative z-10">
+<!-- Main Delivery Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-lg border border-outline-variant p-lg space-y-lg">
+<!-- Status Header -->
+<div class="flex justify-between items-start">
+<div>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-primary-container text-on-primary-container mb-2">
+                            ON THE WAY TO RESTAURANT
+                        </span>
+<h2 class="font-headline-lg text-headline-lg-mobile text-on-surface">Order #CD-8832</h2>
+</div>
+<div class="text-right">
+<p class="text-caption text-text-muted font-label-md">EARNINGS</p>
+<p class="font-headline-md text-success text-headline-md-mobile">$5.50</p>
+</div>
+</div>
+<!-- Logistics Progress Bar -->
+<div class="relative pt-2">
+<div class="flex items-center justify-between mb-2">
+<div class="flex flex-col items-center">
+<div class="w-4 h-4 rounded-full bg-primary ring-4 ring-primary-fixed"></div>
+<span class="text-caption font-label-md mt-1">Accept</span>
+</div>
+<div class="h-1 flex-1 bg-primary mx-1 rounded-full"></div>
+<div class="flex flex-col items-center">
+<div class="w-4 h-4 rounded-full bg-primary-container border-2 border-primary"></div>
+<span class="text-caption font-label-md mt-1 text-primary">Pickup</span>
+</div>
+<div class="h-1 flex-1 bg-surface-container-high mx-1 rounded-full"></div>
+<div class="flex flex-col items-center">
+<div class="w-4 h-4 rounded-full bg-surface-container-high"></div>
+<span class="text-caption font-label-md mt-1 text-text-muted">Drop</span>
+</div>
+</div>
+</div>
+<!-- Detail Bento Grid -->
+<div class="grid grid-cols-2 gap-md pt-md border-t border-outline-variant">
+<div class="bg-surface rounded-lg p-md flex items-center gap-3">
+<span class="material-symbols-outlined text-primary bg-primary-fixed p-2 rounded-full">timer</span>
+<div>
+<p class="text-caption text-text-secondary">ETA</p>
+<p class="font-label-md text-on-surface">8 mins</p>
+</div>
+</div>
+<div class="bg-surface rounded-lg p-md flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary bg-tertiary-fixed p-2 rounded-full">distance</span>
+<div>
+<p class="text-caption text-text-secondary">Distance</p>
+<p class="font-label-md text-on-surface">1.2 km</p>
+</div>
+</div>
+</div>
+<!-- Entity Info Section -->
+<div class="space-y-md">
+<!-- Restaurant Info -->
+<div class="flex items-center justify-between p-md border border-outline-variant rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-cover bg-center overflow-hidden border border-outline-variant" data-alt="A high-quality, vibrant photograph of a trendy bistro interior with warm lighting, wood accents, and a focus on spicy culinary dishes. The image is bright, professional, and commercial in quality, emphasizing food delivery readiness and cleanliness. Modern corporate style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAhd52tzelnCQS8tV6fJDXuqTx6gWMBbZtVvnYmpXrknfr0UGFNgOzS82WIuB2p7TCxz3JOIcSIaCYlQmYbiToyzieLyLgIol0Zep_fkE_DeJf3Kg7NyXW2CtN146GbcxeTRTmo5nQoqsxM1F4kLE21V03gB9KuWt6YtQ7xhfrotM0txtqhmxGI6mpFrXxgtwteN6Ea0FsONxR9eidz2N9BUKGdyi6pgYgxNF8_EKZjpuo4_AmXTX8C')"></div>
+<div>
+<p class="text-caption text-text-secondary">Restaurant</p>
+<p class="font-title-sm text-on-surface">Spicy Bistro</p>
+<p class="text-caption text-text-muted">124 Main St, Midtown</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">directions</span>
+</div>
+<!-- Customer Info -->
+<div class="flex items-center justify-between p-md border border-outline-variant rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-tertiary-container flex items-center justify-center text-white font-bold text-headline-md-mobile">JD</div>
+<div>
+<p class="text-caption text-text-secondary">Customer</p>
+<p class="font-title-sm text-on-surface">John Doe</p>
+<p class="text-caption text-text-muted">Apt 4B, 5th Avenue</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-high text-primary hover:bg-primary hover:text-white transition-all active:scale-90">
+<span class="material-symbols-outlined">call</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-high text-primary hover:bg-primary hover:text-white transition-all active:scale-90">
+<span class="material-symbols-outlined">chat</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full h-14 bg-primary text-on-primary font-label-md text-label-md rounded-xl shadow-lg shadow-primary/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                    I'VE ARRIVED AT RESTAURANT
+                </button>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 flex justify-around items-center px-2 py-2 w-full pb-safe bg-surface dark:bg-surface-container-lowest border-t border-outline-variant dark:border-outline shadow-lg z-50">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all active:scale-90 duration-200 px-4 py-1.5 rounded-xl" href="#">
+<span class="material-symbols-outlined mb-0.5">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<!-- Deliveries (Active) -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-1.5 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-0.5" style="font-variation-settings: 'FILL' 1;">directions_bike</span>
+<span class="font-label-md text-label-md">Deliveries</span>
+</a>
+<!-- Earnings -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all active:scale-90 duration-200 px-4 py-1.5 rounded-xl" href="#">
+<span class="material-symbols-outlined mb-0.5">payments</span>
+<span class="font-label-md text-label-md">Earnings</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all active:scale-90 duration-200 px-4 py-1.5 rounded-xl" href="#">
+<span class="material-symbols-outlined mb-0.5">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for the status button
+        const mainButton = document.querySelector('button.bg-primary');
+        mainButton.addEventListener('click', () => {
+            mainButton.classList.add('bg-success');
+            mainButton.innerHTML = `
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                ARRIVED
+            `;
+            setTimeout(() => {
+                alert('Status updated to Arrived. Please wait for the order pick-up.');
+            }, 300);
+        });
+    </script>
+</body></html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Earnings Details - COZY Delivery Partner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#bb162c",
+                        "on-primary-container": "#fffbff",
+                        "error": "#D32F2F",
+                        "surface-variant": "#f9dcda",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#ffdad8",
+                        "surface-dim": "#f0d3d2",
+                        "surface-container-highest": "#f9dcda",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#5f2b00",
+                        "on-primary-fixed-variant": "#92001c",
+                        "outline-variant": "#e4bebc",
+                        "on-tertiary-fixed-variant": "#00504c",
+                        "on-surface-variant": "#5b403f",
+                        "primary-container": "#db313f",
+                        "on-surface": "#271717",
+                        "text-primary": "#1C1C1C",
+                        "success": "#2E7D32",
+                        "surface-container": "#ffe9e8",
+                        "primary-fixed-dim": "#ffb3b1",
+                        "text-secondary": "#6E6E6E",
+                        "tertiary-fixed": "#8ef4eb",
+                        "surface": "#F8F8F8",
+                        "border": "#E5E5E5",
+                        "primary": "#b7122a",
+                        "on-background": "#271717",
+                        "inverse-on-surface": "#ffedeb",
+                        "secondary": "#984800",
+                        "background": "#fff8f7",
+                        "secondary-container": "#fd811a",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#ffe1e0",
+                        "on-secondary": "#ffffff",
+                        "warning": "#F5A623",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#fff8f7",
+                        "primary-dark": "#C81E2A",
+                        "on-tertiary-container": "#f3fffd",
+                        "tertiary-container": "#00837c",
+                        "secondary-fixed": "#ffdbc8",
+                        "on-secondary-fixed-variant": "#733500",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#3e2c2b",
+                        "on-primary-fixed": "#410007",
+                        "text-muted": "#9E9E9E",
+                        "on-secondary-fixed": "#311300",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#ffb689",
+                        "outline": "#8f6f6e",
+                        "on-tertiary-fixed": "#00201e",
+                        "tertiary": "#006762",
+                        "tertiary-fixed-dim": "#71d7cf",
+                        "surface-container-low": "#fff0ef",
+                        "inverse-primary": "#ffb3b1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "xl": "24px",
+                        "sm": "8px",
+                        "lg": "16px",
+                        "md": "12px",
+                        "gutter": "12px",
+                        "screen-edge": "16px",
+                        "base": "4px",
+                        "xxl": "32px"
+                    },
+                    "fontFamily": {
+                        "title-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "caption": ["Inter"]
+                    },
+                    "fontSize": {
+                        "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #FFFFFF;
+            font-family: 'Inter', sans-serif;
+            color: #1C1C1C;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-shadow {
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+        }
+        .bento-card {
+            background: #F8F8F8;
+            border: 1px solid #E5E5E5;
+            border-radius: 1rem;
+            transition: transform 0.2s ease;
+        }
+        .bento-card:active {
+            transform: scale(0.98);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-white min-h-screen pb-24">
+<!-- Top AppBar (from JSON guidance) -->
+<header class="w-full top-0 sticky z-50 bg-white border-b border-border flex justify-between items-center px-screen-edge h-14 w-full">
+<div class="flex items-center gap-4">
+<button class="p-2 -ml-2 rounded-full hover:bg-surface-container-low transition-colors active:scale-95 duration-100">
+<span class="material-symbols-outlined text-on-surface-variant">arrow_back</span>
+</button>
+<div class="flex flex-col">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Earnings Details</h1>
+<span class="font-caption text-caption text-text-secondary">Order #CD-8829</span>
+</div>
+</div>
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors active:scale-95 duration-100">
+<span class="material-symbols-outlined text-on-surface-variant">help_outline</span>
+</button>
+</header>
+<main class="max-w-3xl mx-auto px-screen-edge pt-lg space-y-xl">
+<!-- Route Map Section -->
+<section class="w-full">
+<div class="relative overflow-hidden rounded-xl h-48 md:h-64 border border-border bg-surface-container-low">
+<div class="absolute inset-0 grayscale opacity-40 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+<!-- Map Placeholder -->
+<div class="w-full h-full bg-cover bg-center" data-alt="A clean, high-contrast digital map interface showing a delivery route in a modern city. The map features a soft white and light gray aesthetic with a bold primary red line connecting a restaurant icon to a customer house icon. 3.2 kilometers of distance is visually emphasized with a subtle glow, maintaining a corporate and reliable logistics visual style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBgYhqGSsbUoLfabloVrN02uVndASA7e4YTuTN831HIh4cSvy1mgu82BYL6KDwAZNCbZc87dSK4-5ceZaaa6uzi4n11ZRwtbGvUjPiZELxBQylBppr6CCo_8j2ZZK0ZNCz_1WKufbHDzUD-DHz_L8kNxVFbAIs06ftx_lHkVgkFixvZfFDtnnkP40We0PyuwqwXH_50wNHhy3l4HAotv4qXTncRrUVma6fcxz9g4L-uXm3xrwbf_nLd')">
+</div>
+<!-- Floating Info Badge -->
+<div class="absolute bottom-md left-md bg-white/90 backdrop-blur-md px-md py-sm rounded-lg border border-border shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">distance</span>
+<span class="font-label-md text-label-md">3.2 km Total Distance</span>
+</div>
+</div>
+</section>
+<!-- Order Overview Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="bento-card p-lg flex flex-col justify-between">
+<div>
+<span class="text-primary font-label-md text-label-md uppercase tracking-wider">Pickup</span>
+<h3 class="font-headline-md text-headline-md mt-xs">The COZY Kitchen</h3>
+<p class="font-body-md text-body-md text-text-secondary">Downtown Culinary District</p>
+</div>
+<div class="mt-lg flex items-center gap-2 text-success">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span class="font-label-md text-label-md">Completed at 18:42</span>
+</div>
+</div>
+<div class="bento-card p-lg flex flex-col justify-between">
+<div>
+<span class="text-secondary font-label-md text-label-md uppercase tracking-wider">Dropoff</span>
+<h3 class="font-headline-md text-headline-md mt-xs">Greenwood Heights</h3>
+<p class="font-body-md text-body-md text-text-secondary">Building A, Apt 402</p>
+</div>
+<div class="mt-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-text-muted text-[20px]">person</span>
+<span class="font-label-md text-label-md text-text-secondary">Customer Area Verified</span>
+</div>
+</div>
+</section>
+<!-- Detailed Earnings Breakdown -->
+<section class="space-y-md">
+<div class="flex items-center justify-between px-xs">
+<h2 class="font-title-sm text-title-sm text-on-surface">Payment Breakdown</h2>
+<span class="material-symbols-outlined text-text-muted cursor-pointer hover:text-primary transition-colors">info</span>
+</div>
+<div class="bg-white rounded-xl border border-border overflow-hidden">
+<!-- Base Pay Row -->
+<div class="flex justify-between items-center p-lg border-b border-border hover:bg-surface-container-lowest transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-fixed-dim/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<div>
+<p class="font-label-md text-label-md">Base Pay</p>
+<p class="font-caption text-caption text-text-secondary">Fixed per delivery</p>
+</div>
+</div>
+<span class="font-title-sm text-title-sm">$3.00</span>
+</div>
+<!-- Distance Pay Row -->
+<div class="flex justify-between items-center p-lg border-b border-border hover:bg-surface-container-lowest transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-fixed-dim/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">route</span>
+</div>
+<div>
+<p class="font-label-md text-label-md">Distance Pay</p>
+<p class="font-caption text-caption text-text-secondary">$0.47 per km</p>
+</div>
+</div>
+<span class="font-title-sm text-title-sm">$1.50</span>
+</div>
+<!-- Incentives & Bonus -->
+<div class="flex justify-between items-center p-lg border-b border-border hover:bg-surface-container-lowest transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<div>
+<p class="font-label-md text-label-md">Incentive &amp; Bonus</p>
+<p class="font-caption text-caption text-text-secondary">Peak hour multiplier</p>
+</div>
+</div>
+<span class="font-title-sm text-title-sm text-success">+$0.75</span>
+</div>
+<!-- Tip Row -->
+<div class="flex justify-between items-center p-lg border-b border-border bg-surface-container-low/30 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-success/10 flex items-center justify-center text-success">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">volunteer_activism</span>
+</div>
+<div>
+<p class="font-label-md text-label-md">Customer Tip</p>
+<p class="font-caption text-caption text-text-secondary">100% goes to you</p>
+</div>
+</div>
+<span class="font-title-sm text-title-sm text-success">$2.00</span>
+</div>
+<!-- Deductions Row -->
+<div class="flex justify-between items-center p-lg bg-error-container/10 border-b border-border">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-error/10 flex items-center justify-center text-error">
+<span class="material-symbols-outlined">remove_circle_outline</span>
+</div>
+<div>
+<p class="font-label-md text-label-md">Commission</p>
+<p class="font-caption text-caption text-error">Platform service fee</p>
+</div>
+</div>
+<span class="font-title-sm text-title-sm text-error">-$1.75</span>
+</div>
+</div>
+</section>
+<!-- Trust & Transparency Message -->
+<div class="flex gap-md items-start p-lg bg-surface rounded-xl border border-border">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+<div>
+<p class="font-label-md text-label-md">Verified Transaction</p>
+<p class="font-caption text-caption text-text-secondary">Earnings are calculated based on the official route distance and current peak hour multipliers. If you have questions about this order, please contact support.</p>
+</div>
+</div>
+</main>
+<!-- Bottom Net Earnings Summary Box (The "Anchor") -->
+<div class="fixed bottom-0 left-0 w-full bg-white border-t border-border px-screen-edge py-lg md:py-xl z-50 shadow-[0_-10px_30px_-15px_rgba(0,0,0,0.1)]">
+<div class="max-w-3xl mx-auto flex items-center justify-between">
+<div>
+<p class="font-caption text-caption text-text-secondary uppercase tracking-widest font-bold">Net Earnings</p>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">$5.50</h2>
+</div>
+<button class="bg-primary hover:bg-primary-dark text-white px-xxl py-md rounded-full font-label-md text-label-md transition-all active:scale-95 flex items-center gap-2">
+                Withdraw to Wallet
+                <span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+</button>
+</div>
+</div>
+<!-- Hidden Bottom NavBar for context preservation as per Shared Components -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-16 px-4 bg-background border-t border-border hidden">
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="font-label-md text-label-md">Deliveries</span>
+</div>
+<div class="flex flex-col items-center justify-center text-primary bg-primary-fixed-dim/20 rounded-full px-4 py-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-label-md text-label-md">Earnings</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</div>
+</nav>
+<script>
+        // Micro-interaction for back button
+        document.querySelector('header button').addEventListener('click', () => {
+            window.history.back();
+        });
+
+        // Toggle details (example)
+        const rows = document.querySelectorAll('.bg-white.rounded-xl.border.border-border > div');
+        rows.forEach(row => {
+            row.addEventListener('click', () => {
+                // Potential expansion logic for more details
+            });
+        });
+    </script>
+</body></html>

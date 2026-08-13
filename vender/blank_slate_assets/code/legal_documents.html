@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "text-muted": "#9E9E9E",
+                    "surface-container-highest": "#f9dcda",
+                    "primary": "#b7122a",
+                    "primary-dark": "#C81E2A",
+                    "inverse-on-surface": "#ffedeb",
+                    "secondary": "#984800",
+                    "surface-container-low": "#fff0ef",
+                    "on-tertiary-container": "#f3fffd",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#00504c",
+                    "surface-tint": "#bb162c",
+                    "surface-container-high": "#ffe1e0",
+                    "secondary-fixed": "#ffdbc8",
+                    "secondary-container": "#fd811a",
+                    "on-primary-fixed-variant": "#92001c",
+                    "surface": "#F8F8F8",
+                    "text-primary": "#1C1C1C",
+                    "success": "#2E7D32",
+                    "inverse-surface": "#3e2c2b",
+                    "on-primary-container": "#fffbff",
+                    "background": "#fff8f7",
+                    "on-secondary": "#ffffff",
+                    "warning": "#F5A623",
+                    "tertiary-fixed-dim": "#71d7cf",
+                    "secondary-fixed-dim": "#ffb689",
+                    "on-tertiary": "#ffffff",
+                    "primary-container": "#db313f",
+                    "tertiary": "#006762",
+                    "primary-fixed": "#ffdad8",
+                    "tertiary-fixed": "#8ef4eb",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#8f6f6e",
+                    "on-error-container": "#93000a",
+                    "tertiary-container": "#00837c",
+                    "on-surface-variant": "#5b403f",
+                    "on-surface": "#271717",
+                    "text-secondary": "#6E6E6E",
+                    "on-primary-fixed": "#410007",
+                    "on-background": "#271717",
+                    "on-secondary-fixed-variant": "#733500",
+                    "on-secondary-fixed": "#311300",
+                    "inverse-primary": "#ffb3b1",
+                    "error": "#D32F2F",
+                    "surface-variant": "#f9dcda",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#f0d3d2",
+                    "surface-bright": "#fff8f7",
+                    "border": "#E5E5E5",
+                    "error-container": "#ffdad6",
+                    "surface-container": "#ffe9e8",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "outline-variant": "#e4bebc",
+                    "on-tertiary-fixed": "#00201e",
+                    "on-secondary-container": "#5f2b00"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "24px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "base": "4px",
+                    "screen-edge": "16px",
+                    "gutter": "12px",
+                    "lg": "16px",
+                    "xxl": "32px",
+                    "md": "12px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "title-sm": ["Inter"],
+                    "caption": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-scale:active { transform: scale(0.98); }
+        .progress-bar-glow { box-shadow: 0 0 8px rgba(183, 18, 42, 0.4); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+<!-- Top AppBar (JSON Component Mapping) -->
+<header class="bg-surface dark:bg-on-surface border-b border-outline-variant dark:border-outline docked full-width top-0 flex items-center w-full px-screen-edge h-16 sticky top-0 z-50">
+<button class="mr-4 active:scale-95 transition-transform duration-100">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Restaurant Onboarding</h1>
+</header>
+<main class="flex-grow w-full max-w-2xl mx-auto px-screen-edge py-xl pb-32">
+<!-- Step Indicator -->
+<div class="mb-xxl">
+<div class="flex justify-between items-center mb-sm">
+<span class="font-label-md text-label-md text-primary uppercase tracking-wider">Step 3 of 7</span>
+<span class="font-label-md text-label-md text-text-secondary">42% Complete</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full progress-bar-glow transition-all duration-700 ease-out" style="width: 42.8%;"></div>
+</div>
+</div>
+<section class="mb-xxl">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-sm">Legal Documents</h2>
+<p class="font-body-md text-body-md text-text-secondary mb-xl">Provide your business identification and regulatory certificates to verify your restaurant's authenticity.</p>
+<!-- Form Fields -->
+<div class="space-y-lg">
+<div class="relative">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs ml-1">FSSAI Number</label>
+<input class="w-full h-12 bg-white border border-outline-variant rounded-xl px-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all font-body-md text-body-md" placeholder="14-digit license number" type="text" value="12345678901234"/>
+</div>
+<div class="relative">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs ml-1">GST Number</label>
+<input class="w-full h-12 bg-white border border-outline-variant rounded-xl px-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all font-body-md text-body-md" placeholder="22AAAAA0000A1Z5" type="text"/>
+</div>
+<div class="relative">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs ml-1">PAN <span class="text-text-muted">(Optional)</span></label>
+<input class="w-full h-12 bg-white border border-outline-variant rounded-xl px-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all font-body-md text-body-md" placeholder="ABCDE1234F" type="text"/>
+</div>
+</div>
+</section>
+<!-- Document Upload Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-lg mb-xxl">
+<!-- Upload Card 1: Completed State -->
+<div class="bg-white border border-outline-variant rounded-xl p-lg flex flex-col relative overflow-hidden group">
+<div class="flex items-center justify-between mb-md">
+<div class="bg-surface-container-low p-sm rounded-lg">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+</div>
+<span class="material-symbols-outlined text-success">check_circle</span>
+</div>
+<h3 class="font-title-sm text-title-sm text-on-surface">FSSAI Certificate</h3>
+<p class="font-caption text-caption text-text-secondary mt-1">fssai_cert_2023.pdf • 1.2MB</p>
+<div class="mt-lg pt-md border-t border-surface-container flex justify-between items-center">
+<button class="text-primary font-label-md text-label-md hover:underline">Replace</button>
+<button class="text-text-secondary">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</div>
+<!-- Upload Card 2: Uploading State -->
+<div class="bg-white border border-outline-variant rounded-xl p-lg flex flex-col relative overflow-hidden">
+<div class="flex items-center justify-between mb-md">
+<div class="bg-surface-container-low p-sm rounded-lg">
+<span class="material-symbols-outlined text-primary">description</span>
+</div>
+</div>
+<h3 class="font-title-sm text-title-sm text-on-surface">GST Certificate</h3>
+<div class="mt-md">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-caption text-caption text-text-secondary">Uploading...</span>
+<span class="font-caption text-caption text-primary">75%</span>
+</div>
+<div class="w-full h-1 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 75%;"></div>
+</div>
+</div>
+</div>
+<!-- Upload Card 3: Empty State -->
+<div class="bg-white border-2 border-dashed border-outline-variant rounded-xl p-lg flex flex-col items-center justify-center text-center cursor-pointer hover:bg-surface-container-low transition-colors group">
+<div class="bg-surface-container-high p-md rounded-full mb-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary">upload_file</span>
+</div>
+<h3 class="font-title-sm text-title-sm text-on-surface">Owner ID</h3>
+<p class="font-caption text-caption text-text-muted mt-1">Aadhar, PAN, or Passport</p>
+</div>
+<!-- Upload Card 4: Empty State -->
+<div class="bg-white border-2 border-dashed border-outline-variant rounded-xl p-lg flex flex-col items-center justify-center text-center cursor-pointer hover:bg-surface-container-low transition-colors group">
+<div class="bg-surface-container-high p-md rounded-full mb-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary">store</span>
+</div>
+<h3 class="font-title-sm text-title-sm text-on-surface">Restaurant License</h3>
+<p class="font-caption text-caption text-text-muted mt-1">Local Municipal License</p>
+</div>
+</section>
+<!-- Information Prompt -->
+<div class="bg-surface-container-low rounded-xl p-lg flex gap-md">
+<span class="material-symbols-outlined text-primary">info</span>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Verification usually takes <span class="font-bold">24-48 hours</span> once submitted. Ensure all documents are clear and valid.
+            </p>
+</div>
+</main>
+<!-- Bottom Navigation Shell (JSON Component Mapping) -->
+<footer class="fixed bottom-0 w-full z-50 flex justify-between items-center px-lg py-md mb-safe bg-surface-container-lowest dark:bg-inverse-surface shadow-md rounded-t-xl">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-2 hover:bg-surface-container-low active:scale-98 transition-all duration-200">
+<span class="material-symbols-outlined">save</span>
+<span class="font-label-md text-label-md">Save Progress</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary text-on-primary rounded-full px-8 py-3 shadow-lg active:scale-95 transition-all duration-200 hover:bg-primary-dark">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md uppercase tracking-widest">Continue</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</div>
+</button>
+</footer>
+<!-- Decorative background elements -->
+<div class="fixed top-0 right-0 -z-10 opacity-10">
+<svg fill="none" height="400" viewbox="0 0 400 400" width="400" xmlns="http://www.w3.org/2000/svg">
+<circle cx="350" cy="50" fill="url(#paint0_radial)" r="150"></circle>
+<defs>
+<radialgradient cx="0" cy="0" gradienttransform="translate(350 50) rotate(90) scale(150)" gradientunits="userSpaceOnUse" id="paint0_radial" r="1">
+<stop stop-color="#b7122a"></stop>
+<stop offset="1" stop-color="#b7122a" stop-opacity="0"></stop>
+</radialgradient>
+</defs>
+</svg>
+</div>
+<script>
+        // Micro-interactions for form focus
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.querySelector('label').classList.replace('text-on-surface-variant', 'text-primary');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.querySelector('label').classList.replace('text-primary', 'text-on-surface-variant');
+            });
+        });
+
+        // Simulating upload progress on load for one item
+        window.addEventListener('load', () => {
+            const progressBar = document.querySelector('.w-full.h-1 .bg-primary');
+            if (progressBar) {
+                let progress = 75;
+                const interval = setInterval(() => {
+                    if (progress >= 100) {
+                        clearInterval(interval);
+                        // Swap uploading UI to complete UI
+                    } else {
+                        progress += 0.5;
+                        progressBar.style.width = progress + '%';
+                    }
+                }, 100);
+            }
+        });
+    </script>
+</body></html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Request Details - #CD-8829</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-container": "#fffbff",
+                    "surface-container-low": "#fff0ef",
+                    "primary-container": "#db313f",
+                    "text-muted": "#9E9E9E",
+                    "tertiary-container": "#00837c",
+                    "secondary": "#984800",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed-variant": "#733500",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "on-tertiary-fixed-variant": "#00504c",
+                    "on-primary": "#ffffff",
+                    "on-secondary-container": "#5f2b00",
+                    "surface": "#F8F8F8",
+                    "inverse-primary": "#ffb3b1",
+                    "surface-container-high": "#ffe1e0",
+                    "tertiary": "#006762",
+                    "surface-bright": "#fff8f7",
+                    "on-tertiary-container": "#f3fffd",
+                    "on-background": "#271717",
+                    "inverse-on-surface": "#ffedeb",
+                    "primary-dark": "#C81E2A",
+                    "secondary-fixed-dim": "#ffb689",
+                    "primary": "#b7122a",
+                    "error": "#D32F2F",
+                    "success": "#2E7D32",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#71d7cf",
+                    "on-primary-fixed": "#410007",
+                    "surface-container-highest": "#f9dcda",
+                    "text-primary": "#1C1C1C",
+                    "text-secondary": "#6E6E6E",
+                    "on-surface-variant": "#5b403f",
+                    "on-secondary-fixed": "#311300",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#bb162c",
+                    "surface-dim": "#f0d3d2",
+                    "on-tertiary-fixed": "#00201e",
+                    "inverse-surface": "#3e2c2b",
+                    "on-surface": "#271717",
+                    "outline-variant": "#e4bebc",
+                    "primary-fixed": "#ffdad8",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#ffdbc8",
+                    "secondary-container": "#fd811a",
+                    "surface-container": "#ffe9e8",
+                    "surface-variant": "#f9dcda",
+                    "on-secondary": "#ffffff",
+                    "border": "#E5E5E5",
+                    "warning": "#F5A623",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed": "#8ef4eb",
+                    "outline": "#8f6f6e",
+                    "on-primary-fixed-variant": "#92001c",
+                    "background": "#fff8f7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "24px",
+                    "xxl": "32px",
+                    "md": "12px",
+                    "xs": "4px",
+                    "base": "4px",
+                    "sm": "8px",
+                    "gutter": "12px",
+                    "screen-edge": "16px",
+                    "lg": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "caption": ["Inter"],
+                    "body-md": ["Inter"],
+                    "title-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #FFFFFF; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .order-stepper-line {
+            width: 2px;
+            background: repeating-linear-gradient(to bottom, #E5E5E5 0, #E5E5E5 4px, transparent 4px, transparent 8px);
+        }
+        .glass-header {
+            backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.9);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-background antialiased pb-32">
+<!-- Top AppBar (from JSON blueprint, refined for Task-Focused suppression) -->
+<header class="sticky top-0 z-40 glass-header flex justify-between items-center px-screen-edge py-md w-full border-b border-surface-container">
+<div class="flex items-center gap-md">
+<button class="active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-on-background">Request Details</h1>
+</div>
+<div class="flex items-center gap-sm">
+<span class="bg-primary-container text-on-primary-container text-[10px] font-bold px-sm py-xs rounded-full">NEW REQUEST</span>
+<button class="hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">help_outline</span>
+</button>
+</div>
+</header>
+<main class="max-w-3xl mx-auto">
+<!-- Order ID & Map Preview -->
+<section class="p-screen-edge">
+<div class="flex justify-between items-end mb-md">
+<div>
+<p class="text-text-secondary font-label-md text-label-md uppercase tracking-wider">Order ID</p>
+<h2 class="font-headline-lg text-headline-lg text-on-background">#CD-8829</h2>
+</div>
+<div class="text-right">
+<p class="text-text-secondary font-label-md text-label-md">Distance</p>
+<p class="text-primary font-title-sm text-title-sm">4.8 km</p>
+</div>
+</div>
+<!-- Route Map -->
+<div class="relative w-full h-48 md:h-64 rounded-xl overflow-hidden bg-surface mb-lg shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A detailed digital map interface showing a delivery route between two points in a modern urban city. The map features a clean, high-contrast light mode aesthetic with primary red lines indicating the optimal path. Minimalist UI icons represent the pickup restaurant and the drop-off apartment, surrounded by soft gray street grids and green park spaces. The lighting is bright and professional, suggesting a high-frequency logistics application." data-location="New Delhi, India" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNWi9jAW_ON1lNP5MiVjY2XT_L-zaDSCLBYezef-WzqjZ85BxEHTBfEbF-EB1hn7yAouV-5s2r3DUPLUe6xFah_MNUAFTKARILXn68Rhnshhf2z1Cnl0AFpzM19Jidb33cLRPvOumRicRfE2gQcn0MkZSosSxsZmXybfiEcdBYIZz6yKpAVw5isw3sVedBabPH8uLeeZoLDyN2a9VnJkpVuSLrKQPS1GfBDuiwNDZYcCN2vVS5GsMn"/>
+<div class="absolute inset-0 pointer-events-none border border-black/5 rounded-xl"></div>
+<div class="absolute bottom-sm right-sm bg-surface px-sm py-xs rounded-lg shadow-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px] text-primary">navigation</span>
+<span class="text-[12px] font-bold">12 min drive</span>
+</div>
+</div>
+<!-- Financial Summary Bar -->
+<div class="grid grid-cols-3 gap-md bg-surface-bright border border-surface-container rounded-xl p-md">
+<div class="text-center border-r border-outline-variant">
+<p class="text-[11px] text-text-secondary uppercase">Earnings</p>
+<p class="font-headline-md text-headline-md text-success">₹145.50</p>
+</div>
+<div class="text-center border-r border-outline-variant">
+<p class="text-[11px] text-text-secondary uppercase">Type</p>
+<p class="font-headline-md text-headline-md text-on-background">Prepaid</p>
+</div>
+<div class="text-center">
+<p class="text-[11px] text-text-secondary uppercase">Items</p>
+<p class="font-headline-md text-headline-md text-on-background">03</p>
+</div>
+</div>
+</section>
+<!-- Route Journey -->
+<section class="px-screen-edge py-sm">
+<div class="bg-surface rounded-xl p-lg border border-border/40">
+<!-- Pickup -->
+<div class="flex gap-md">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+</div>
+<div class="order-stepper-line flex-1 my-1 min-h-[40px]"></div>
+</div>
+<div class="flex-1 pb-lg">
+<p class="text-[11px] text-primary font-bold uppercase tracking-widest">Pickup</p>
+<h3 class="font-title-sm text-title-sm text-on-background mb-1">Spice Garden Kitchen</h3>
+<p class="text-text-secondary text-body-md font-body-md leading-tight">4th Block, Koramangala, Opposite PVR Mall, Bangalore</p>
+<div class="mt-sm flex gap-sm">
+<button class="px-md py-xs bg-white border border-border rounded-lg text-caption font-label-md flex items-center gap-xs active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[14px]">call</span> Call Manager
+                            </button>
+</div>
+</div>
+</div>
+<!-- Drop -->
+<div class="flex gap-md">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-tertiary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-[18px]" style="font-variation-settings: 'FILL' 1;">person_pin_circle</span>
+</div>
+</div>
+<div class="flex-1">
+<p class="text-[11px] text-tertiary font-bold uppercase tracking-widest">Drop Off</p>
+<h3 class="font-title-sm text-title-sm text-on-background mb-1">Amit Sharma</h3>
+<p class="text-text-secondary text-body-md font-body-md leading-tight">Flat 402, Skyline Residency, 12th Main Road, HSR Layout</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Order Items -->
+<section class="px-screen-edge py-lg">
+<h4 class="font-title-sm text-title-sm text-on-background mb-md flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant">shopping_basket</span> Order Items
+            </h4>
+<div class="space-y-sm">
+<div class="flex justify-between items-center p-md bg-white border border-border rounded-lg">
+<div class="flex items-center gap-md">
+<span class="w-2 h-2 rounded-sm bg-success"></span>
+<p class="font-body-md text-body-md text-on-background"><span class="font-bold text-primary mr-sm">2x</span> Paneer Tikka</p>
+</div>
+<p class="text-text-muted font-body-md">₹480</p>
+</div>
+<div class="flex justify-between items-center p-md bg-white border border-border rounded-lg">
+<div class="flex items-center gap-md">
+<span class="w-2 h-2 rounded-sm bg-success"></span>
+<p class="font-body-md text-body-md text-on-background"><span class="font-bold text-primary mr-sm">1x</span> Dal Makhani</p>
+</div>
+<p class="text-text-muted font-body-md">₹320</p>
+</div>
+<div class="flex justify-between items-center p-md bg-white border border-border rounded-lg">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-[14px] text-text-muted">add</span>
+<p class="font-body-md text-body-md text-text-secondary">Extra Butter (Added)</p>
+</div>
+<p class="text-text-muted font-body-md">Free</p>
+</div>
+</div>
+</section>
+<!-- Special Instructions -->
+<section class="px-screen-edge pb-lg">
+<div class="bg-surface-container-low border border-primary-container/20 rounded-xl p-md flex gap-md items-start">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">info</span>
+<div>
+<p class="font-label-md text-label-md text-primary font-bold">Special Instructions</p>
+<p class="text-body-md font-body-md text-on-surface-variant italic mt-1">"Deliver at back door and please do not ring the doorbell. Baby is sleeping. Thank you!"</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Action Bar (Transactional Suppression of Nav Shell) -->
+<div class="fixed bottom-0 inset-x-0 p-screen-edge bg-white/95 backdrop-blur-md border-t border-border z-50">
+<div class="max-w-3xl mx-auto flex gap-md">
+<button class="flex-1 h-12 rounded-xl bg-surface-container-highest text-on-surface-variant font-title-sm flex items-center justify-center gap-sm hover:bg-surface-variant transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-[20px]">close</span> Reject
+            </button>
+<button class="flex-[2] h-12 rounded-xl bg-primary text-on-primary font-headline-md flex items-center justify-center gap-sm hover:bg-primary-dark shadow-lg shadow-primary/20 active:scale-95 transition-all duration-150 relative overflow-hidden" id="acceptBtn">
+<div class="hidden absolute inset-0 bg-primary-dark flex items-center justify-center" id="btnLoader">
+<div class="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+</div>
+<span class="material-symbols-outlined text-[24px]">check_circle</span> Accept Delivery
+            </button>
+</div>
+<p class="text-center text-[11px] text-text-muted mt-sm font-medium uppercase tracking-tighter">Action expires in 2:45</p>
+</div>
+<script>
+        document.getElementById('acceptBtn').addEventListener('click', function() {
+            const btn = this;
+            const loader = document.getElementById('btnLoader');
+            
+            loader.classList.remove('hidden');
+            
+            // Simulating acceptance transition
+            setTimeout(() => {
+                btn.innerHTML = '<span class="material-symbols-outlined text-[24px]">celebration</span> Accepted!';
+                btn.classList.replace('bg-primary', 'bg-success');
+                btn.style.boxShadow = '0 10px 15px -3px rgba(46, 125, 50, 0.3)';
+                
+                setTimeout(() => {
+                    alert('Order #CD-8829 assigned successfully. Proceed to pickup.');
+                }, 500);
+            }, 1200);
+        });
+    </script>
+</body></html>

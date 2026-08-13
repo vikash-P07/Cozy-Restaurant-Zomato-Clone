@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Rider Performance - States & Errors</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ffdad6",
+                    "primary": "#b7122a",
+                    "primary-container": "#db313f",
+                    "on-error": "#ffffff",
+                    "on-secondary-container": "#5f2b00",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "primary-dark": "#C81E2A",
+                    "surface-container-highest": "#f9dcda",
+                    "on-primary-fixed": "#410007",
+                    "surface": "#F8F8F8",
+                    "surface-container-low": "#fff0ef",
+                    "on-surface-variant": "#5b403f",
+                    "surface-container-high": "#ffe1e0",
+                    "surface-variant": "#f9dcda",
+                    "tertiary-container": "#00837c",
+                    "border": "#E5E5E5",
+                    "on-tertiary-fixed-variant": "#00504c",
+                    "text-muted": "#9E9E9E",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#f0d3d2",
+                    "on-surface": "#271717",
+                    "on-primary-fixed-variant": "#92001c",
+                    "secondary-fixed-dim": "#ffb689",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#ffedeb",
+                    "on-secondary-fixed-variant": "#733500",
+                    "text-secondary": "#6E6E6E",
+                    "inverse-primary": "#ffb3b1",
+                    "warning": "#F5A623",
+                    "on-tertiary": "#ffffff",
+                    "outline-variant": "#e4bebc",
+                    "surface-bright": "#fff8f7",
+                    "on-tertiary-container": "#f3fffd",
+                    "inverse-surface": "#3e2c2b",
+                    "success": "#2E7D32",
+                    "tertiary-fixed": "#8ef4eb",
+                    "on-secondary-fixed": "#311300",
+                    "on-tertiary-fixed": "#00201e",
+                    "error": "#D32F2F",
+                    "background": "#fff8f7",
+                    "outline": "#8f6f6e",
+                    "secondary-fixed": "#ffdbc8",
+                    "on-background": "#271717",
+                    "tertiary-fixed-dim": "#71d7cf",
+                    "secondary-container": "#fd811a",
+                    "secondary": "#984800",
+                    "surface-container": "#ffe9e8",
+                    "primary-fixed": "#ffdad8",
+                    "text-primary": "#1C1C1C",
+                    "tertiary": "#006762",
+                    "on-primary": "#ffffff",
+                    "surface-tint": "#bb162c",
+                    "on-primary-container": "#fffbff",
+                    "on-error-container": "#93000a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "xxl": "32px",
+                    "screen-edge": "16px",
+                    "xl": "24px",
+                    "xs": "4px",
+                    "base": "4px",
+                    "md": "12px",
+                    "gutter": "12px",
+                    "lg": "16px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "caption": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "title-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: skeleton-loading 1.5s infinite;
+        }
+        @keyframes skeleton-loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .hidden-state { display: none; }
+        .active-state { display: block; }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface min-h-screen pb-20">
+<!-- Top App Bar (From Shared Components) -->
+<header class="w-full sticky top-0 z-50 bg-surface-container-lowest border-b border-border flex items-center justify-between px-screen-edge h-14">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform duration-150 text-primary">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Performance Details</h1>
+</div>
+<div class="flex items-center gap-2">
+<!-- State Switcher for Demo Purposes -->
+<select class="bg-surface-container border-none text-caption font-label-md rounded-lg py-1 px-2 outline-none focus:ring-2 focus:ring-primary/20" id="state-switcher">
+<option value="empty">Empty State</option>
+<option value="loading">Loading State</option>
+<option value="error">Error State</option>
+</select>
+<button class="active:scale-95 transition-transform duration-150 text-primary">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</header>
+<main class="max-w-md mx-auto px-screen-edge py-xl min-h-[calc(100vh-120px)] flex flex-col" id="content-canvas">
+<!-- STATE 1: EMPTY -->
+<section class="active-state space-y-xxl" id="state-empty">
+<!-- Achievement Section Empty -->
+<div class="flex flex-col items-center justify-center text-center py-xl">
+<div class="w-48 h-48 mb-lg flex items-center justify-center">
+<img alt="Achievement Trophy" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCH7t5BmcBXslSfiV8TwzYsmhtIOvWPRchci4jIJfKsTsrjSSfwxohIpWHK5AiHPcwCIhOSIf_suG4_tgO5NCvq6SzSWRp5p1rAIUSDPVnsZg6RoXXKBenznZEBwBDJzYs-s63dnmfWYvsWMldlBDLyRVzr4fD7m_C-ENbwW1iJNQPZJw3fNUovnuGr24RP2zwY3MLAX5-jr1ahHMrIYOiPOU_KujYMrbJtrVP_guDw692pUTtne8Ni"/>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-sm">No Achievements Yet</h2>
+<p class="font-body-md text-text-secondary max-w-[280px]">
+                    Complete more deliveries and maintain a high rating to unlock special performance badges.
+                </p>
+<button class="mt-xl bg-primary text-on-primary font-label-md text-label-md px-xl py-md rounded-xl active:scale-95 transition-all shadow-md">
+                    View Guidelines
+                </button>
+</div>
+<div class="h-[1px] bg-border w-full"></div>
+<!-- Reviews Section Empty -->
+<div class="flex flex-col items-center justify-center text-center py-xl bg-surface-container-lowest rounded-xxl p-lg border border-border/50">
+<div class="w-16 h-16 bg-surface-container rounded-full flex items-center justify-center mb-md text-primary/40">
+<span class="material-symbols-outlined text-[40px]">rate_review</span>
+</div>
+<h3 class="font-title-sm text-title-sm text-on-surface mb-xs">No Reviews Yet</h3>
+<p class="font-caption text-text-muted">
+                    When customers leave feedback on your deliveries, they will appear here.
+                </p>
+</div>
+</section>
+<!-- STATE 2: LOADING -->
+<section class="hidden-state space-y-xl" id="state-loading">
+<!-- Hero Chart Skeleton -->
+<div class="bg-surface-container-lowest p-lg rounded-xxl border border-border space-y-md">
+<div class="flex justify-between items-end h-40 gap-xs">
+<div class="skeleton w-full h-24 rounded-t-lg"></div>
+<div class="skeleton w-full h-32 rounded-t-lg"></div>
+<div class="skeleton w-full h-16 rounded-t-lg"></div>
+<div class="skeleton w-full h-28 rounded-t-lg"></div>
+<div class="skeleton w-full h-36 rounded-t-lg"></div>
+<div class="skeleton w-full h-20 rounded-t-lg"></div>
+<div class="skeleton w-full h-32 rounded-t-lg"></div>
+</div>
+<div class="flex justify-between px-2">
+<div class="skeleton w-8 h-3 rounded-full"></div>
+<div class="skeleton w-8 h-3 rounded-full"></div>
+<div class="skeleton w-8 h-3 rounded-full"></div>
+<div class="skeleton w-8 h-3 rounded-full"></div>
+</div>
+</div>
+<!-- Performance Metric Skeletons -->
+<div class="grid grid-cols-2 gap-md">
+<div class="bg-surface-container-lowest p-md rounded-xl border border-border space-y-sm">
+<div class="skeleton w-10 h-10 rounded-lg"></div>
+<div class="skeleton w-2/3 h-4 rounded-full"></div>
+<div class="skeleton w-1/3 h-6 rounded-full"></div>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-xl border border-border space-y-sm">
+<div class="skeleton w-10 h-10 rounded-lg"></div>
+<div class="skeleton w-2/3 h-4 rounded-full"></div>
+<div class="skeleton w-1/3 h-6 rounded-full"></div>
+</div>
+</div>
+<!-- List Card Skeletons -->
+<div class="space-y-md">
+<div class="skeleton w-24 h-5 rounded-full mb-md"></div>
+<div class="bg-surface-container-lowest p-md rounded-xl border border-border flex gap-md">
+<div class="skeleton w-16 h-16 rounded-lg shrink-0"></div>
+<div class="flex-1 space-y-xs py-1">
+<div class="skeleton w-3/4 h-4 rounded-full"></div>
+<div class="skeleton w-1/2 h-3 rounded-full"></div>
+<div class="skeleton w-1/4 h-3 rounded-full"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-xl border border-border flex gap-md">
+<div class="skeleton w-16 h-16 rounded-lg shrink-0"></div>
+<div class="flex-1 space-y-xs py-1">
+<div class="skeleton w-3/4 h-4 rounded-full"></div>
+<div class="skeleton w-1/2 h-3 rounded-full"></div>
+<div class="skeleton w-1/4 h-3 rounded-full"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- STATE 3: ERROR -->
+<section class="hidden-state flex-1 flex flex-col items-center justify-center text-center p-xl" id="state-error">
+<div class="w-24 h-24 bg-error-container rounded-full flex items-center justify-center mb-xl text-error">
+<span class="material-symbols-outlined text-[48px]">warning</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-sm">Something went wrong</h2>
+<p class="font-body-md text-text-secondary mb-xxl max-w-[300px]">
+                We couldn't load your performance data. This might be due to a poor connection or a temporary server issue.
+            </p>
+<div class="w-full max-w-[240px] space-y-md">
+<button class="w-full text-on-primary font-label-md text-label-md h-12 rounded-xl shadow-md active:scale-95 transition-all flex items-center justify-center gap-2" style="background-color: #E23744">
+<span class="material-symbols-outlined">refresh</span>
+                    Retry
+                </button>
+<button class="w-full text-primary border border-primary font-label-md text-label-md h-12 rounded-xl hover:bg-surface-container transition-colors">
+                    Check Connection
+                </button>
+</div>
+<p class="mt-xxl font-caption text-text-muted">Error Code: ERR_CONNECTION_TIMEOUT</p>
+</section>
+</main>
+<!-- Bottom Navigation (From Shared Components) -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface-container-lowest shadow-lg border-t border-border flex justify-around items-center h-16 px-4 pb-safe">
+<div class="flex flex-col items-center justify-center text-text-secondary">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-text-secondary">
+<span class="material-symbols-outlined">pedal_bike</span>
+<span class="font-label-md text-label-md">Deliveries</span>
+</div>
+<div class="flex flex-col items-center justify-center text-primary font-bold">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-label-md text-label-md">Earnings</span>
+</div>
+<div class="flex flex-col items-center justify-center text-text-secondary">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</div>
+</nav>
+<script>
+        document.getElementById('state-switcher').addEventListener('change', (e) => {
+            const val = e.target.value;
+            const states = ['empty', 'loading', 'error'];
+            
+            states.forEach(state => {
+                const el = document.getElementById(`state-${state}`);
+                if (state === val) {
+                    el.classList.remove('hidden-state');
+                    el.classList.add('active-state');
+                } else {
+                    el.classList.add('hidden-state');
+                    el.classList.remove('active-state');
+                }
+            });
+        });
+
+        // Micro-interaction for the retry button
+        const retryBtn = document.querySelector('#state-error button');
+        retryBtn.addEventListener('click', () => {
+            const icon = retryBtn.querySelector('.material-symbols-outlined');
+            icon.classList.add('animate-spin');
+            setTimeout(() => {
+                icon.classList.remove('animate-spin');
+                document.getElementById('state-switcher').value = 'loading';
+                document.getElementById('state-switcher').dispatchEvent(new Event('change'));
+                
+                // Transition back to empty state after 2s of loading
+                setTimeout(() => {
+                    document.getElementById('state-switcher').value = 'empty';
+                    document.getElementById('state-switcher').dispatchEvent(new Event('change'));
+                }, 2000);
+            }, 800);
+        });
+    </script>
+</body></html>

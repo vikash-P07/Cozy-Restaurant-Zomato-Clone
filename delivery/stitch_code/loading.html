@@ -1,0 +1,237 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>COZY Delivery - Initializing</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#ffffff",
+                    "tertiary": "#006762",
+                    "on-primary-fixed-variant": "#92001c",
+                    "primary-dark": "#C81E2A",
+                    "text-secondary": "#6E6E6E",
+                    "secondary": "#984800",
+                    "primary-fixed": "#ffdad8",
+                    "surface-bright": "#fff8f7",
+                    "background": "#fff8f7",
+                    "surface-container-low": "#fff0ef",
+                    "tertiary-container": "#00837c",
+                    "on-background": "#271717",
+                    "tertiary-fixed": "#8ef4eb",
+                    "surface-container-highest": "#f9dcda",
+                    "primary": "#b7122a",
+                    "on-tertiary-fixed-variant": "#00504c",
+                    "surface-container": "#ffe9e8",
+                    "error": "#D32F2F",
+                    "error-container": "#ffdad6",
+                    "on-primary-container": "#fffbff",
+                    "secondary-fixed": "#ffdbc8",
+                    "outline-variant": "#e4bebc",
+                    "on-tertiary-fixed": "#00201e",
+                    "on-secondary-container": "#5f2b00",
+                    "warning": "#F5A623",
+                    "surface": "#F8F8F8",
+                    "on-secondary-fixed": "#311300",
+                    "on-secondary-fixed-variant": "#733500",
+                    "on-primary-fixed": "#410007",
+                    "text-muted": "#9E9E9E",
+                    "on-surface-variant": "#5b403f",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "surface-container-high": "#ffe1e0",
+                    "text-primary": "#1C1C1C",
+                    "success": "#2E7D32",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed-dim": "#71d7cf",
+                    "outline": "#8f6f6e",
+                    "secondary-container": "#fd811a",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-tint": "#bb162c",
+                    "inverse-on-surface": "#ffedeb",
+                    "inverse-surface": "#3e2c2b",
+                    "on-surface": "#271717",
+                    "surface-dim": "#f0d3d2",
+                    "on-error": "#ffffff",
+                    "on-tertiary-container": "#f3fffd",
+                    "primary-container": "#db313f",
+                    "surface-variant": "#f9dcda",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed-dim": "#ffb689",
+                    "border": "#E5E5E5",
+                    "inverse-primary": "#ffb3b1"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "screen-edge": "16px",
+                    "xs": "4px",
+                    "xxl": "32px",
+                    "xl": "24px",
+                    "md": "12px",
+                    "lg": "16px",
+                    "gutter": "12px",
+                    "base": "4px",
+                    "sm": "8px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "title-sm": ["Inter"],
+                    "caption": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        @keyframes spin-slow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes dash {
+            0% { stroke-dasharray: 1, 150; stroke-dashoffset: 0; }
+            50% { stroke-dasharray: 90, 150; stroke-dashoffset: -35; }
+            100% { stroke-dasharray: 90, 150; stroke-dashoffset: -124; }
+        }
+        .animate-dash {
+            animation: dash 1.5s ease-in-out infinite;
+        }
+        .animate-spin-slow {
+            animation: spin-slow 2s linear infinite;
+        }
+        .fade-in-out {
+            transition: opacity 0.5s ease-in-out;
+        }
+        .background-blob {
+            filter: blur(80px);
+            opacity: 0.15;
+            z-index: -1;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-lowest flex items-center justify-center min-h-screen overflow-hidden">
+<!-- Atmospheric Subtle Background Elements -->
+<div class="absolute inset-0 overflow-hidden pointer-events-none">
+<div class="background-blob absolute -top-24 -left-24 w-96 h-96 bg-primary rounded-full"></div>
+<div class="background-blob absolute top-1/2 -right-24 w-64 h-64 bg-secondary rounded-full transform -translate-y-1/2"></div>
+</div>
+<!-- Main Content Canvas -->
+<main class="relative flex flex-col items-center justify-center w-full max-w-md px-screen-edge text-center" style="transition: transform 0.4s ease-in, opacity 0.4s ease-in; transform: scale(0.95); opacity: 0;">
+<!-- Brand Identity Container -->
+<div class="mb-xxl opacity-0 animate-[fadeIn_0.8s_ease-out_forwards]">
+<h1 class="font-headline-lg text-headline-lg-mobile text-primary mb-xs tracking-tight font-bold">COZY Delivery</h1>
+<p class="font-label-md text-label-md text-on-surface-variant tracking-widest uppercase">Premium Logistics</p>
+</div>
+<!-- Central Circular Progress Indicator -->
+<div class="relative w-24 h-24 mb-xl">
+<!-- Background Ring -->
+<svg class="absolute inset-0 w-full h-full transform -rotate-90" viewBox="0 0 50 50">
+<circle class="text-surface-container-high" cx="25" cy="25" fill="none" r="20" stroke="currentColor" stroke-width="4"></circle>
+</svg>
+<!-- Active Loader -->
+<svg class="absolute inset-0 w-full h-full transform -rotate-90 animate-spin-slow" viewBox="0 0 50 50">
+<circle class="animate-dash" cx="25" cy="25" fill="none" r="20" stroke="#b7122a" stroke-linecap="round" stroke-width="4"></circle>
+</svg>
+</div>
+<!-- Rotating Status Text Container -->
+<div class="h-8 flex items-center justify-center">
+<span class="font-body-md text-body-md text-on-surface-variant opacity-0 transition-opacity duration-500" id="status-text" style="opacity: 1;">Welcome to COZY</span>
+</div>
+<!-- Subtle Progress Tracking -->
+<div class="mt-xxl w-full max-w-[200px] bg-surface-container-high h-1 rounded-full overflow-hidden">
+<div class="h-full bg-primary transition-all duration-300 ease-out" id="linear-progress" style="width: 100%;"></div>
+</div>
+</main>
+<!-- Task suppression of NavBar/FAB as per Shell Visibility Rules (Transactional/Loading state) -->
+<script>
+        const statusTextElement = document.getElementById('status-text');
+        const progressBar = document.getElementById('linear-progress');
+        
+        const messages = [
+            'Checking App Configuration...',
+            'Checking Internet Connection...',
+            'Loading Assets...',
+            'Initializing Services...',
+            'Finalizing Handshake...'
+        ];
+
+        let currentIndex = 0;
+        let progress = 5;
+
+        function updateStatus() {
+            // Fade out
+            statusTextElement.style.opacity = '0';
+            
+            setTimeout(() => {
+                // Change text
+                statusTextElement.textContent = messages[currentIndex];
+                // Fade in
+                statusTextElement.style.opacity = '1';
+                
+                // Update progress bar
+                progress += (100 / messages.length);
+                if (progress > 100) progress = 98;
+                progressBar.style.width = `${progress}%`;
+
+                // Increment index
+                currentIndex = (currentIndex + 1) % messages.length;
+            }, 500);
+        }
+
+        // Initial trigger
+        setTimeout(() => {
+            statusTextElement.style.opacity = '1';
+        }, 100);
+
+        // Interval for rotation
+        const interval = setInterval(updateStatus, 2500);
+
+        // Simulate interaction / redirect after "loading"
+        // In a real app, this would be tied to actual initialization promises
+        setTimeout(() => {
+            clearInterval(interval);
+            progressBar.style.width = '100%';
+            statusTextElement.textContent = 'Welcome to COZY';
+            
+            // Subtle scale feedback before "transition"
+            document.querySelector('main').style.transition = 'transform 0.4s ease-in, opacity 0.4s ease-in';
+            document.querySelector('main').style.transform = 'scale(0.95)';
+            document.querySelector('main').style.opacity = '0';
+        }, 12000);
+    </script>
+<!-- Custom Micro-animations -->
+<style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+
+
+</body></html>

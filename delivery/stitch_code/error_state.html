@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .error-shake {
+            animation: shake 0.82s cubic-bezier(.36,.07,.19,.97) both;
+        }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+        .bounce-subtle {
+            animation: bounce-subtle 3s infinite ease-in-out;
+        }
+        @keyframes bounce-subtle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-tint": "#bb162c",
+                      "on-tertiary-fixed": "#00201e",
+                      "surface-container-highest": "#f9dcda",
+                      "inverse-surface": "#3e2c2b",
+                      "secondary-container": "#fd811a",
+                      "primary-container": "#db313f",
+                      "surface": "#F8F8F8",
+                      "on-secondary-fixed": "#311300",
+                      "on-background": "#271717",
+                      "outline-variant": "#e4bebc",
+                      "error": "#D32F2F",
+                      "background": "#fff8f7",
+                      "inverse-on-surface": "#ffedeb",
+                      "surface-bright": "#fff8f7",
+                      "tertiary-fixed-dim": "#71d7cf",
+                      "tertiary-fixed": "#8ef4eb",
+                      "on-tertiary": "#ffffff",
+                      "warning": "#F5A623",
+                      "tertiary": "#006762",
+                      "primary-dark": "#C81E2A",
+                      "tertiary-container": "#00837c",
+                      "on-secondary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "surface-container-high": "#ffe1e0",
+                      "on-error-container": "#93000a",
+                      "on-primary-container": "#fffbff",
+                      "on-secondary-fixed-variant": "#733500",
+                      "error-container": "#ffdad6",
+                      "primary-fixed": "#ffdad8",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed-dim": "#ffb689",
+                      "on-primary": "#ffffff",
+                      "primary": "#b7122a",
+                      "surface-dim": "#f0d3d2",
+                      "surface-container-low": "#fff0ef",
+                      "on-surface-variant": "#5b403f",
+                      "surface-container": "#ffe9e8",
+                      "on-primary-fixed-variant": "#92001c",
+                      "on-primary-fixed": "#410007",
+                      "text-secondary": "#6E6E6E",
+                      "inverse-primary": "#ffb3b1",
+                      "on-secondary-container": "#5f2b00",
+                      "on-tertiary-container": "#f3fffd",
+                      "primary-fixed-dim": "#ffb3b1",
+                      "secondary-fixed": "#ffdbc8",
+                      "text-primary": "#1C1C1C",
+                      "outline": "#8f6f6e",
+                      "on-tertiary-fixed-variant": "#00504c",
+                      "border": "#E5E5E5",
+                      "on-surface": "#271717",
+                      "text-muted": "#9E9E9E",
+                      "success": "#2E7D32",
+                      "secondary": "#984800",
+                      "surface-variant": "#f9dcda"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "screen-edge": "16px",
+                      "base": "4px",
+                      "xs": "4px",
+                      "xl": "24px",
+                      "gutter": "12px",
+                      "sm": "8px",
+                      "md": "12px",
+                      "lg": "16px",
+                      "xxl": "32px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "title-sm": ["Inter"],
+                      "body-md": ["Inter"],
+                      "caption": ["Inter"],
+                      "label-md": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "headline-lg-mobile": ["22px", {"lineHeight": "28px", "fontWeight": "700"}],
+                      "headline-md-mobile": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+<!-- Top App Bar -->
+<header class="w-full top-0 sticky border-b border-outline-variant bg-surface flex items-center justify-between px-screen-edge h-14 w-full z-40">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 duration-100 hover:bg-surface-container-high transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined text-primary" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-md-mobile text-headline-md-mobile text-primary">Delivery Details</h1>
+</div>
+<button class="active:scale-95 duration-100 hover:bg-surface-container-high transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined text-primary" data-icon="help">help</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col items-center justify-center px-screen-edge py-xxl text-center">
+<!-- Error Illustration Container -->
+<div class="relative w-full max-w-xs mb-xxl bounce-subtle">
+<!-- Decorative circle backgrounds -->
+<div class="absolute inset-0 bg-primary-fixed opacity-20 rounded-full scale-110 blur-xl"></div>
+<div class="relative z-10 flex flex-col items-center">
+<!-- Illustration using img with complex alt prompt -->
+<div class="w-64 h-64 flex items-center justify-center">
+<img class="w-full h-full object-contain drop-shadow-xl" data-alt="A high-quality 3D minimalist illustration of a stylized delivery driver bike appearing stuck in a fragmented digital glitch. The background is a clean, bright white studio setting with soft ambient shadows. The color scheme features bold primary red accents and soft muted oranges against the white background. The character looks slightly confused but friendly, symbolizing a temporary technical connection error in a modern delivery app interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAV-mVn5tTI9hfM7x44x5fGoZZabe2sHKU2ZiaGM4mnl3kBFA50_sszf0MHH-v07Ro3LZTabMiCGoDBBczRzGQLZaDyXoH6hO0TT6vsYdMmuthqgp6W74f0T0NGMYfXYUZ6DJeLKmqYXp91oyyFevRiES2il3HP__Ff5q1f9QH9AXDRh4iFSXA7hqo7vFUU1K3NZWVYZmuyPmWau6CAkSrtPEEZ_eQ_uQnIZsslB4FITrXX84u8h2nV"/>
+</div>
+<!-- Floating Icons to add depth -->
+<div class="absolute -top-4 -right-4 bg-white p-3 rounded-xl shadow-lg border border-outline-variant rotate-12">
+<span class="material-symbols-outlined text-error text-3xl" data-icon="wifi_off">wifi_off</span>
+</div>
+<div class="absolute -bottom-2 -left-6 bg-white p-2 rounded-lg shadow-md border border-outline-variant -rotate-12">
+<span class="material-symbols-outlined text-warning text-2xl" data-icon="sync_problem">sync_problem</span>
+</div>
+</div>
+</div>
+<!-- Messaging -->
+<div class="space-y-md max-w-sm">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Something went wrong</h2>
+<p class="font-body-md text-body-md text-on-surface-variant px-lg">
+                We're having trouble connecting to our servers. Please check your internet connection and try again.
+            </p>
+</div>
+<!-- Action Area -->
+<div class="mt-xxl w-full max-w-xs space-y-lg">
+<button class="w-full h-[48px] bg-primary text-on-primary rounded-xl font-label-md text-label-md flex items-center justify-center gap-2 active:scale-95 transition-transform duration-200 shadow-md" id="retry-button">
+<span class="material-symbols-outlined" data-icon="refresh">refresh</span>
+                Retry
+            </button>
+<button class="w-full font-label-md text-label-md text-primary py-2 hover:bg-surface-container-high transition-colors rounded-lg">
+                Go to Home
+            </button>
+</div>
+<!-- Diagnostics/Technical Info (Subtle) -->
+<div class="mt-xl">
+<p class="font-caption text-caption text-text-muted">Error Code: CONN_TIMEOUT_092</p>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 flex justify-around items-center px-2 py-2 w-full pb-safe border-t border-outline-variant bg-surface shadow-lg z-50">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all px-4 py-1.5 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<!-- Deliveries (Active State Logic: Intent mapping) -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-1.5 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="directions_bike" data-weight="fill" style="font-variation-settings: 'FILL' 1;">directions_bike</span>
+<span class="font-label-md text-label-md">Deliveries</span>
+</a>
+<!-- Earnings -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all px-4 py-1.5 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-md text-label-md">Earnings</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all px-4 py-1.5 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<!-- Micro-interactions Script -->
+<script>
+        const retryBtn = document.getElementById('retry-button');
+        
+        retryBtn.addEventListener('click', () => {
+            // Visual feedback for retry
+            const icon = retryBtn.querySelector('.material-symbols-outlined');
+            icon.classList.add('animate-spin');
+            retryBtn.classList.add('opacity-80');
+            retryBtn.disabled = true;
+            
+            // Simulate a network check
+            setTimeout(() => {
+                icon.classList.remove('animate-spin');
+                retryBtn.classList.remove('opacity-80');
+                retryBtn.disabled = false;
+                
+                // Add a small shake to show it still failed
+                const main = document.querySelector('main');
+                main.classList.add('error-shake');
+                setTimeout(() => main.classList.remove('error-shake'), 820);
+            }, 1500);
+        });
+
+        // Handle Safe Area for mobile browsers
+        const setSafeArea = () => {
+            const pbSafe = document.querySelector('.pb-safe');
+            const safeBottom = getComputedStyle(document.documentElement).getPropertyValue('--safe-area-inset-bottom') || '0px';
+            if (pbSafe) pbSafe.style.paddingBottom = `calc(0.5rem + ${safeBottom})`;
+        };
+        window.addEventListener('load', setSafeArea);
+    </script>
+</body></html>

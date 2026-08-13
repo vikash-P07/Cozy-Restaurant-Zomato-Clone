@@ -1,0 +1,128 @@
+{
+  "designSystem": {
+    "displayName": "COZY Restaurant Partner",
+    "styleGuidelines": "## Brand & Style\nThe brand personality is professional and premium, specifically tailored for restaurant partners who require a high-utility yet sophisticated tool. The design system follows a **Corporate / Modern** style, heavily influenced by **Material Design 3 (MD3)** principles. \n\nThe aesthetic focuses on clarity, efficiency, and a welcoming warmth. By utilizing a \"minimal-plus\" approach, the interface remains uncluttered while using distinctive brand pops and soft elevation to guide the user through operational workflows. The goal is to evoke a sense of reliability and modern craftsmanship.\n\n## Layout & Spacing\nThe layout is based on an **8px base grid**, ensuring consistent alignment across all components. \n\n- **Grid Model:** A 12-column fluid grid is used for desktop/tablet views, while a 4-column grid is used for mobile devices.\n- **Margins & Gutters:** Mobile screens utilize 16px side margins. Gutters between cards and list items are consistently set to 16px to maintain airiness.\n- **Rhythm:** Vertical rhythm is strictly enforced in 8px increments to ensure the UI feels structured and intentional.\n\n## Elevation & Depth\nIn line with Material Design 3, this system uses **Tonal Layers** as the primary method for indicating depth. \n\n- **Surface Levels:** The base app background is Level 0. Cards and primary interaction areas sit on Level 1 (White surface with a soft, diffused shadow).\n- **Shadows:** Shadows are highly diffused and low-opacity, using a subtle tint of the text-primary color to prevent a \"dirty\" look.\n- **Interactions:** Upon hover or press, elements may increase their tonal prominence or use a subtle secondary-color overlay to indicate state changes.\n\n## Components\n- **Buttons:** Primary buttons use the brand orange with white text. They feature a 12px corner radius and a medium-weight label.\n- **Input Fields:** Text fields use a solid white surface with a subtle 1px border in a light-neutral shade. On focus, the border transitions to the primary color.\n- **Cards:** Used for order items and statistics. They feature a 16px corner radius and a soft elevation (Level 1).\n- **Chips / Badges:** Success states (e.g., \"Order Completed\") use the accent-green with a light-green background for high legibility without visual fatigue.\n- **Lists:** High-density list items for order management should use 16px padding and clear dividers using the secondary color.\n- **Icons:** Use Lucide or Material Symbols with a \"Rounded\" style. Stroke weights should remain consistent at 2px for clarity.",
+    "theme": {
+      "bodyFont": "INTER",
+      "bodyFontFamily": "Inter",
+      "colorMode": "LIGHT",
+      "colorVariant": "FIDELITY",
+      "customColor": "#ff6b35",
+      "designMd": "---\nname: COZY Restaurant Partner\ncolors:\n  surface: '#FFFFFF'\n  surface-dim: '#eed5cd'\n  surface-bright: '#fff8f6'\n  surface-container-lowest: '#ffffff'\n  surface-container-low: '#fff1ed'\n  surface-container: '#ffe9e3'\n  surface-container-high: '#fde3db'\n  surface-container-highest: '#f7ddd5'\n  on-surface: '#261814'\n  on-surface-variant: '#594139'\n  inverse-surface: '#3c2d28'\n  inverse-on-surface: '#ffede8'\n  outline: '#8d7168'\n  outline-variant: '#e1bfb5'\n  surface-tint: '#ab3500'\n  primary: '#ab3500'\n  on-primary: '#ffffff'\n  primary-container: '#ff6b35'\n  on-primary-container: '#5f1900'\n  inverse-primary: '#ffb59d'\n  secondary: '#645d59'\n  on-secondary: '#ffffff'\n  secondary-container: '#ebe0dc'\n  on-secondary-container: '#6a635f'\n  tertiary: '#00677e'\n  on-tertiary: '#ffffff'\n  tertiary-container: '#00a7cb'\n  on-tertiary-container: '#003744'\n  error: '#ba1a1a'\n  on-error: '#ffffff'\n  error-container: '#ffdad6'\n  on-error-container: '#93000a'\n  primary-fixed: '#ffdbd0'\n  primary-fixed-dim: '#ffb59d'\n  on-primary-fixed: '#390c00'\n  on-primary-fixed-variant: '#832600'\n  secondary-fixed: '#ebe0dc'\n  secondary-fixed-dim: '#cec5c0'\n  on-secondary-fixed: '#1f1b18'\n  on-secondary-fixed-variant: '#4c4542'\n  tertiary-fixed: '#b5ebff'\n  tertiary-fixed-dim: '#59d5fb'\n  on-tertiary-fixed: '#001f28'\n  on-tertiary-fixed-variant: '#004e60'\n  background: '#fff8f6'\n  on-background: '#261814'\n  surface-variant: '#f7ddd5'\n  accent-success: '#16A34A'\n  background-app: '#F8FAFC'\n  text-primary: '#0F172A'\n  text-secondary: '#475569'\ntypography:\n  display-lg:\n    fontFamily: Inter\n    fontSize: 32px\n    fontWeight: '700'\n    lineHeight: 40px\n    letterSpacing: -0.02em\n  headline-md:\n    fontFamily: Inter\n    fontSize: 24px\n    fontWeight: '600'\n    lineHeight: 32px\n  title-lg:\n    fontFamily: Inter\n    fontSize: 20px\n    fontWeight: '600'\n    lineHeight: 28px\n  body-md:\n    fontFamily: Inter\n    fontSize: 16px\n    fontWeight: '400'\n    lineHeight: 24px\n  label-md:\n    fontFamily: Inter\n    fontSize: 14px\n    fontWeight: '500'\n    lineHeight: 20px\n  label-sm:\n    fontFamily: Inter\n    fontSize: 12px\n    fontWeight: '500'\n    lineHeight: 16px\nrounded:\n  sm: 0.25rem\n  DEFAULT: 0.5rem\n  md: 0.75rem\n  lg: 1rem\n  xl: 1.5rem\n  full: 9999px\nspacing:\n  base: 8px\n  xs: 4px\n  sm: 12px\n  md: 16px\n  lg: 24px\n  xl: 32px\n  gutter: 16px\n  margin-mobile: 16px\n  margin-desktop: 32px\n---\n\n# COZY Restaurant Partner - Design System\n\n## 1. Brand Identity\n- **Name:** COZY Restaurant Partner\n- **Style:** Modern, Premium, Professional, Minimal\n- **Framework:** Material Design 3\n\n## 2. Color Palette\n| Token | Hex | Usage |\n|---|---|---|\n| `primary` | `#FF6B35` | Main actions, brand color |\n| `secondary` | `#FFF4EF` | Subsurface, light backgrounds |\n| `accent` | `#16A34A` | Success states, positive accents |\n| `background` | `#F8FAFC` | App background |\n| `surface` | `#FFFFFF` | Cards, input fields |\n| `on-primary` | `#FFFFFF` | Text on primary buttons |\n| `text-primary` | `#0F172A` | Primary headings |\n| `text-secondary` | `#475569` | Body text, labels |\n\n## 3. Typography\n- **Font Family:** Inter, system-sans\n- **Scale:**\n  - Display: 32px, Bold\n  - Title: 20px, Semi-bold\n  - Body: 16px, Regular\n  - Label: 14px, Medium\n\n## 4. Components & Layout\n- **Border Radius:** 16px (Cards/Inputs), 12px (Buttons)\n- **Shadows:** Soft, subtle elevation (Material 3 style)\n- **Spacing:** 8px base grid\n- **Icons:** Lucide / Material Icons (rounded)\n\n## 5. Screen List\n1. Splash Screen\n2. Welcome Screen\n3. Login Screen\n4. OTP Verification Screen\n5. Loading Screen\n",
+      "font": "INTER",
+      "headlineFont": "INTER",
+      "headlineFontFamily": "Inter",
+      "labelFont": "INTER",
+      "labelFontFamily": "Inter",
+      "namedColors": {
+        "accent-success": "#16A34A",
+        "background": "#fff8f6",
+        "background-app": "#F8FAFC",
+        "error": "#ba1a1a",
+        "error_container": "#ffdad6",
+        "inverse_on_surface": "#ffede8",
+        "inverse_primary": "#ffb59d",
+        "inverse_surface": "#3c2d28",
+        "on_background": "#261814",
+        "on_error": "#ffffff",
+        "on_error_container": "#93000a",
+        "on_primary": "#ffffff",
+        "on_primary_container": "#5f1900",
+        "on_primary_fixed": "#390c00",
+        "on_primary_fixed_variant": "#832600",
+        "on_secondary": "#ffffff",
+        "on_secondary_container": "#6a635f",
+        "on_secondary_fixed": "#1f1b18",
+        "on_secondary_fixed_variant": "#4c4542",
+        "on_surface": "#261814",
+        "on_surface_variant": "#594139",
+        "on_tertiary": "#ffffff",
+        "on_tertiary_container": "#003744",
+        "on_tertiary_fixed": "#001f28",
+        "on_tertiary_fixed_variant": "#004e60",
+        "outline": "#8d7168",
+        "outline_variant": "#e1bfb5",
+        "primary": "#ab3500",
+        "primary_container": "#ff6b35",
+        "primary_fixed": "#ffdbd0",
+        "primary_fixed_dim": "#ffb59d",
+        "secondary": "#645d59",
+        "secondary_container": "#ebe0dc",
+        "secondary_fixed": "#ebe0dc",
+        "secondary_fixed_dim": "#cec5c0",
+        "surface": "#FFFFFF",
+        "surface_bright": "#fff8f6",
+        "surface_container": "#ffe9e3",
+        "surface_container_high": "#fde3db",
+        "surface_container_highest": "#f7ddd5",
+        "surface_container_low": "#fff1ed",
+        "surface_container_lowest": "#ffffff",
+        "surface_dim": "#eed5cd",
+        "surface_tint": "#ab3500",
+        "surface_variant": "#f7ddd5",
+        "tertiary": "#00677e",
+        "tertiary_container": "#00a7cb",
+        "tertiary_fixed": "#b5ebff",
+        "tertiary_fixed_dim": "#59d5fb",
+        "text-primary": "#0F172A",
+        "text-secondary": "#475569"
+      },
+      "overridePrimaryColor": "#ff6b35",
+      "overrideSecondaryColor": "#fff4ef",
+      "roundness": "ROUND_EIGHT",
+      "spacing": {
+        "base": "8px",
+        "gutter": "16px",
+        "lg": "24px",
+        "margin-desktop": "32px",
+        "margin-mobile": "16px",
+        "md": "16px",
+        "sm": "12px",
+        "xl": "32px",
+        "xs": "4px"
+      },
+      "spacingScale": 2,
+      "typography": {
+        "body-md": {
+          "fontFamily": "Inter",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "24px"
+        },
+        "display-lg": {
+          "fontFamily": "Inter",
+          "fontSize": "32px",
+          "fontWeight": "700",
+          "letterSpacing": "-0.02em",
+          "lineHeight": "40px"
+        },
+        "headline-md": {
+          "fontFamily": "Inter",
+          "fontSize": "24px",
+          "fontWeight": "600",
+          "lineHeight": "32px"
+        },
+        "label-md": {
+          "fontFamily": "Inter",
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "lineHeight": "20px"
+        },
+        "label-sm": {
+          "fontFamily": "Inter",
+          "fontSize": "12px",
+          "fontWeight": "500",
+          "lineHeight": "16px"
+        },
+        "title-lg": {
+          "fontFamily": "Inter",
+          "fontSize": "20px",
+          "fontWeight": "600",
+          "lineHeight": "28px"
+        }
+      }
+    }
+  },
+  "name": "assets/58304ab0844b4208b3da23c37649b7ad",
+  "version": "1"
+}

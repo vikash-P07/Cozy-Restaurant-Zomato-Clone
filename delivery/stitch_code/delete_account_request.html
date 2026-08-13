@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Delete Account Request</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom radio styling to match brand */
+        input[type="radio"]:checked {
+            background-color: #b7122a;
+            border-color: #b7122a;
+        }
+        .focused-input:focus-within {
+            border-color: #b7122a;
+            box-shadow: 0 0 0 2px rgba(183, 18, 42, 0.1);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline-variant": "#e4bebc",
+                      "secondary-fixed-dim": "#ffb689",
+                      "surface-dim": "#f0d3d2",
+                      "secondary-fixed": "#ffdbc8",
+                      "on-primary-container": "#fffbff",
+                      "primary-fixed": "#ffdad8",
+                      "border": "#E5E5E5",
+                      "inverse-surface": "#3e2c2b",
+                      "tertiary": "#006762",
+                      "secondary": "#984800",
+                      "inverse-on-surface": "#ffedeb",
+                      "error": "#D32F2F",
+                      "surface-container-low": "#fff0ef",
+                      "primary-container": "#db313f",
+                      "secondary-container": "#fd811a",
+                      "text-primary": "#1C1C1C",
+                      "tertiary-fixed-dim": "#71d7cf",
+                      "on-primary": "#ffffff",
+                      "surface-container-high": "#ffe1e0",
+                      "background": "#fff8f7",
+                      "on-tertiary-container": "#f3fffd",
+                      "text-secondary": "#6E6E6E",
+                      "on-secondary-fixed-variant": "#733500",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-container": "#5f2b00",
+                      "surface": "#F8F8F8",
+                      "surface-variant": "#f9dcda",
+                      "on-surface-variant": "#5b403f",
+                      "on-background": "#271717",
+                      "surface-container-highest": "#f9dcda",
+                      "success": "#2E7D32",
+                      "surface-container": "#ffe9e8",
+                      "surface-tint": "#bb162c",
+                      "on-secondary-fixed": "#311300",
+                      "on-tertiary-fixed": "#00201e",
+                      "outline": "#8f6f6e",
+                      "on-error-container": "#93000a",
+                      "tertiary-fixed": "#8ef4eb",
+                      "warning": "#F5A623",
+                      "primary-dark": "#C81E2A",
+                      "inverse-primary": "#ffb3b1",
+                      "primary-fixed-dim": "#ffb3b1",
+                      "on-tertiary-fixed-variant": "#00504c",
+                      "text-muted": "#9E9E9E",
+                      "on-error": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-bright": "#fff8f7",
+                      "on-primary-fixed": "#410007",
+                      "error-container": "#ffdad6",
+                      "on-surface": "#271717",
+                      "primary": "#b7122a",
+                      "on-primary-fixed-variant": "#92001c",
+                      "tertiary-container": "#00837c",
+                      "on-tertiary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "24px",
+                      "md": "12px",
+                      "gutter": "12px",
+                      "sm": "8px",
+                      "xs": "4px",
+                      "screen-edge": "16px",
+                      "base": "4px",
+                      "lg": "16px",
+                      "xxl": "32px"
+              },
+              "fontFamily": {
+                      "label-md": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "title-sm": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "caption": ["Inter"]
+              },
+              "fontSize": {
+                      "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-lowest min-h-screen flex flex-col items-center">
+<!-- Top Navigation Bar (Derived from Shared Components) -->
+<header class="bg-background dark:bg-background border-b border-border dark:border-outline-variant w-full top-0 sticky z-50">
+<div class="flex justify-between items-center px-screen-edge h-14 w-full">
+<div class="flex items-center gap-4">
+<button class="p-2 -ml-2 rounded-full hover:bg-surface-container-low transition-colors active:scale-95 duration-100">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Delete Account</h1>
+</div>
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors active:scale-95 duration-100">
+<span class="material-symbols-outlined text-primary">help_outline</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="w-full max-w-2xl px-screen-edge py-xxl flex-1">
+<div class="space-y-xl">
+<!-- Header Section -->
+<section class="space-y-sm">
+<h2 class="font-headline-lg text-headline-lg text-on-background">We're sorry to see you go</h2>
+<p class="font-body-md text-body-md text-text-secondary">Please tell us why you want to delete your account. This action is permanent and cannot be undone.</p>
+</section>
+<!-- Warning Card -->
+<div class="bg-surface-container-low rounded-xl p-lg border border-outline-variant/30 flex gap-md items-start">
+<span class="material-symbols-outlined text-error mt-0.5">warning</span>
+<div class="space-y-xs">
+<p class="font-label-md text-label-md text-on-surface">Permanent Deletion</p>
+<p class="font-caption text-caption text-text-secondary leading-relaxed">Your profile, transaction history, and saved preferences will be erased. Ongoing deliveries or pending earnings will be finalized before closure.</p>
+</div>
+</div>
+<!-- Reason Selection -->
+<section class="space-y-lg">
+<h3 class="font-title-sm text-title-sm text-on-background">Reason for leaving</h3>
+<form class="space-y-md" id="deleteRequestForm">
+<div class="space-y-sm">
+<!-- Radio Options -->
+<label class="flex items-center p-md border border-border rounded-xl cursor-pointer hover:bg-surface transition-all active:scale-[0.99] group">
+<input class="w-5 h-5 text-primary focus:ring-primary border-outline" name="reason" required="" type="radio" value="no_longer_need"/>
+<span class="ml-md font-body-md text-body-md text-on-surface">I no longer need this service</span>
+</label>
+<label class="flex items-center p-md border border-border rounded-xl cursor-pointer hover:bg-surface transition-all active:scale-[0.99] group">
+<input class="w-5 h-5 text-primary focus:ring-primary border-outline" name="reason" type="radio" value="too_expensive"/>
+<span class="ml-md font-body-md text-body-md text-on-surface">Service fees are too high</span>
+</label>
+<label class="flex items-center p-md border border-border rounded-xl cursor-pointer hover:bg-surface transition-all active:scale-[0.99] group">
+<input class="w-5 h-5 text-primary focus:ring-primary border-outline" name="reason" type="radio" value="poor_experience"/>
+<span class="ml-md font-body-md text-body-md text-on-surface">Poor delivery experience</span>
+</label>
+<label class="flex items-center p-md border border-border rounded-xl cursor-pointer hover:bg-surface transition-all active:scale-[0.99] group">
+<input class="w-5 h-5 text-primary focus:ring-primary border-outline" name="reason" type="radio" value="privacy_concerns"/>
+<span class="ml-md font-body-md text-body-md text-on-surface">Privacy &amp; data concerns</span>
+</label>
+<label class="flex items-center p-md border border-border rounded-xl cursor-pointer hover:bg-surface transition-all active:scale-[0.99] group" id="otherOption">
+<input class="w-5 h-5 text-primary focus:ring-primary border-outline" name="reason" type="radio" value="other"/>
+<span class="ml-md font-body-md text-body-md text-on-surface">Other</span>
+</label>
+</div>
+<!-- Text Area Description -->
+<div class="space-y-sm pt-md">
+<label class="font-title-sm text-title-sm text-on-background" for="description">Tell us more (Optional)</label>
+<div class="focused-input border border-border rounded-xl overflow-hidden bg-white transition-all">
+<textarea class="w-full p-md font-body-md text-body-md border-none focus:ring-0 resize-none placeholder:text-text-muted" id="description" placeholder="Share your feedback to help us improve..." rows="4"></textarea>
+</div>
+<p class="font-caption text-caption text-text-muted text-right"><span id="charCount">0</span>/500 characters</p>
+</div>
+<!-- Submit Button Wrapper -->
+<div class="pt-xxl pb-xl">
+<button class="w-full h-12 bg-primary text-on-primary font-label-md text-label-md rounded-xl hover:bg-primary-dark transition-all active:scale-95 flex items-center justify-center gap-sm shadow-md" type="submit">
+                            Submit Request
+                            <span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+<p class="mt-lg text-center font-caption text-caption text-text-muted">
+                            Deleting your account is irreversible. A member of our support team may contact you to verify this request.
+                        </p>
+</div>
+</form>
+</section>
+</div>
+</main>
+<!-- Simple Success Modal (Hidden by default) -->
+<div class="fixed inset-0 bg-black/50 z-[100] flex items-center justify-center p-screen-edge opacity-0 pointer-events-none transition-opacity duration-300" id="successModal">
+<div class="bg-white rounded-xxl p-xl max-w-sm w-full text-center space-y-lg scale-90 transition-transform duration-300 transform" id="modalContent">
+<div class="w-16 h-16 bg-success/10 rounded-full flex items-center justify-center mx-auto">
+<span class="material-symbols-outlined text-success text-4xl">check_circle</span>
+</div>
+<div class="space-y-sm">
+<h3 class="font-headline-md text-headline-md text-on-background">Request Submitted</h3>
+<p class="font-body-md text-body-md text-text-secondary">Your account deletion request has been received. We will process it within 48 hours.</p>
+</div>
+<button class="w-full h-12 border-2 border-primary text-primary font-label-md text-label-md rounded-xl hover:bg-primary/5 transition-all" onclick="window.location.reload()">
+                Close
+            </button>
+</div>
+</div>
+<script>
+        // Character count logic
+        const textarea = document.getElementById('description');
+        const charCount = document.getElementById('charCount');
+        
+        textarea.addEventListener('input', () => {
+            const length = textarea.value.length;
+            charCount.textContent = length;
+            if (length > 500) {
+                textarea.value = textarea.value.substring(0, 500);
+                charCount.textContent = 500;
+            }
+        });
+
+        // Form submission animation
+        const form = document.getElementById('deleteRequestForm');
+        const modal = document.getElementById('successModal');
+        const modalContent = document.getElementById('modalContent');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Interaction feedback
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="animate-spin material-symbols-outlined">progress_activity</span> Processing...';
+
+            setTimeout(() => {
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+                modalContent.classList.remove('scale-90');
+                modalContent.classList.add('scale-100');
+            }, 1200);
+        });
+
+        // Toggle background color of selected labels
+        const radios = document.querySelectorAll('input[name="reason"]');
+        radios.forEach(radio => {
+            radio.addEventListener('change', () => {
+                radios.forEach(r => {
+                    r.closest('label').classList.remove('bg-surface-container', 'border-primary');
+                    r.closest('label').classList.add('bg-white', 'border-border');
+                });
+                if (radio.checked) {
+                    radio.closest('label').classList.remove('bg-white', 'border-border');
+                    radio.closest('label').classList.add('bg-surface-container', 'border-primary');
+                }
+            });
+        });
+    </script>
+</body></html>

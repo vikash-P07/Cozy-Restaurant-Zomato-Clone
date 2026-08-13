@@ -1,0 +1,60 @@
+# Flutter build and dependencies
+**/build/
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.pub-cache/
+**/.pub/
+**/ephemeral/
+*.dill
+
+# Flutter Web build artifacts & Canvaskit WASM binaries (heavy binaries)
+*.wasm
+*.js.symbols
+admin/public/customer/canvaskit/
+admin/public/customer/main.dart.js
+
+# Android / Gradle build files
+**/.gradle/
+**/local.properties
+**/hs_err_pid*.log
+**/replay_pid*.log
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# iOS / macOS build files
+**/Pods/
+**/.symlinks/
+**/Runner.xcworkspace/xcuserdata/
+**/DerivedData/
+
+# PHP / Laravel dependencies
+**/vendor/
+**/storage/framework/cache/data/*
+**/storage/framework/sessions/*
+**/storage/framework/views/*
+**/storage/logs/*
+**/.phpunit.result.cache
+
+# Node dependencies
+**/node_modules/
+**/dist/
+
+# Environment and sensitive data
+**/.env
+**/.env.local
+**/.env.*.local
+
+# Large zip archives / temporary files
+*.zip
+*.tar.gz
+*.rar
+
+# IDE / OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

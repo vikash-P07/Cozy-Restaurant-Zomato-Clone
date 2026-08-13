@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Review &amp; Submit - Delivery Partner Onboarding</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#271717",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#00504c",
+                        "tertiary-fixed-dim": "#71d7cf",
+                        "border": "#E5E5E5",
+                        "on-background": "#271717",
+                        "surface-container-low": "#fff0ef",
+                        "outline": "#8f6f6e",
+                        "on-primary-fixed-variant": "#92001c",
+                        "secondary": "#984800",
+                        "on-primary-container": "#fffbff",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#3e2c2b",
+                        "primary": "#b7122a",
+                        "text-secondary": "#6E6E6E",
+                        "surface": "#F8F8F8",
+                        "on-secondary": "#ffffff",
+                        "text-primary": "#1C1C1C",
+                        "on-primary-fixed": "#410007",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#ffb3b1",
+                        "secondary-container": "#fd811a",
+                        "surface-container-high": "#ffe1e0",
+                        "surface-variant": "#f9dcda",
+                        "tertiary-container": "#00837c",
+                        "surface-container-highest": "#f9dcda",
+                        "surface-tint": "#bb162c",
+                        "secondary-fixed-dim": "#ffb689",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#5b403f",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#733500",
+                        "on-tertiary-fixed": "#00201e",
+                        "on-secondary-fixed": "#311300",
+                        "error": "#D32F2F",
+                        "surface-container": "#ffe9e8",
+                        "on-tertiary-container": "#f3fffd",
+                        "tertiary": "#006762",
+                        "text-muted": "#9E9E9E",
+                        "tertiary-fixed": "#8ef4eb",
+                        "primary-container": "#db313f",
+                        "primary-dark": "#C81E2A",
+                        "inverse-on-surface": "#ffedeb",
+                        "surface-bright": "#fff8f7",
+                        "background": "#fff8f7",
+                        "surface-dim": "#f0d3d2",
+                        "secondary-fixed": "#ffdbc8",
+                        "on-secondary-container": "#5f2b00",
+                        "primary-fixed": "#ffdad8",
+                        "outline-variant": "#e4bebc",
+                        "success": "#2E7D32",
+                        "inverse-primary": "#ffb3b1",
+                        "warning": "#F5A623",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "16px",
+                        "xxl": "32px",
+                        "md": "12px",
+                        "xl": "24px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "screen-edge": "16px",
+                        "gutter": "12px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "title-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "caption": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(8px); }
+        .active-scale:active { transform: scale(0.96); transition: transform 0.1s ease-in-out; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface-container-lowest border-b border-outline-variant flex items-center px-screen-edge h-14">
+<button class="active-scale p-2 -ml-2 text-primary">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="ml-4 font-headline-md text-headline-md text-on-surface font-bold">Review &amp; Submit</h1>
+</header>
+<main class="pt-20 px-screen-edge max-w-2xl mx-auto space-y-xl">
+<!-- Welcome Summary -->
+<section class="space-y-sm">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Almost there!</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Please review your information carefully before submitting your application. You can edit any section using the edit icon.</p>
+</section>
+<!-- Bento Grid Summary Layout -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<!-- Personal Section -->
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl flex flex-col justify-between">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="person">person</span>
+<h3 class="font-title-sm text-title-sm text-on-surface">Personal</h3>
+</div>
+<button class="text-primary hover:bg-surface-variant p-2 rounded-full transition-colors active-scale">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+</div>
+<div class="space-y-xs">
+<p class="font-body-md text-body-md text-on-surface-variant">John Doe</p>
+<p class="font-body-md text-body-md text-on-surface-variant">+1 (555) 012-3456</p>
+<p class="font-body-md text-body-md text-on-surface-variant">john.doe@example.com</p>
+</div>
+</div>
+<!-- Vehicle Section -->
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl flex flex-col justify-between">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="directions_bike">directions_bike</span>
+<h3 class="font-title-sm text-title-sm text-on-surface">Vehicle</h3>
+</div>
+<button class="text-primary hover:bg-surface-variant p-2 rounded-full transition-colors active-scale">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+</div>
+<div class="space-y-xs">
+<p class="font-body-md text-body-md text-on-surface-variant">Electric Scooter</p>
+<p class="font-body-md text-body-md text-on-surface-variant">ABC-1234 (Black)</p>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success/10 text-success">
+<span class="w-1.5 h-1.5 bg-success rounded-full mr-1.5"></span> Verified
+                    </span>
+</div>
+</div>
+<!-- Address Section -->
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl md:col-span-2 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="location_on">location_on</span>
+<h3 class="font-title-sm text-title-sm text-on-surface">Address</h3>
+</div>
+<button class="text-primary hover:bg-surface-variant p-2 rounded-full transition-colors active-scale">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+</div>
+<div class="flex gap-lg items-center">
+<div class="flex-shrink-0 w-24 h-24 rounded-lg overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional satellite map view of a modern urban neighborhood with clean streets, lush green parks, and high-contrast building silhouettes. The lighting is bright and clear, reflecting a high-end logistics and delivery service interface aesthetic. Minimalist iconography overlays indicate a precise location pin." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqP-uBxqJU4Rz46rttgiOPrE1JsH17vM_R0FPLgOteYEjUgSn5ZMX4HMx8nJViw0sUHK0uj7vTm3VN-RRYYJWCcc_jV-t9ZtE7Btb4vioflMnfWbxAnLPPRtAoKMcB3xuYZaA_4UVglksdb5t0v0jN7l9nsPNAKPMtbz6yZjrOSUfiB9zH7k4oLrfcZSXLddZPBlTEMsB2HweAhU_pYEZ8wSl4txsHPIGRSwaloqPe3t5g11lvnmej"/>
+</div>
+<div class="space-y-xs flex-grow">
+<p class="font-body-md text-body-md text-on-surface font-semibold">Home Address</p>
+<p class="font-body-md text-body-md text-on-surface-variant">123 Delivery Lane, Apt 4B</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Metro City, MC 90210</p>
+</div>
+</div>
+</div>
+<!-- Documents Section -->
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl flex flex-col justify-between">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="description">description</span>
+<h3 class="font-title-sm text-title-sm text-on-surface">Docs</h3>
+</div>
+<button class="text-primary hover:bg-surface-variant p-2 rounded-full transition-colors active-scale">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+</div>
+<div class="grid grid-cols-2 gap-sm">
+<div class="h-12 bg-surface rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="id_card">id_card</span>
+</div>
+<div class="h-12 bg-surface rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="verified_user">verified_user</span>
+</div>
+</div>
+<p class="font-caption text-caption text-on-surface-variant mt-sm">2 of 2 uploaded</p>
+</div>
+<!-- Bank Section -->
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl flex flex-col justify-between">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="account_balance">account_balance</span>
+<h3 class="font-title-sm text-title-sm text-on-surface">Bank</h3>
+</div>
+<button class="text-primary hover:bg-surface-variant p-2 rounded-full transition-colors active-scale">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+</div>
+<div class="space-y-xs">
+<p class="font-body-md text-body-md text-on-surface-variant">Global Trust Bank</p>
+<p class="font-body-md text-body-md text-on-surface-variant">•••• 9921</p>
+</div>
+<div class="flex items-center mt-md gap-sm">
+<span class="material-symbols-outlined text-success text-sm" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<p class="font-caption text-caption text-success">Verified Account</p>
+</div>
+</div>
+</div>
+<!-- Compliance Checkbox -->
+<div class="bg-surface-container p-lg rounded-xl space-y-md">
+<label class="flex items-start gap-md cursor-pointer group">
+<div class="relative flex items-center">
+<input class="peer h-5 w-5 rounded border-outline text-primary focus:ring-primary/20 transition-all cursor-pointer" type="checkbox"/>
+<div class="absolute inset-0 rounded border-2 border-primary opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none"></div>
+</div>
+<div class="flex-grow select-none">
+<p class="font-body-md text-body-md text-on-surface">
+                        I agree to the <a class="text-primary font-bold hover:underline" href="#">Terms &amp; Conditions</a> and have read the <a class="text-primary font-bold hover:underline" href="#">Privacy Policy</a>.
+                    </p>
+</div>
+</label>
+</div>
+</main>
+<!-- Bottom Action Bar -->
+<div class="fixed bottom-0 w-full bg-surface-container-lowest border-t border-outline-variant px-screen-edge py-lg shadow-lg flex flex-col gap-md z-50">
+<button class="w-full bg-primary hover:bg-primary-dark text-on-primary font-headline-md text-headline-md h-14 rounded-xl shadow-md transition-all active-scale disabled:opacity-50 disabled:grayscale" disabled="" id="submitBtn">
+            Submit Application
+        </button>
+<p class="text-center font-caption text-caption text-on-surface-variant">
+            Estimated processing time: 24-48 hours
+        </p>
+</div>
+<!-- Micro-interaction Script -->
+<script>
+        const checkbox = document.querySelector('input[type="checkbox"]');
+        const submitBtn = document.getElementById('submitBtn');
+
+        checkbox.addEventListener('change', (e) => {
+            submitBtn.disabled = !e.target.checked;
+        });
+
+        submitBtn.addEventListener('click', () => {
+            if (!submitBtn.disabled) {
+                submitBtn.innerHTML = `
+                    <div class="flex items-center justify-center gap-2">
+                        <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        Submitting...
+                    </div>
+                `;
+                setTimeout(() => {
+                    alert('Application Submitted Successfully!');
+                    location.reload();
+                }, 2000);
+            }
+        });
+    </script>
+</body></html>

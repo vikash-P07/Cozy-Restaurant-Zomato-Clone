@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>COZY Delivery Partner - Statistics & Goals</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ffdad6",
+                    "primary": "#b7122a",
+                    "primary-container": "#db313f",
+                    "on-error": "#ffffff",
+                    "on-secondary-container": "#5f2b00",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "primary-dark": "#C81E2A",
+                    "surface-container-highest": "#f9dcda",
+                    "on-primary-fixed": "#410007",
+                    "surface": "#F8F8F8",
+                    "surface-container-low": "#fff0ef",
+                    "on-surface-variant": "#5b403f",
+                    "surface-container-high": "#ffe1e0",
+                    "surface-variant": "#f9dcda",
+                    "tertiary-container": "#00837c",
+                    "border": "#E5E5E5",
+                    "on-tertiary-fixed-variant": "#00504c",
+                    "text-muted": "#9E9E9E",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#f0d3d2",
+                    "on-surface": "#271717",
+                    "on-primary-fixed-variant": "#92001c",
+                    "secondary-fixed-dim": "#ffb689",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#ffedeb",
+                    "on-secondary-fixed-variant": "#733500",
+                    "text-secondary": "#6E6E6E",
+                    "inverse-primary": "#ffb3b1",
+                    "warning": "#F5A623",
+                    "on-tertiary": "#ffffff",
+                    "outline-variant": "#e4bebc",
+                    "surface-bright": "#fff8f7",
+                    "on-tertiary-container": "#f3fffd",
+                    "inverse-surface": "#3e2c2b",
+                    "success": "#2E7D32",
+                    "tertiary-fixed": "#8ef4eb",
+                    "on-secondary-fixed": "#311300",
+                    "on-tertiary-fixed": "#00201e",
+                    "error": "#D32F2F",
+                    "background": "#fff8f7",
+                    "outline": "#8f6f6e",
+                    "secondary-fixed": "#ffdbc8",
+                    "on-background": "#271717",
+                    "tertiary-fixed-dim": "#71d7cf",
+                    "secondary-container": "#fd811a",
+                    "secondary": "#984800",
+                    "surface-container": "#ffe9e8",
+                    "primary-fixed": "#ffdad8",
+                    "text-primary": "#1C1C1C",
+                    "tertiary": "#006762",
+                    "on-primary": "#ffffff",
+                    "surface-tint": "#bb162c",
+                    "on-primary-container": "#fffbff",
+                    "on-error-container": "#93000a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "xxl": "32px",
+                    "screen-edge": "16px",
+                    "xl": "24px",
+                    "xs": "4px",
+                    "base": "4px",
+                    "md": "12px",
+                    "gutter": "12px",
+                    "lg": "16px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "caption": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "title-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .chart-bar {
+            transition: height 1s ease-out;
+        }
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.35s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex flex-col min-h-screen text-on-surface">
+<!-- Top AppBar (JSON Content) -->
+<header class="w-full sticky top-0 z-50 bg-surface-container-lowest border-b border-border flex items-center justify-between px-screen-edge h-14">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform duration-150 text-primary">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Performance Details</h1>
+</div>
+<button class="active:scale-95 transition-transform duration-150 text-primary">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</header>
+<main class="flex-grow p-screen-edge pb-24 space-y-xl">
+<!-- Summary Dashboard (Bento-style) -->
+<section class="grid grid-cols-2 gap-md">
+<!-- Weekly Earnings -->
+<div class="col-span-2 bg-surface-container-lowest border border-border p-lg rounded-xl shadow-sm hover:bg-surface-container-low transition-colors group">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<p class="text-text-secondary font-label-md text-label-md">Weekly Earnings</p>
+<h2 class="text-primary font-headline-lg text-headline-lg">$1,240.50</h2>
+</div>
+<div class="bg-success/10 text-success px-sm py-xs rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span class="text-caption font-caption">+12%</span>
+</div>
+</div>
+<div class="h-32 w-full flex items-end justify-between gap-1 mt-md">
+<div class="chart-bar w-full bg-primary/20 rounded-t-sm" style="height: 40%;"></div>
+<div class="chart-bar w-full bg-primary/20 rounded-t-sm" style="height: 60%;"></div>
+<div class="chart-bar w-full bg-primary/20 rounded-t-sm" style="height: 35%;"></div>
+<div class="chart-bar w-full bg-primary/20 rounded-t-sm" style="height: 85%;"></div>
+<div class="chart-bar w-full bg-primary/20 rounded-t-sm" style="height: 55%;"></div>
+<div class="chart-bar w-full bg-primary rounded-t-sm" style="height: 95%;"></div>
+<div class="chart-bar w-full bg-primary/40 rounded-t-sm" style="height: 20%;"></div>
+</div>
+<div class="flex justify-between mt-sm text-caption text-text-muted font-caption">
+<span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span class="text-primary font-bold">Sat</span><span>Sun</span>
+</div>
+</div>
+<!-- Deliveries Count -->
+<div class="bg-surface-container-lowest border border-border p-md rounded-xl">
+<p class="text-text-secondary font-label-md text-label-md">Deliveries</p>
+<div class="flex items-end gap-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface">84</h3>
+<span class="text-success text-caption font-caption mb-1">â 4</span>
+</div>
+</div>
+<!-- Online Hours -->
+<div class="bg-surface-container-lowest border border-border p-md rounded-xl">
+<p class="text-text-secondary font-label-md text-label-md">Online Hours</p>
+<div class="flex items-end gap-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface">32.5h</h3>
+<span class="text-text-muted text-caption font-caption mb-1">vs 30h</span>
+</div>
+</div>
+</section>
+<!-- Goals Section -->
+<section class="space-y-md">
+<div class="flex items-center justify-between">
+<h3 class="font-title-sm text-title-sm text-on-surface">Active Goals</h3>
+<button class="text-primary font-label-md text-label-md">Edit</button>
+</div>
+<!-- Daily Goal (Circular) -->
+<div class="bg-surface-container-lowest border border-border p-lg rounded-xl flex items-center justify-between">
+<div class="flex-1">
+<h4 class="font-title-sm text-title-sm">Daily Delivery Goal</h4>
+<p class="text-text-secondary font-body-md text-body-md">10 of 12 deliveries completed</p>
+<div class="mt-md flex gap-xs">
+<span class="bg-primary-container text-on-primary-container text-caption font-caption px-sm py-1 rounded-full">Almost there!</span>
+</div>
+</div>
+<div class="relative w-20 h-20">
+<svg class="w-20 h-20">
+<circle class="text-border" cx="40" cy="40" fill="transparent" r="34" stroke="currentColor" stroke-width="6"></circle>
+<circle class="text-primary progress-ring__circle" cx="40" cy="40" fill="transparent" r="34" stroke="currentColor" stroke-dasharray="213.6" stroke-dashoffset="35.6" stroke-linecap="round" stroke-width="6"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center font-bold text-on-surface text-label-md">83%</div>
+</div>
+</div>
+<!-- Weekly/Monthly Linear Progress -->
+<div class="grid grid-cols-1 gap-md">
+<div class="bg-surface-container-lowest border border-border p-lg rounded-xl space-y-md">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary-container">payments</span>
+</div>
+<div>
+<p class="font-title-sm text-title-sm">Weekly Earnings Goal</p>
+<p class="text-text-secondary font-caption text-caption">$1,240 / $1,500</p>
+</div>
+</div>
+</div>
+<div class="w-full bg-border rounded-full h-2">
+<div class="bg-secondary-container h-2 rounded-full" style="width: 82.6%"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-border p-lg rounded-xl space-y-md">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-tertiary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary-container">verified</span>
+</div>
+<div>
+<p class="font-title-sm text-title-sm">Monthly Service Quality</p>
+<p class="text-text-secondary font-caption text-caption">4.8 / 5.0 Rating</p>
+</div>
+</div>
+</div>
+<div class="w-full bg-border rounded-full h-2">
+<div class="bg-tertiary-container h-2 rounded-full" style="width: 96%"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Trend Analysis Card -->
+<section class="bg-primary/5 rounded-xl p-lg border border-primary/10 flex items-start gap-md">
+<span class="material-symbols-outlined text-primary text-[28px]" style="font-variation-settings: 'FILL' 1;">insights</span>
+<div>
+<h4 class="font-label-md text-label-md text-primary">Performance Trend</h4>
+<p class="font-body-md text-body-md text-on-surface mt-xs leading-tight">
+                    You've completed <span class="font-bold">12% more</span> deliveries this week compared to last week. Keep it up to reach Gold level!
+                </p>
+</div>
+</section>
+<!-- Visual Decorative (Optional Contextual Image) -->
+<section class="rounded-xl overflow-hidden h-32 relative">
+<div class="bg-cover bg-center w-full h-full" data-alt="A clean and professional digital illustration of a delivery professional on a bike moving through a stylized modern city with rising data charts in the background. The aesthetic is clean, minimal, and uses a palette of bright white, soft greys, and vibrant brand red accents. The lighting is bright and energetic, emphasizing productivity and growth." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCMJ9KJmTPvuFXayGsBCBtkVhvdBF8q8aMTNZMbj4A3ccH8g9Fua7ROcbuz1PQ5V1N6akEwXoq5_Ex07fapzrKMo_BZyADKDDItoJZGqi6mQy0mW31piaI0p8lh-Z-RfZSfKv5JJtAYbTN-UFN7IUxnb7sx4aVHlmzG-11B4jEuzFvKHMVzy_d3U2LMiwfBWU81AVFxt_4QxTAgIBTv2KskEpGvrKpZ1tWd1EzjPo29KTlFSj1GRkB8')"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-primary/80 to-transparent flex items-center px-lg">
+<p class="text-white font-headline-md text-headline-md font-bold">New Bonus Active!</p>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation (JSON Content) -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface-container-lowest shadow-lg border-t border-border flex justify-around items-center h-16 px-4 pb-safe">
+<button class="flex flex-col items-center justify-center text-text-secondary hover:bg-surface-container active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-text-secondary hover:bg-surface-container active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">pedal_bike</span>
+<span class="font-label-md text-label-md">Deliveries</span>
+</button>
+<button class="flex flex-col items-center justify-center text-text-secondary hover:bg-surface-container active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Earnings</span>
+</button>
+<button class="flex flex-col items-center justify-center text-primary font-bold hover:bg-surface-container active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</button>
+</nav>
+<script>
+        // Simple animation script for bars
+        window.addEventListener('load', () => {
+            const bars = document.querySelectorAll('.chart-bar');
+            bars.forEach(bar => {
+                const height = bar.style.height;
+                bar.style.height = '0';
+                setTimeout(() => {
+                    bar.style.height = height;
+                }, 100);
+            });
+        });
+    </script>
+</body></html>

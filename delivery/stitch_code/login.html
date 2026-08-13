@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Login - COZY Delivery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#8ef4eb",
+                        "on-tertiary-fixed-variant": "#00504c",
+                        "tertiary": "#006762",
+                        "on-background": "#271717",
+                        "on-primary-container": "#fffbff",
+                        "background": "#fff8f7",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#ffe9e8",
+                        "surface-bright": "#fff8f7",
+                        "inverse-surface": "#3e2c2b",
+                        "on-surface": "#271717",
+                        "on-primary-fixed": "#410007",
+                        "surface-variant": "#f9dcda",
+                        "on-tertiary-fixed": "#00201e",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#ffb3b1",
+                        "surface-container-high": "#ffe1e0",
+                        "secondary-fixed": "#ffdbc8",
+                        "primary-dark": "#C81E2A",
+                        "outline": "#8f6f6e",
+                        "text-primary": "#1C1C1C",
+                        "primary-fixed-dim": "#ffb3b1",
+                        "text-secondary": "#6E6E6E",
+                        "surface-container-low": "#fff0ef",
+                        "surface-tint": "#bb162c",
+                        "tertiary-container": "#00837c",
+                        "success": "#2E7D32",
+                        "on-primary-fixed-variant": "#92001c",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "error": "#D32F2F",
+                        "surface-dim": "#f0d3d2",
+                        "on-secondary-container": "#5f2b00",
+                        "on-surface-variant": "#5b403f",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#71d7cf",
+                        "secondary": "#984800",
+                        "warning": "#F5A623",
+                        "on-secondary-fixed": "#311300",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#F8F8F8",
+                        "outline-variant": "#e4bebc",
+                        "on-secondary-fixed-variant": "#733500",
+                        "on-tertiary-container": "#f3fffd",
+                        "surface-container-highest": "#f9dcda",
+                        "secondary-container": "#fd811a",
+                        "border": "#E5E5E5",
+                        "primary-fixed": "#ffdad8",
+                        "on-tertiary": "#ffffff",
+                        "text-muted": "#9E9E9E",
+                        "primary-container": "#db313f",
+                        "inverse-on-surface": "#ffedeb",
+                        "secondary-fixed-dim": "#ffb689",
+                        "primary": "#b7122a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "xs": "4px",
+                        "lg": "16px",
+                        "md": "12px",
+                        "gutter": "12px",
+                        "xl": "24px",
+                        "screen-edge": "16px",
+                        "base": "4px",
+                        "xxl": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "caption": ["Inter"],
+                        "title-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-md-mobile": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        
+        .login-card-shadow {
+            box-shadow: 0 8px 32px -4px rgba(183, 18, 42, 0.1);
+        }
+
+        .tap-active:active {
+            transform: scale(0.98);
+            transition: transform 0.1s ease-out;
+        }
+
+        .focus-ring:focus-within {
+            border-color: #b7122a;
+            box-shadow: 0 0 0 2px rgba(183, 18, 42, 0.1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-background font-body-md min-h-screen flex flex-col items-center bg-surface-container-lowest">
+<!-- Top Navigation Bar (No TopAppBar as per Transactional Screen Rule) -->
+<header class="w-full h-14 flex items-center px-screen-edge sticky top-0 bg-transparent z-10">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors tap-active">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+</header>
+<main class="w-full max-w-md px-screen-edge flex-1 flex flex-col">
+<!-- Hero Section -->
+<div class="mt-8 mb-10">
+<div class="h-48 w-full rounded-xl overflow-hidden mb-8 login-card-shadow">
+<div class="w-full h-full bg-cover bg-center" data-alt="A vibrant and professional food delivery scene with a sleek courier holding a thermal bag, rendered in a modern corporate style with bright high-key lighting. The color palette emphasizes rich reds and clean whites, reflecting an energetic yet trustworthy logistics service. The background is a blurred high-end urban setting, conveying speed and reliability." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCuHvv0yxEFw2OFonYRT6sBcbwmhy-LzrizsNoSdM0xfKmPKaCkUt2MziBnm-78zLtwMWFRsyNK87306AjiZKwdyzWeY9zLBF3a4nqNDt14yZE8i1ZAZ9N8Pno-lkl_4yIu7qMwTuhd3X4kSe27ATpe7LbatwLwbSQK4t3q50G0sFSs7gM0yoomIuXuEbCRopiqkoVL1S-qArRNhBfh3eOq4ON0RIfiwLKRAXJo4cbFusbXJAxWCvYN')"></div>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">Welcome to COZY</h1>
+<p class="font-body-md text-text-secondary">Enter your mobile number to get started or continue with your account.</p>
+</div>
+<!-- Login Form -->
+<div class="space-y-6">
+<!-- Phone Input Field Group -->
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant px-1">Mobile Number</label>
+<div class="flex gap-2 h-14">
+<!-- Country Code Picker -->
+<div class="relative w-28 h-full bg-surface-container-lowest border border-outline-variant rounded-xl flex items-center justify-between px-4 focus-ring cursor-pointer hover:bg-surface-container-low transition-colors group">
+<span class="font-title-sm text-title-sm text-on-surface">+91</span>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary">expand_more</span>
+</div>
+<!-- Number Input -->
+<div class="flex-1 h-full bg-surface-container-lowest border border-outline-variant rounded-xl flex items-center px-4 focus-ring transition-all">
+<input class="w-full bg-transparent border-none focus:ring-0 p-0 font-title-sm text-title-sm text-on-surface placeholder:text-text-muted" maxlength="10" placeholder="000 000 0000" type="tel">
+</div>
+</div>
+</div>
+<!-- Primary Action -->
+<button class="w-full h-14 bg-primary text-on-primary rounded-xl font-label-md text-label-md flex items-center justify-center gap-2 shadow-lg shadow-primary/20 hover:bg-primary-dark transition-all tap-active">
+                Continue
+                <span class="material-symbols-outlined" style="font-variation-settings: 'wght' 600;">arrow_forward</span>
+</button>
+<!-- Divider -->
+<div class="flex items-center gap-4 py-2">
+<div class="h-[1px] flex-1 bg-outline-variant"></div>
+<span class="font-caption text-caption text-text-muted">OR</span>
+<div class="h-[1px] flex-1 bg-outline-variant"></div>
+</div>
+<!-- Secondary Login Options -->
+<div class="space-y-3">
+<button class="w-full h-14 bg-surface-container-lowest border border-outline-variant text-on-surface rounded-xl font-label-md text-label-md flex items-center justify-center gap-3 hover:bg-surface-container-low transition-all tap-active">
+<span class="material-symbols-outlined text-primary">mail</span>
+                    Login with Email
+                </button>
+<div class="grid grid-cols-2 gap-3">
+<button class="h-12 bg-surface-container-lowest border border-outline-variant text-on-surface rounded-xl font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-surface-container-low transition-all tap-active">
+<svg class="w-5 h-5" viewBox="0 0 24 24">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81.62z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+</svg>
+                        Google
+                    </button>
+<button class="h-12 bg-surface-container-lowest border border-outline-variant text-on-surface rounded-xl font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-surface-container-low transition-all tap-active">
+<span class="material-symbols-outlined text-on-surface" style="font-variation-settings: 'FILL' 1;">file_download</span>
+                        Apple
+                    </button>
+</div>
+</div>
+</div>
+<!-- Footer / Legal -->
+<footer class="mt-auto py-8 text-center">
+<p class="font-caption text-caption text-text-muted">
+                By continuing, you agree to our<br>
+<a class="text-primary font-semibold hover:underline" href="#">Terms of Service</a> &amp; 
+                <a class="text-primary font-semibold hover:underline" href="#">Privacy Policy</a>
+</p>
+</footer>
+</main>
+<!-- Micro-interaction Script -->
+<script>
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.add('border-primary');
+            });
+            input.addEventListener('blur', function() {
+                this.parentElement.classList.remove('border-primary');
+            });
+        });
+
+        // Basic country picker animation placeholder
+        const countryPicker = document.querySelector('.relative.w-28');
+        countryPicker.addEventListener('click', () => {
+            // Logic for opening bottom sheet would go here
+            console.log('Country Picker Opened');
+        });
+    </script>
+
+
+</body></html>

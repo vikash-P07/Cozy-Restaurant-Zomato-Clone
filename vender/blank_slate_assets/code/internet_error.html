@@ -1,0 +1,209 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>No Internet Connection - COZY Partner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "text-primary": "#1C1C1C",
+                        "on-surface": "#271717",
+                        "error": "#D32F2F",
+                        "secondary": "#984800",
+                        "on-background": "#271717",
+                        "tertiary-fixed-dim": "#71d7cf",
+                        "outline": "#8f6f6e",
+                        "on-primary-container": "#fffbff",
+                        "on-surface-variant": "#5b403f",
+                        "secondary-container": "#fd811a",
+                        "on-tertiary-fixed": "#00201e",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#00837c",
+                        "primary-dark": "#C81E2A",
+                        "secondary-fixed": "#ffdbc8",
+                        "on-primary-fixed-variant": "#92001c",
+                        "warning": "#F5A623",
+                        "on-error-container": "#93000a",
+                        "background": "#fff8f7",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#ffe1e0",
+                        "outline-variant": "#e4bebc",
+                        "inverse-surface": "#3e2c2b",
+                        "tertiary-fixed": "#8ef4eb",
+                        "on-secondary-fixed-variant": "#733500",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#bb162c",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#db313f",
+                        "on-tertiary-container": "#f3fffd",
+                        "text-muted": "#9E9E9E",
+                        "surface-container-low": "#fff0ef",
+                        "surface-dim": "#f0d3d2",
+                        "surface": "#F8F8F8",
+                        "surface-container": "#ffe9e8",
+                        "primary-fixed": "#ffdad8",
+                        "primary": "#b7122a",
+                        "secondary-fixed-dim": "#ffb689",
+                        "inverse-on-surface": "#ffedeb",
+                        "tertiary": "#006762",
+                        "on-secondary-container": "#5f2b00",
+                        "surface-container-highest": "#f9dcda",
+                        "surface-bright": "#fff8f7",
+                        "on-primary-fixed": "#410007",
+                        "on-tertiary-fixed-variant": "#00504c",
+                        "primary-fixed-dim": "#ffb3b1",
+                        "success": "#2E7D32",
+                        "inverse-primary": "#ffb3b1",
+                        "on-secondary-fixed": "#311300",
+                        "border": "#E5E5E5",
+                        "surface-variant": "#f9dcda",
+                        "text-secondary": "#6E6E6E"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "lg": "16px",
+                        "xl": "24px",
+                        "xs": "4px",
+                        "screen-edge": "16px",
+                        "xxl": "32px",
+                        "gutter": "12px",
+                        "base": "4px",
+                        "md": "12px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "title-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "caption": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-background font-body-md selection:bg-primary-fixed bg-surface-container-lowest">
+<!-- Top AppBar (from JSON - Semantic Mapping: Sub-page, no Nav) -->
+<header class="bg-surface-bright dark:bg-surface-dim w-full top-0 sticky flex items-center px-screen-edge h-14 w-full z-50">
+<div class="flex items-center gap-4">
+<button aria-label="Go back" class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-low transition-colors active:scale-95 duration-100">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">COZY Restaurant Partner</h1>
+</div>
+</header>
+<main class="flex flex-col items-center justify-center min-h-[calc(100vh-56px)] px-screen-edge py-xxl">
+<!-- High-fidelity Illustration Section -->
+<div class="relative w-full max-w-md aspect-square flex items-center justify-center mb-xl">
+<!-- Animated Background Glow -->
+<div class="absolute inset-0 bg-primary-container/10 rounded-full blur-3xl animate-pulse"></div>
+<!-- Connectivity Illustration -->
+<div class="relative z-10 w-64 h-64 bg-surface rounded-full shadow-lg flex items-center justify-center overflow-hidden animate-float">
+<div class="relative w-full h-full flex items-center justify-center">
+<!-- Static Image Illustration Placeholder -->
+<img class="w-48 h-48 object-contain" data-alt="A clean, minimalist 3D illustration of a broken WiFi router in a bright, modern studio lighting environment. The router is rendered in high-quality matte plastic with a soft brand red glow coming from a 'disconnected' indicator light. The background is a soft, warm neutral gradient from the COZY brand palette, emphasizing a premium corporate utility aesthetic. The overall mood is calm and professional, conveying a temporary technical issue rather than a failure." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQI418sN4IyIP8FfAc_FtFG-EZsnbDV47Ks2FrWGJs3nswqoxL0w6taXhEK4pAnE9dTG0J3k4lzSrmQIsZkzZE8un7BD7zx_qHpZv5SNatpeFXZIP2odoGJkz4-N9Wf4ENMyjgp9GzJ0Ux8np2uaqdoYeHJ6wqbaBM5g7mShFdOrfyoUVcLgvKxcQB2tQ3I3KwThVPjKQp3_UCRFiRnzV1hPNL3z6KqcicdzhYfMncw5o6WQ8PYWg_6_JiITmrl_qSDjvVw-oGmRI">
+<!-- Decorative Floating Elements -->
+<div class="absolute top-10 right-10 p-2 bg-error-container rounded-lg shadow-md rotate-12">
+<span class="material-symbols-outlined text-error text-[32px]">wifi_off</span>
+</div>
+<div class="absolute bottom-12 left-8 p-2 bg-secondary-fixed rounded-full shadow-md -rotate-6">
+<span class="material-symbols-outlined text-on-secondary-fixed text-[24px]">cloud_off</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Copy Content -->
+<div class="text-center max-w-sm">
+<h2 class="font-headline-lg text-headline-lg text-text-primary mb-sm">No Internet Connection</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-xl">
+                Please check your connection and try again. Your dashboard will sync once you're back online.
+            </p>
+</div>
+<!-- CTA Section -->
+<div class="w-full max-w-xs space-y-md">
+<button class="w-full h-[48px] bg-primary text-on-primary font-label-md text-label-md rounded-xl shadow-lg hover:bg-primary-dark transition-all active:scale-95 flex items-center justify-center gap-2" id="retryBtn">
+<span class="material-symbols-outlined" id="retryIcon">refresh</span>
+                Retry
+            </button>
+<button class="w-full h-[48px] border border-outline text-primary font-label-md text-label-md rounded-xl hover:bg-surface-container-low transition-colors active:scale-95">
+                Check Network Settings
+            </button>
+</div>
+<!-- Support Info (Subtle) -->
+<div class="mt-xxl flex items-center gap-2 text-on-surface-variant opacity-70">
+<span class="material-symbols-outlined text-[20px]">support_agent</span>
+<span class="font-caption text-caption">Need help? Contact support</span>
+</div>
+</main>
+<!-- Bottom Nav Bar is Suppressed (Linear/Transactional context for No Connection) -->
+<script>
+        // Micro-interaction for Retry Button
+        const retryBtn = document.getElementById('retryBtn');
+        const retryIcon = document.getElementById('retryIcon');
+
+        retryBtn.addEventListener('click', () => {
+            retryIcon.classList.add('animate-spin');
+            retryBtn.classList.add('opacity-80', 'cursor-not-allowed');
+            retryBtn.disabled = true;
+            
+            // Simulate check
+            setTimeout(() => {
+                retryIcon.classList.remove('animate-spin');
+                retryBtn.classList.remove('opacity-80', 'cursor-not-allowed');
+                retryBtn.disabled = false;
+                
+                // Visual feedback of "No change"
+                const originalText = retryBtn.innerHTML;
+                retryBtn.innerHTML = '<span class="material-symbols-outlined">error</span> Connection failed';
+                retryBtn.classList.replace('bg-primary', 'bg-error');
+                
+                setTimeout(() => {
+                    retryBtn.innerHTML = originalText;
+                    retryBtn.classList.replace('bg-error', 'bg-primary');
+                }, 2000);
+            }, 1500);
+        });
+    </script>
+
+
+</body></html>

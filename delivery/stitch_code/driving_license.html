@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Driving License Verification</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Custom micro-interactions */
+        .tap-scale:active {
+            transform: scale(0.98);
+            transition: transform 0.1s ease-out;
+        }
+
+        .upload-card-shimmer {
+            background: linear-gradient(90deg, transparent, rgba(183, 18, 42, 0.05), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite linear;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Hide scrollbars but keep functionality */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#271717",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#00504c",
+                        "tertiary-fixed-dim": "#71d7cf",
+                        "border": "#E5E5E5",
+                        "on-background": "#271717",
+                        "surface-container-low": "#fff0ef",
+                        "outline": "#8f6f6e",
+                        "on-primary-fixed-variant": "#92001c",
+                        "secondary": "#984800",
+                        "on-primary-container": "#fffbff",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#3e2c2b",
+                        "primary": "#b7122a",
+                        "text-secondary": "#6E6E6E",
+                        "surface": "#F8F8F8",
+                        "on-secondary": "#ffffff",
+                        "text-primary": "#1C1C1C",
+                        "on-primary-fixed": "#410007",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#ffb3b1",
+                        "secondary-container": "#fd811a",
+                        "surface-container-high": "#ffe1e0",
+                        "surface-variant": "#f9dcda",
+                        "tertiary-container": "#00837c",
+                        "surface-container-highest": "#f9dcda",
+                        "surface-tint": "#bb162c",
+                        "secondary-fixed-dim": "#ffb689",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#5b403f",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#733500",
+                        "on-tertiary-fixed": "#00201e",
+                        "on-secondary-fixed": "#311300",
+                        "error": "#D32F2F",
+                        "surface-container": "#ffe9e8",
+                        "on-tertiary-container": "#f3fffd",
+                        "tertiary": "#006762",
+                        "text-muted": "#9E9E9E",
+                        "tertiary-fixed": "#8ef4eb",
+                        "primary-container": "#db313f",
+                        "primary-dark": "#C81E2A",
+                        "inverse-on-surface": "#ffedeb",
+                        "surface-bright": "#fff8f7",
+                        "background": "#fff8f7",
+                        "surface-dim": "#f0d3d2",
+                        "secondary-fixed": "#ffdbc8",
+                        "on-secondary-container": "#5f2b00",
+                        "primary-fixed": "#ffdad8",
+                        "outline-variant": "#e4bebc",
+                        "success": "#2E7D32",
+                        "inverse-primary": "#ffb3b1",
+                        "warning": "#F5A623",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "16px",
+                        "xxl": "32px",
+                        "md": "12px",
+                        "xl": "24px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "screen-edge": "16px",
+                        "gutter": "12px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "title-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "caption": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col items-center">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface-container-lowest dark:bg-on-surface border-b border-outline-variant dark:border-outline flex items-center px-screen-edge h-14">
+<button class="tap-scale p-2 -ml-2 rounded-full hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="ml-2 font-headline-md text-headline-md font-bold text-primary">Driving License</h1>
+</header>
+<!-- Main Content Canvas -->
+<main class="w-full max-w-md pt-20 pb-28 px-screen-edge flex-1">
+<!-- Instructional Text -->
+<section class="mb-xl">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-sm">Verification Details</h2>
+<p class="font-body-md text-on-surface-variant">Please provide your license information for security verification. Ensure the photos are clear and readable.</p>
+</section>
+<!-- Form Section -->
+<form class="space-y-xl">
+<!-- Driving License Number Input -->
+<div class="space-y-xs">
+<label class="block font-label-md text-label-md text-on-surface-variant ml-1" for="dl-number">Driving License Number</label>
+<div class="relative">
+<input class="w-full h-14 px-lg bg-surface border-2 border-outline-variant rounded-xl focus:border-primary focus:ring-0 transition-all font-title-sm text-on-surface placeholder:text-outline" id="dl-number" placeholder="e.g. DL-1420100065432" type="text"/>
+<span class="material-symbols-outlined absolute right-lg top-1/2 -translate-y-1/2 text-outline">badge</span>
+</div>
+</div>
+<!-- Upload Grid (Bento Style) -->
+<div class="grid grid-cols-1 gap-lg">
+<!-- Front Side Card -->
+<div class="group relative bg-surface border-2 border-dashed border-outline-variant rounded-xl p-md flex flex-col items-center justify-center min-h-[220px] transition-all hover:border-primary hover:bg-surface-container cursor-pointer tap-scale">
+<div class="absolute inset-0 upload-card-shimmer opacity-0 group-hover:opacity-100 rounded-xl pointer-events-none"></div>
+<div class="relative w-full aspect-[16/9] mb-md overflow-hidden rounded-lg bg-surface-variant flex items-center justify-center">
+<img class="w-full h-full object-cover opacity-40 mix-blend-multiply" data-alt="A clean, professional mockup of the front side of a modern driving license with holographic security elements. The lighting is bright and even, highlighting the textured plastic surface and micro-text details against a neutral studio background. The aesthetic is corporate and high-fidelity, following a professional logistics service identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrflTo24qdl9LujrkyUzIAw9wLsR1o6LaH2Fk6nL8G3Qk6qu1XjlMq4K6-6_i4A6B-vb9Q5DdUNmfpqxps1sRMGDxXeY96vqXrDdawD71eZ_h9gUv1amalj6bs_aYfGUI9_RXCNd8fEz-D-VgZHje_DOlwYOhfWthWTlZBdAlFIRYeR9iSX7OOYeiauOBiHxlV_Kh-JFZb_Fdf3-DOjLrI3kxnI3TikFWGhFn4KMIwcXOLP3Vz_nNU"/>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[48px] mb-xs">add_a_photo</span>
+<span class="font-label-md text-label-md">Upload Front</span>
+</div>
+</div>
+<div class="w-full flex items-center justify-between px-xs">
+<span class="font-label-md text-on-surface-variant">License Front Side</span>
+<span class="material-symbols-outlined text-outline text-sm">info</span>
+</div>
+</div>
+<!-- Back Side Card -->
+<div class="group relative bg-surface border-2 border-dashed border-outline-variant rounded-xl p-md flex flex-col items-center justify-center min-h-[220px] transition-all hover:border-primary hover:bg-surface-container cursor-pointer tap-scale">
+<div class="absolute inset-0 upload-card-shimmer opacity-0 group-hover:opacity-100 rounded-xl pointer-events-none"></div>
+<div class="relative w-full aspect-[16/9] mb-md overflow-hidden rounded-lg bg-surface-variant flex items-center justify-center">
+<img class="w-full h-full object-cover opacity-40 mix-blend-multiply" data-alt="A detailed view of the reverse side of a driver's license showing technical codes, a signature area, and a magnetic strip. The image is captured with sharp focus and professional lighting that emphasizes the security patterns and tactile quality of the card material. The color palette is composed of soft greys and subtle security tints, matching a clean corporate UI style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFSg77ubnHQWfNpjqt0StEPP7IWGCMwi56_v6uRriSE9GiZA63fFR7hyHylAda4KTJUu9K-BGMhmsv-qnWMYQZnYDZAGSz3IM2hFAQgyAiKautClfLpmYGjI2W1eyNcxDZMKJKnS7VFFHX_V3R8FcRxxv7aSv1FtKH6t-OlcARpRIJ0M_AmHT9GMoXIBTEvs_CHe_hfiWH_ZWYIa0zuccNJttc9EbB5IpeUPR2SApYSlmRY31UnysE"/>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[48px] mb-xs">add_a_photo</span>
+<span class="font-label-md text-label-md">Upload Back</span>
+</div>
+</div>
+<div class="w-full flex items-center justify-between px-xs">
+<span class="font-label-md text-on-surface-variant">License Back Side</span>
+<span class="material-symbols-outlined text-outline text-sm">info</span>
+</div>
+</div>
+</div>
+<!-- Compliance Checkbox -->
+<div class="flex items-start gap-sm px-xs pt-xs">
+<input class="mt-1 w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary" id="consent" type="checkbox"/>
+<label class="font-body-md text-on-surface-variant" for="consent">
+                    I confirm that the documents provided are authentic and valid. I agree to the <a class="text-primary font-bold" href="#">Terms of Service</a>.
+                </label>
+</div>
+</form>
+</main>
+<!-- Bottom Navigation / Action Area -->
+<!-- Applying "Success/Confirmation" suppression logic: This is a focused task, but for the sake of the prompt components, we include the persistent Bottom Action Button and standard BottomNavBar as requested by the JSON shell mandate for top-level ecosystem items. -->
+<div class="fixed bottom-0 w-full bg-surface-container-lowest border-t border-outline-variant z-50">
+<!-- Floating Style CTA within the shell -->
+<div class="px-screen-edge pt-md pb-4">
+<button class="w-full h-14 bg-primary text-on-primary font-headline-md rounded-xl shadow-lg hover:bg-primary-dark transition-all transform active:scale-[0.98] flex items-center justify-center gap-sm">
+                Continue
+                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<!-- Shared Component: BottomNavBar -->
+<nav class="flex justify-around items-center h-16 w-full px-2 border-t border-outline-variant shadow-lg bg-surface-container-lowest">
+<div class="flex flex-col items-center justify-center text-primary bg-primary-fixed rounded-xl px-4 py-1 tap-scale">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">assignment_ind</span>
+<span class="font-label-md text-label-md">Registration</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all tap-scale">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Earnings</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all tap-scale">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="font-label-md text-label-md">Profile</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all tap-scale">
+<span class="material-symbols-outlined">support_agent</span>
+<span class="font-label-md text-label-md">Support</span>
+</div>
+</nav>
+</div>
+<!-- Micro-interaction Script -->
+<script>
+        // Simple input focus effects and upload card hover states
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('shadow-md');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('shadow-md');
+            });
+        });
+
+        // Toggle Active States on Bottom Nav (For Demo)
+        const navItems = document.querySelectorAll('nav > div');
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navItems.forEach(i => {
+                    i.className = 'flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all tap-scale';
+                    const icon = i.querySelector('.material-symbols-outlined');
+                    if(icon) icon.style.fontVariationSettings = "'FILL' 0";
+                });
+                item.className = 'flex flex-col items-center justify-center text-primary bg-primary-fixed rounded-xl px-4 py-1 tap-scale';
+                const activeIcon = item.querySelector('.material-symbols-outlined');
+                if(activeIcon) activeIcon.style.fontVariationSettings = "'FILL' 1";
+            });
+        });
+    </script>
+</body></html>

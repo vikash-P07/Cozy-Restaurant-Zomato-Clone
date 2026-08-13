@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>COZY Delivery Partner - Earnings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#bb162c",
+                    "on-primary-container": "#fffbff",
+                    "error": "#D32F2F",
+                    "surface-variant": "#f9dcda",
+                    "on-primary": "#ffffff",
+                    "primary-fixed": "#ffdad8",
+                    "surface-dim": "#f0d3d2",
+                    "surface-container-highest": "#f9dcda",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#5f2b00",
+                    "on-primary-fixed-variant": "#92001c",
+                    "outline-variant": "#e4bebc",
+                    "on-tertiary-fixed-variant": "#00504c",
+                    "on-surface-variant": "#5b403f",
+                    "primary-container": "#db313f",
+                    "on-surface": "#271717",
+                    "text-primary": "#1C1C1C",
+                    "success": "#2E7D32",
+                    "surface-container": "#ffe9e8",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "text-secondary": "#6E6E6E",
+                    "tertiary-fixed": "#8ef4eb",
+                    "surface": "#F8F8F8",
+                    "border": "#E5E5E5",
+                    "primary": "#b7122a",
+                    "on-background": "#271717",
+                    "inverse-on-surface": "#ffedeb",
+                    "secondary": "#984800",
+                    "background": "#fff8f7",
+                    "secondary-container": "#fd811a",
+                    "on-error": "#ffffff",
+                    "surface-container-high": "#ffe1e0",
+                    "on-secondary": "#ffffff",
+                    "warning": "#F5A623",
+                    "error-container": "#ffdad6",
+                    "surface-bright": "#fff8f7",
+                    "primary-dark": "#C81E2A",
+                    "on-tertiary-container": "#f3fffd",
+                    "tertiary-container": "#00837c",
+                    "secondary-fixed": "#ffdbc8",
+                    "on-secondary-fixed-variant": "#733500",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#3e2c2b",
+                    "on-primary-fixed": "#410007",
+                    "text-muted": "#9E9E9E",
+                    "on-secondary-fixed": "#311300",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#ffb689",
+                    "outline": "#8f6f6e",
+                    "on-tertiary-fixed": "#00201e",
+                    "tertiary": "#006762",
+                    "tertiary-fixed-dim": "#71d7cf",
+                    "surface-container-low": "#fff0ef",
+                    "inverse-primary": "#ffb3b1"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "xl": "24px",
+                    "sm": "8px",
+                    "lg": "16px",
+                    "md": "12px",
+                    "gutter": "12px",
+                    "screen-edge": "16px",
+                    "base": "4px",
+                    "xxl": "32px"
+            },
+            "fontFamily": {
+                    "title-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "caption": ["Inter"]
+            },
+            "fontSize": {
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #FFFFFF;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .bento-card {
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .bento-card:active {
+            transform: scale(0.97);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-text-primary antialiased pb-20 overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="w-full top-0 sticky bg-background border-b border-border z-50 flex justify-between items-center px-screen-edge h-14">
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-surface-container-low transition-colors rounded-full active:scale-95 duration-100">
+<span class="material-symbols-outlined text-primary">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Earnings</h1>
+</div>
+<button class="p-2 hover:bg-surface-container-low transition-colors rounded-full relative active:scale-95 duration-100">
+<span class="material-symbols-outlined text-primary">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-secondary rounded-full border-2 border-background"></span>
+</button>
+</header>
+<main class="max-w-4xl mx-auto px-screen-edge py-lg space-y-xl">
+<!-- Hero Hero Section - Wallet & Today -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="relative overflow-hidden rounded-xl bg-primary p-lg text-on-primary shadow-lg bento-card">
+<!-- Atmospheric background element -->
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-white/10 rounded-full blur-3xl"></div>
+<div class="relative z-10">
+<p class="font-label-md text-label-md opacity-80 mb-xs">Wallet Balance</p>
+<h2 class="font-headline-lg text-headline-lg text-3xl font-extrabold mb-lg">$124.50</h2>
+<div class="flex gap-md mt-xl">
+<button class="bg-white text-primary px-lg py-sm rounded-lg font-title-sm flex-1 text-center active:scale-95 transition-transform">
+                            Withdraw
+                        </button>
+<button class="bg-primary-dark/30 border border-white/20 text-white px-lg py-sm rounded-lg font-title-sm flex-1 text-center active:scale-95 transition-transform backdrop-blur-sm">
+                            Add Funds
+                        </button>
+</div>
+</div>
+</div>
+<div class="rounded-xl border border-border bg-surface p-lg bento-card flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<p class="font-label-md text-label-md text-text-secondary">Today's Earnings</p>
+<span class="bg-success/10 text-success px-sm py-[2px] rounded-full text-caption font-bold">+12% vs yesterday</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-3xl font-extrabold text-primary mt-sm">$45.50</h2>
+<p class="text-caption text-text-muted mt-base">8 deliveries completed today</p>
+</div>
+<div class="mt-lg h-2 w-full bg-border rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[70%]" style="transition: width 1s ease-out"></div>
+</div>
+<p class="text-caption text-text-secondary mt-base">Daily goal: $65.00</p>
+</div>
+</section>
+<!-- Analytics Quick Access -->
+<section>
+<button class="w-full flex items-center justify-between p-lg bg-surface-container-low rounded-xl border border-outline-variant hover:bg-surface-container-high transition-colors active:scale-95">
+<div class="flex items-center gap-md">
+<div class="bg-primary/10 p-sm rounded-lg">
+<span class="material-symbols-outlined text-primary">insights</span>
+</div>
+<div class="text-left">
+<p class="font-title-sm text-title-sm text-text-primary">View Analytics</p>
+<p class="text-caption text-text-muted">Analyze your performance trends</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary">chevron_right</span>
+</button>
+</section>
+<!-- Summary Metrics Bento Grid -->
+<section class="space-y-lg">
+<h3 class="font-headline-md text-headline-md text-text-primary px-base">Earnings Summary</h3>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-md">
+<div class="p-lg bg-background border border-border rounded-xl bento-card">
+<p class="text-caption text-text-secondary font-semibold uppercase tracking-wider mb-sm">Weekly</p>
+<p class="font-title-sm text-title-sm text-text-primary">$342.80</p>
+<div class="mt-md flex items-center gap-xs text-success">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span class="text-caption">4.2%</span>
+</div>
+</div>
+<div class="p-lg bg-background border border-border rounded-xl bento-card">
+<p class="text-caption text-text-secondary font-semibold uppercase tracking-wider mb-sm">Monthly</p>
+<p class="font-title-sm text-title-sm text-text-primary">$1,240.00</p>
+<div class="mt-md flex items-center gap-xs text-warning">
+<span class="material-symbols-outlined text-[16px]">trending_flat</span>
+<span class="text-caption">0.8%</span>
+</div>
+</div>
+<div class="p-lg bg-background border border-border rounded-xl bento-card col-span-2 md:col-span-1">
+<p class="text-caption text-text-secondary font-semibold uppercase tracking-wider mb-sm">Lifetime</p>
+<p class="font-title-sm text-title-sm text-text-primary">$15,400</p>
+<div class="mt-md flex items-center gap-xs text-primary">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span class="text-caption font-bold">Gold Tier</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Promotion/Tip Section (Asymmetric layout) -->
+<section class="flex flex-col md:flex-row gap-lg bg-surface-container-lowest rounded-2xl overflow-hidden border border-border">
+<div class="w-full md:w-1/2 h-48 md:h-auto overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="A cinematic, high-quality photograph of a professional delivery rider on a sleek motorcycle navigating a modern city at dusk. The warm streetlights create a sense of movement and professional velocity. The color palette is dominated by deep blues and vibrant reds, matching a clean light-mode corporate design system. The lighting is soft yet dramatic, highlighting the textures of high-performance gear." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoRmSakxnS23exg2nRtI7z32-2QiIukq_pxuoZP8XwdD6WOrhq1Nw3pFsmtBgBw2kN7CkRqVqIw3LhTx9pOtnN00M0E9bfUS-ktOlTR9KNH_N2xsN-EeLyTIZ-vex5S0GONnOPZH-GWQTkqY79TYN6UTsogs9sNwmruzn-zsLbP8Btr9JoIc1qNIzdZ1xySd9f8L67F9xmlYPkFakx1Jko_GdhlN9iBC6ZU5BX7mWcf8ZV3Rj41lCz"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-lg">
+<span class="bg-primary text-white text-[10px] font-bold px-sm py-1 rounded uppercase tracking-widest">Incentive</span>
+</div>
+</div>
+<div class="p-lg flex flex-col justify-center flex-1">
+<h4 class="font-title-sm text-title-sm text-text-primary mb-sm">Weekend Surge Bonus</h4>
+<p class="text-body-md text-text-secondary mb-lg">Complete 25 deliveries between Friday and Sunday to unlock a $50 instant bonus.</p>
+<div class="flex items-center gap-sm">
+<div class="flex-1 h-1.5 bg-border rounded-full">
+<div class="h-full bg-primary w-[35%] rounded-full"></div>
+</div>
+<span class="text-caption font-bold text-primary">9/25</span>
+</div>
+</div>
+</section>
+<!-- Recent Transactions -->
+<section class="space-y-md">
+<div class="flex justify-between items-center px-base">
+<h3 class="font-headline-md text-headline-md text-text-primary">Recent Transactions</h3>
+<button class="text-primary font-label-md text-label-md hover:underline">View All</button>
+</div>
+<div class="bg-white rounded-xl divide-y divide-border border border-border shadow-sm overflow-hidden">
+<div class="p-lg flex items-center justify-between hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex items-center gap-md">
+<div class="bg-surface p-sm rounded-full">
+<span class="material-symbols-outlined text-primary">local_shipping</span>
+</div>
+<div>
+<p class="font-title-sm text-title-sm text-text-primary">Order #84920</p>
+<p class="text-caption text-text-muted">Today, 2:45 PM â¢ Completed</p>
+</div>
+</div>
+<p class="font-title-sm text-title-sm text-success">+$6.40</p>
+</div>
+<div class="p-lg flex items-center justify-between hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex items-center gap-md">
+<div class="bg-surface p-sm rounded-full">
+<span class="material-symbols-outlined text-secondary">account_balance_wallet</span>
+</div>
+<div>
+<p class="font-title-sm text-title-sm text-text-primary">Payout to Bank</p>
+<p class="text-caption text-text-muted">Yesterday, 9:15 AM â¢ Pending</p>
+</div>
+</div>
+<p class="font-title-sm text-title-sm text-text-primary">-$150.00</p>
+</div>
+<div class="p-lg flex items-center justify-between hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex items-center gap-md">
+<div class="bg-surface p-sm rounded-full">
+<span class="material-symbols-outlined text-primary">local_shipping</span>
+</div>
+<div>
+<p class="font-title-sm text-title-sm text-text-primary">Order #84812</p>
+<p class="text-caption text-text-muted">Oct 24, 8:20 PM â¢ Completed</p>
+</div>
+</div>
+<p class="font-title-sm text-title-sm text-success">+$12.10</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-16 px-4 bg-background border-t border-border z-50 rounded-t-xl shadow-md">
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150 ease-out">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150 ease-out">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="font-label-md text-label-md">Deliveries</span>
+</button>
+<button class="flex flex-col items-center justify-center text-primary bg-primary-fixed-dim/20 rounded-full px-4 py-1 active:scale-90 duration-150 ease-out">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-label-md text-label-md font-bold">Earnings</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150 ease-out">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</button>
+</nav>
+<script>
+        // Simple interactive feedback for bento cards
+        document.querySelectorAll('.bento-card').forEach(card => {
+            card.addEventListener('touchstart', () => {
+                card.style.transform = 'scale(0.98)';
+            });
+            card.addEventListener('touchend', () => {
+                card.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body></html>

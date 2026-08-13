@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Incentives - COZY Delivery Partner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFFFF;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+        }
+        @keyframes pulse-subtle {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+        .animate-pulse-slow {
+            animation: pulse-subtle 3s infinite ease-in-out;
+        }
+        .progress-glow {
+            box-shadow: 0 0 15px rgba(252, 128, 25, 0.4);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#bb162c",
+                        "on-primary-container": "#fffbff",
+                        "error": "#D32F2F",
+                        "surface-variant": "#f9dcda",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#ffdad8",
+                        "surface-dim": "#f0d3d2",
+                        "surface-container-highest": "#f9dcda",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#5f2b00",
+                        "on-primary-fixed-variant": "#92001c",
+                        "outline-variant": "#e4bebc",
+                        "on-tertiary-fixed-variant": "#00504c",
+                        "on-surface-variant": "#5b403f",
+                        "primary-container": "#db313f",
+                        "on-surface": "#271717",
+                        "text-primary": "#1C1C1C",
+                        "success": "#2E7D32",
+                        "surface-container": "#ffe9e8",
+                        "primary-fixed-dim": "#ffb3b1",
+                        "text-secondary": "#6E6E6E",
+                        "tertiary-fixed": "#8ef4eb",
+                        "surface": "#F8F8F8",
+                        "border": "#E5E5E5",
+                        "primary": "#b7122a",
+                        "on-background": "#271717",
+                        "inverse-on-surface": "#ffedeb",
+                        "secondary": "#FC8019", /* Overridden from prompt for brand consistency */
+                        "background": "#FFFFFF",
+                        "secondary-container": "#fd811a",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#ffe1e0",
+                        "on-secondary": "#ffffff",
+                        "warning": "#F5A623",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#fff8f7",
+                        "primary-dark": "#C81E2A",
+                        "on-tertiary-container": "#f3fffd",
+                        "tertiary-container": "#00837c",
+                        "secondary-fixed": "#ffdbc8",
+                        "on-secondary-fixed-variant": "#733500",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#3e2c2b",
+                        "on-primary-fixed": "#410007",
+                        "text-muted": "#9E9E9E",
+                        "on-secondary-fixed": "#311300",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#ffb689",
+                        "outline": "#8f6f6e",
+                        "on-tertiary-fixed": "#00201e",
+                        "tertiary": "#006762",
+                        "tertiary-fixed-dim": "#71d7cf",
+                        "surface-container-low": "#fff0ef",
+                        "inverse-primary": "#ffb3b1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "12px",
+                        "xxl": "24px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "xl": "24px",
+                        "sm": "8px",
+                        "lg": "16px",
+                        "md": "12px",
+                        "gutter": "12px",
+                        "screen-edge": "16px",
+                        "base": "4px",
+                        "xxl": "32px"
+                    },
+                    "fontFamily": {
+                        "title-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "caption": ["Inter"]
+                    },
+                    "fontSize": {
+                        "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-text-primary antialiased pb-24">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-40 bg-background/80 backdrop-blur-md flex justify-between items-center px-screen-edge h-14 w-full border-b border-border">
+<div class="flex items-center gap-3">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors active:scale-95">
+<span class="material-symbols-outlined text-text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Incentives</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-text-primary">notifications</span>
+</button>
+</header>
+<main class="max-w-3xl mx-auto px-screen-edge py-lg space-y-xl">
+<!-- Daily Incentive - Bento Style Hero -->
+<section class="space-y-md">
+<div class="flex justify-between items-end">
+<h2 class="font-title-sm text-title-sm">Daily Incentive</h2>
+<span class="text-secondary font-bold font-label-md text-label-md">Expires in 4h 22m</span>
+</div>
+<div class="relative overflow-hidden bg-surface-container-lowest border border-border p-xl rounded-xxl shadow-sm group">
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-secondary/5 rounded-full blur-3xl group-hover:bg-secondary/10 transition-colors"></div>
+<div class="flex justify-between items-start mb-lg relative z-10">
+<div>
+<p class="font-body-md text-text-secondary">Complete 10 orders</p>
+<p class="font-headline-lg text-headline-lg text-primary mt-1">Get $5.00 Bonus</p>
+</div>
+<div class="bg-secondary/10 p-md rounded-xl">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+</div>
+</div>
+<div class="space-y-sm relative z-10">
+<div class="flex justify-between font-label-md text-label-md">
+<span class="text-text-primary">Progress: 8 of 10</span>
+<span class="text-secondary">80%</span>
+</div>
+<div class="h-4 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary progress-glow rounded-full transition-all duration-700 ease-out" style="width: 80%;"></div>
+</div>
+</div>
+<p class="mt-md font-caption text-caption text-text-muted italic">Almost there! Just 2 more orders to unlock your daily boost.</p>
+</div>
+</section>
+<!-- Weekly Challenges - Horizontal Scroll / Grid -->
+<section class="space-y-md">
+<div class="flex justify-between items-center">
+<h2 class="font-title-sm text-title-sm">Weekly Challenges</h2>
+<button class="text-primary font-label-md text-label-md hover:underline">View All</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Challenge 1 -->
+<div class="border border-border p-lg rounded-xl flex flex-col justify-between hover:border-secondary/30 transition-colors bg-white">
+<div class="flex gap-lg items-start">
+<div class="w-12 h-12 bg-surface rounded-lg flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary">speed</span>
+</div>
+<div class="space-y-1">
+<h3 class="font-label-md text-label-md text-text-primary">Speed Demon</h3>
+<p class="font-caption text-caption text-text-secondary line-clamp-2">Maintain &lt; 20 min delivery time for 15 orders this week.</p>
+</div>
+</div>
+<div class="mt-lg flex items-center justify-between gap-xl">
+<div class="flex-1 h-1.5 bg-surface rounded-full">
+<div class="h-full bg-secondary rounded-full" style="width: 45%;"></div>
+</div>
+<span class="font-caption text-caption font-bold text-secondary">7/15</span>
+</div>
+</div>
+<!-- Challenge 2 -->
+<div class="border border-border p-lg rounded-xl flex flex-col justify-between hover:border-secondary/30 transition-colors bg-white">
+<div class="flex gap-lg items-start">
+<div class="w-12 h-12 bg-surface rounded-lg flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary">star_half</span>
+</div>
+<div class="space-y-1">
+<h3 class="font-label-md text-label-md text-text-primary">Prime Service</h3>
+<p class="font-caption text-caption text-text-secondary line-clamp-2">Get 5 consecutive 5-star ratings from customers.</p>
+</div>
+</div>
+<div class="mt-lg flex items-center justify-between gap-xl">
+<div class="flex-1 h-1.5 bg-surface rounded-full">
+<div class="h-full bg-secondary rounded-full" style="width: 60%;"></div>
+</div>
+<span class="font-caption text-caption font-bold text-secondary">3/5</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Monthly Milestone Preview -->
+<section class="space-y-md">
+<h2 class="font-title-sm text-title-sm">Monthly Milestone</h2>
+<div class="relative h-48 rounded-xxl overflow-hidden bg-inverse-surface group cursor-pointer">
+<div class="absolute inset-0 opacity-40 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="A cinematic, high-contrast shot of a sleek delivery motor scooter parked under glowing urban neon lights at night. The lighting creates a vibrant atmosphere of efficiency and speed. The color palette is dominated by deep charcoal and electric orange highlights, reflecting a modern, high-tech logistics aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAY6p1R8bo7LabQe2mavjKtGv2hf-AxdC-8w2TR0i1XAmJ5hAB8Lsb50RZCD1F3wlu6w-9Mq8nm9_ptkk48MuMQCHvcyTvgoMAliCFoEo7Y4Is2Ctkqp3K3Wm-IRDIoszYsfEk79potFhGFi42GtBC1DOjD_ySOLqOv-ynVZp3QvjMG2l5Hvp0ErfgoLBN1dFQ9J1VfODM0o7wxlZ4vOj2ddCnW7PfJjUzuz4wuVVsBTAMihRd11x0x')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<div class="absolute bottom-lg left-lg right-lg text-white space-y-md">
+<div class="flex justify-between items-end">
+<div>
+<p class="font-label-md text-label-md text-white/70">June Milestone</p>
+<h3 class="font-headline-md text-headline-md font-extrabold">The Golden Hub Unlock</h3>
+</div>
+<div class="text-right">
+<span class="font-headline-lg text-headline-lg text-secondary">$150</span>
+<p class="font-caption text-caption text-white/70">Potential Bonus</p>
+</div>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between text-white/90 font-caption text-caption">
+<span>212 / 300 Orders Completed</span>
+<span>71%</span>
+</div>
+<div class="h-2 w-full bg-white/20 rounded-full">
+<div class="h-full bg-white rounded-full" style="width: 71%;"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Reward Cards & Badges -->
+<section class="space-y-md">
+<h2 class="font-title-sm text-title-sm">Recent Achievements</h2>
+<div class="flex gap-md overflow-x-auto pb-4 -mx-screen-edge px-screen-edge no-scrollbar">
+<!-- Badge 1 -->
+<div class="flex-shrink-0 w-36 h-48 bg-surface rounded-xl border border-border p-md flex flex-col items-center justify-center text-center space-y-sm hover:shadow-md transition-shadow">
+<div class="w-16 h-16 bg-white rounded-full shadow-sm flex items-center justify-center mb-md border-4 border-secondary/10">
+<span class="material-symbols-outlined text-secondary scale-125" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<p class="font-label-md text-label-md text-text-primary">Top 5% Rider</p>
+<p class="font-caption text-caption text-text-secondary">May Achievement</p>
+</div>
+<!-- Badge 2 -->
+<div class="flex-shrink-0 w-36 h-48 bg-surface rounded-xl border border-border p-md flex flex-col items-center justify-center text-center space-y-sm hover:shadow-md transition-shadow">
+<div class="w-16 h-16 bg-white rounded-full shadow-sm flex items-center justify-center mb-md border-4 border-success/10">
+<span class="material-symbols-outlined text-success scale-125" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<p class="font-label-md text-label-md text-text-primary">Safety Pro</p>
+<p class="font-caption text-caption text-text-secondary">Zero Complaints</p>
+</div>
+<!-- Badge 3 -->
+<div class="flex-shrink-0 w-36 h-48 bg-surface rounded-xl border border-border p-md flex flex-col items-center justify-center text-center space-y-sm hover:shadow-md transition-shadow">
+<div class="w-16 h-16 bg-white rounded-full shadow-sm flex items-center justify-center mb-md border-4 border-primary/10">
+<span class="material-symbols-outlined text-primary scale-125" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<p class="font-label-md text-label-md text-text-primary">Night Owl</p>
+<p class="font-caption text-caption text-text-secondary">Late Night Hero</p>
+</div>
+<!-- Lock State Perk -->
+<div class="flex-shrink-0 w-36 h-48 bg-surface/50 border border-dashed border-border rounded-xl p-md flex flex-col items-center justify-center text-center space-y-sm grayscale opacity-60">
+<div class="w-16 h-16 bg-surface-container rounded-full flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-text-muted">lock</span>
+</div>
+<p class="font-label-md text-label-md text-text-muted">Fuel Credit</p>
+<p class="font-caption text-caption text-text-muted">Coming Soon</p>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="pt-lg">
+<button class="w-full h-14 bg-primary text-on-primary font-title-sm text-title-sm rounded-xl flex items-center justify-center gap-md active:scale-[0.98] transition-transform shadow-lg shadow-primary/20">
+<span>Start New Delivery</span>
+<span class="material-symbols-outlined">directions_bike</span>
+</button>
+<p class="text-center mt-md font-caption text-caption text-text-secondary">Every delivery brings you closer to your goals.</p>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-16 px-4 bg-background border-t border-border z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span>
+<span class="font-label-md text-label-md">Deliveries</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary bg-primary-fixed-dim/20 rounded-full px-4 py-1 active:scale-90 duration-150 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="payments" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-label-md text-label-md font-bold">Earnings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple interaction for progress bars
+        document.addEventListener('DOMContentLoaded', () => {
+            const bars = document.querySelectorAll('.h-full');
+            bars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 300);
+            });
+        });
+    </script>
+</body></html>

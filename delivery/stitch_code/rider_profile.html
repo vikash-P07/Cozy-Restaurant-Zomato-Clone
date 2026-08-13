@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Rider Profile - Earnings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#e4bebc",
+                    "secondary-fixed-dim": "#ffb689",
+                    "surface-dim": "#f0d3d2",
+                    "secondary-fixed": "#ffdbc8",
+                    "on-primary-container": "#fffbff",
+                    "primary-fixed": "#ffdad8",
+                    "border": "#E5E5E5",
+                    "inverse-surface": "#3e2c2b",
+                    "tertiary": "#006762",
+                    "secondary": "#984800",
+                    "inverse-on-surface": "#ffedeb",
+                    "error": "#D32F2F",
+                    "surface-container-low": "#fff0ef",
+                    "primary-container": "#db313f",
+                    "secondary-container": "#fd811a",
+                    "text-primary": "#1C1C1C",
+                    "tertiary-fixed-dim": "#71d7cf",
+                    "on-primary": "#ffffff",
+                    "surface-container-high": "#ffe1e0",
+                    "background": "#fff8f7",
+                    "on-tertiary-container": "#f3fffd",
+                    "text-secondary": "#6E6E6E",
+                    "on-secondary-fixed-variant": "#733500",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-container": "#5f2b00",
+                    "surface": "#F8F8F8",
+                    "surface-variant": "#f9dcda",
+                    "on-surface-variant": "#5b403f",
+                    "on-background": "#271717",
+                    "surface-container-highest": "#f9dcda",
+                    "success": "#2E7D32",
+                    "surface-container": "#ffe9e8",
+                    "surface-tint": "#bb162c",
+                    "on-secondary-fixed": "#311300",
+                    "on-tertiary-fixed": "#00201e",
+                    "outline": "#8f6f6e",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed": "#8ef4eb",
+                    "warning": "#F5A623",
+                    "primary-dark": "#C81E2A",
+                    "inverse-primary": "#ffb3b1",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "on-tertiary-fixed-variant": "#00504c",
+                    "text-muted": "#9E9E9E",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#fff8f7",
+                    "on-primary-fixed": "#410007",
+                    "error-container": "#ffdad6",
+                    "on-surface": "#271717",
+                    "primary": "#b7122a",
+                    "on-primary-fixed-variant": "#92001c",
+                    "tertiary-container": "#00837c",
+                    "on-tertiary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "24px",
+                    "md": "12px",
+                    "gutter": "12px",
+                    "sm": "8px",
+                    "xs": "4px",
+                    "screen-edge": "16px",
+                    "base": "4px",
+                    "lg": "16px",
+                    "xxl": "32px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "title-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "caption": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #ffffff;
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-nav-bg {
+            background: rgba(183, 18, 42, 0.1);
+        }
+        .bento-card {
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .bento-card:active {
+            transform: scale(0.98);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-white min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-background dark:bg-background border-b border-border dark:border-outline-variant flex justify-between items-center px-screen-edge h-14 w-full z-40">
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-container-low transition-colors p-2 rounded-full active:scale-95 duration-100">
+<span class="material-symbols-outlined text-primary" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary">Earnings</h1>
+</div>
+<div class="flex items-center">
+<button class="hover:bg-surface-container-low transition-colors p-2 rounded-full active:scale-95 duration-100">
+<span class="material-symbols-outlined text-primary" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<main class="max-w-md mx-auto px-screen-edge mt-xl space-y-xl">
+<!-- Profile Hero Section (Asymmetric / Modern) -->
+<section class="relative">
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Profile Image & Status -->
+<div class="col-span-5 relative">
+<div class="aspect-square rounded-xl overflow-hidden shadow-sm border border-border">
+<img class="w-full h-full object-cover" data-alt="A professional close-up portrait of John Doe, a middle-aged delivery rider with a warm, confident smile. He is wearing a clean, branded red polo shirt against a neutral grey studio background. The lighting is soft and high-key, emphasizing a modern corporate and trustworthy aesthetic. High-quality commercial photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKBZwZoH_ROZtgQ_BaWTwvzMchFSofDl85bZXHxJe3RpN62pyk7ThgBdPdLzNorfuY1U-LBBKDxiOzNQKmLYDMWtQWJ0N9CnOu5pJUpOgAQqtpRM63aG1p5ajKb4VRskol16s4ma_lxkvrPExA_YmhDwq8QYL3fOoY2VUStJQjfz1K7esfL936KdvteWhx2KzI-TwJPuPuKCOGQ7zBNkWKxOFmQem2bMyyxVLVFBhc_-jQeclS_sU0"/>
+</div>
+<div class="absolute -bottom-2 -right-2 bg-success text-white px-3 py-1 rounded-full text-caption flex items-center gap-1 shadow-md border-2 border-white">
+<span class="w-2 h-2 bg-white rounded-full animate-pulse"></span>
+                        Online
+                    </div>
+</div>
+<!-- Basic Info -->
+<div class="col-span-7 flex flex-col justify-center pl-2">
+<h2 class="font-headline-lg text-headline-lg text-text-primary">John Doe</h2>
+<p class="font-label-md text-label-md text-text-muted mt-xs">ID: COZY-9921</p>
+<div class="flex items-center gap-1 mt-sm bg-surface-container-low w-fit px-2 py-0.5 rounded-lg">
+<span class="material-symbols-outlined text-warning text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md text-text-primary">4.8</span>
+<span class="font-caption text-caption text-text-muted">(1.2k)</span>
+</div>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full mt-lg bg-primary text-on-primary py-3 rounded-xl font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-primary-dark transition-all active:scale-95 duration-100 shadow-md">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+                Edit Profile
+            </button>
+</section>
+<!-- Bento Grid Stats & Contact -->
+<section class="grid grid-cols-2 gap-gutter">
+<!-- Contact Info -->
+<div class="col-span-2 bento-card bg-surface border border-border p-md rounded-xl space-y-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-fixed-dim/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="call">call</span>
+</div>
+<div>
+<p class="font-caption text-caption text-text-muted">Mobile</p>
+<p class="font-title-sm text-title-sm text-text-primary">+1 234 567 8900</p>
+</div>
+</div>
+<div class="h-px bg-border w-full"></div>
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-fixed-dim/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="mail">mail</span>
+</div>
+<div>
+<p class="font-caption text-caption text-text-muted">Email</p>
+<p class="font-title-sm text-title-sm text-text-primary">john.doe@logistics.com</p>
+</div>
+</div>
+</div>
+<!-- Delivery Stats (Visualized) -->
+<div class="col-span-1 bento-card bg-secondary-container/10 border border-secondary-container/20 p-md rounded-xl flex flex-col justify-between">
+<span class="material-symbols-outlined text-secondary-container text-3xl" data-icon="local_shipping">local_shipping</span>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-secondary-container">2,482</h3>
+<p class="font-caption text-caption text-on-secondary-fixed-variant">Deliveries</p>
+</div>
+</div>
+<div class="col-span-1 bento-card bg-primary-container/10 border border-primary-container/20 p-md rounded-xl flex flex-col justify-between">
+<span class="material-symbols-outlined text-primary-container text-3xl" data-icon="payments">payments</span>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-primary-fixed-variant">$14.2k</h3>
+<p class="font-caption text-caption text-on-primary-fixed-variant">Earnings</p>
+</div>
+</div>
+<!-- Recent Activity Link -->
+<div class="col-span-2 bento-card bg-surface border border-border p-md rounded-xl flex justify-between items-center group cursor-pointer hover:bg-surface-container-low">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-text-secondary" data-icon="history">history</span>
+<span class="font-title-sm text-title-sm text-text-primary">Performance History</span>
+</div>
+<span class="material-symbols-outlined text-text-muted group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</div>
+</section>
+<!-- Compliance & Security Section -->
+<section class="space-y-md">
+<h3 class="font-label-md text-label-md text-text-muted uppercase tracking-wider">Security &amp; Vehicle</h3>
+<div class="space-y-sm">
+<div class="flex items-center justify-between p-lg bg-surface-container-lowest border border-border rounded-xl">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-success" data-icon="verified_user">verified_user</span>
+<span class="font-body-md text-body-md text-text-primary">ID Verified</span>
+</div>
+<span class="material-symbols-outlined text-success text-sm" data-icon="check_circle">check_circle</span>
+</div>
+<div class="flex items-center justify-between p-lg bg-surface-container-lowest border border-border rounded-xl">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-text-secondary" data-icon="directions_bike">directions_bike</span>
+<span class="font-body-md text-body-md text-text-primary">Honda Activa 5G</span>
+</div>
+<span class="font-caption text-caption text-primary">Details</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-16 px-4 bg-background border-t border-border z-50 rounded-t-xl shadow-md">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span>
+<span class="font-label-md text-label-md">Deliveries</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-md text-label-md">Earnings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary bg-primary-fixed-dim/20 rounded-full px-4 py-1 active:scale-90 duration-150 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="person" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for cards
+        document.querySelectorAll('.bento-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.classList.add('shadow-md');
+            });
+            card.addEventListener('mouseleave', () => {
+                card.classList.remove('shadow-md');
+            });
+        });
+    </script>
+</body></html>

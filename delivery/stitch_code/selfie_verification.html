@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Selfie Verification | Delivery Partner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#271717",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#00504c",
+                        "tertiary-fixed-dim": "#71d7cf",
+                        "border": "#E5E5E5",
+                        "on-background": "#271717",
+                        "surface-container-low": "#fff0ef",
+                        "outline": "#8f6f6e",
+                        "on-primary-fixed-variant": "#92001c",
+                        "secondary": "#984800",
+                        "on-primary-container": "#fffbff",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#3e2c2b",
+                        "primary": "#b7122a",
+                        "text-secondary": "#6E6E6E",
+                        "surface": "#F8F8F8",
+                        "on-secondary": "#ffffff",
+                        "text-primary": "#1C1C1C",
+                        "on-primary-fixed": "#410007",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#ffb3b1",
+                        "secondary-container": "#fd811a",
+                        "surface-container-high": "#ffe1e0",
+                        "surface-variant": "#f9dcda",
+                        "tertiary-container": "#00837c",
+                        "surface-container-highest": "#f9dcda",
+                        "surface-tint": "#bb162c",
+                        "secondary-fixed-dim": "#ffb689",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#5b403f",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#733500",
+                        "on-tertiary-fixed": "#00201e",
+                        "on-secondary-fixed": "#311300",
+                        "error": "#D32F2F",
+                        "surface-container": "#ffe9e8",
+                        "on-tertiary-container": "#f3fffd",
+                        "tertiary": "#006762",
+                        "text-muted": "#9E9E9E",
+                        "tertiary-fixed": "#8ef4eb",
+                        "primary-container": "#db313f",
+                        "primary-dark": "#C81E2A",
+                        "inverse-on-surface": "#ffedeb",
+                        "surface-bright": "#fff8f7",
+                        "background": "#fff8f7",
+                        "surface-dim": "#f0d3d2",
+                        "secondary-fixed": "#ffdbc8",
+                        "on-secondary-container": "#5f2b00",
+                        "primary-fixed": "#ffdad8",
+                        "outline-variant": "#e4bebc",
+                        "success": "#2E7D32",
+                        "inverse-primary": "#ffb3b1",
+                        "warning": "#F5A623",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "16px",
+                        "xxl": "32px",
+                        "md": "12px",
+                        "xl": "24px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "screen-edge": "16px",
+                        "gutter": "12px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "title-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "caption": ["Inter"],
+                        "body-md": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .camera-overlay {
+            mask-image: radial-gradient(ellipse 200px 280px at 50% 50%, transparent 100%, black 100%);
+            -webkit-mask-image: radial-gradient(ellipse 160px 220px at 50% 45%, transparent 99%, black 100%);
+        }
+        .shutter-effect {
+            animation: shutter 0.3s ease-out;
+        }
+        @keyframes shutter {
+            0% { opacity: 1; }
+            50% { opacity: 0; background: white; }
+            100% { opacity: 1; }
+        }
+        .guide-line {
+            border: 2px dashed rgba(255, 255, 255, 0.5);
+            border-radius: 50% / 50%;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex flex-col min-h-screen text-on-surface">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface-container-lowest flex items-center px-screen-edge h-14 w-full border-b border-outline-variant">
+<button class="mr-4 p-2 rounded-full hover:bg-surface-variant transition-colors active:scale-95 duration-100 ease-in-out">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Selfie Verification</h1>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-14 pb-32 px-screen-edge flex flex-col items-center">
+<!-- Instructional Header -->
+<div class="w-full max-w-md mt-xl mb-xl text-center">
+<h2 class="font-headline-lg text-headline-lg text-text-primary mb-sm">Look into the camera</h2>
+<p class="font-body-md text-body-md text-on-surface-variant px-lg">Position your face within the oval and ensure good lighting for a clear verification photo.</p>
+</div>
+<!-- Camera Viewport Container -->
+<div class="relative w-full max-w-sm aspect-[3/4] bg-on-surface rounded-[2rem] overflow-hidden shadow-2xl group">
+<!-- Simulated Camera Feed -->
+<div class="absolute inset-0 w-full h-full bg-cover bg-center transition-transform duration-700" data-alt="A high-resolution POV shot of a modern smartphone camera interface showing a clear, brightly lit interior background with soft bokeh. The scene is professional and minimalist, reflecting a secure delivery partner application environment. The lighting is neutral and even, highlighting a clean architectural space in the background. The aesthetic is contemporary, corporate, and focuses on security and clarity." id="camera-feed" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBQCkfdmmzAAIHYi-qR6pq_GBdWgzw-nBoXGJVw51n_w9LZMfT9rPGIVlIvEOqfU4rkQ4nKfFLNfPtQjMLCwpBmvP81elUHZekWXWH_hkXKsWpX2ItSkVfV668otqZZMnf2emhd03Uf6xNU_T8BUF_QO7SrI25myztbEfT1PpKG67m5xpEVzOgpxaY_Fwzk2GW3DzaIJEEp7cowwv_Xu6IcK1PRfrgtAf7634Wf47Xy7fkT-Ujz1p9p')">
+</div>
+<!-- Face Guide Overlay -->
+<div class="absolute inset-0 camera-overlay bg-black/40"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-[200px] h-[280px] border-4 border-primary-fixed rounded-[50%/45%] relative mt-[-10%]">
+<!-- Scanning Animation / Guide Accents -->
+<div class="absolute -top-1 -left-1 w-8 h-8 border-t-4 border-l-4 border-white rounded-tl-xl"></div>
+<div class="absolute -top-1 -right-1 w-8 h-8 border-t-4 border-r-4 border-white rounded-tr-xl"></div>
+<div class="absolute -bottom-1 -left-1 w-8 h-8 border-b-4 border-l-4 border-white rounded-bl-xl"></div>
+<div class="absolute -bottom-1 -right-1 w-8 h-8 border-b-4 border-r-4 border-white rounded-br-xl"></div>
+</div>
+</div>
+<!-- Real-time Status -->
+<div class="absolute bottom-lg left-1/2 -translate-x-1/2 bg-on-surface/60 backdrop-blur-md px-lg py-sm rounded-full flex items-center gap-xs">
+<span class="w-2 h-2 bg-success rounded-full animate-pulse"></span>
+<span class="text-white font-label-md text-label-md">Face Detected</span>
+</div>
+</div>
+<!-- Camera Controls -->
+<div class="w-full max-w-md mt-xl grid grid-cols-2 gap-lg">
+<button class="hidden flex items-center justify-center gap-sm h-12 border-2 border-primary text-primary font-label-md text-label-md rounded-xl hover:bg-surface-variant transition-all active:scale-95" id="btn-retake">
+<span class="material-symbols-outlined text-[20px]">refresh</span>
+                Retake
+            </button>
+<button class="col-span-2 flex items-center justify-center gap-sm h-14 bg-primary text-on-primary font-title-sm text-title-sm rounded-xl shadow-lg hover:bg-primary-dark transition-all active:scale-95" id="btn-capture">
+<span class="material-symbols-outlined text-[24px]">photo_camera</span>
+                Capture Selfie
+            </button>
+</div>
+<!-- Verification Checklist -->
+<div class="w-full max-w-md mt-xxl p-lg bg-surface-container rounded-xl border border-outline-variant/30">
+<div class="flex items-start gap-md mb-md">
+<span class="material-symbols-outlined text-success">check_circle</span>
+<div>
+<p class="font-title-sm text-title-sm text-on-surface">Good Lighting</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Make sure your face is clearly visible.</p>
+</div>
+</div>
+<div class="flex items-start gap-md">
+<span class="material-symbols-outlined text-success">check_circle</span>
+<div>
+<p class="font-title-sm text-title-sm text-on-surface">No Accessories</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Remove sunglasses, masks, or hats.</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation / CTA Shell -->
+<div class="fixed bottom-0 w-full bg-surface-container-lowest border-t border-outline-variant p-lg z-50">
+<div class="max-w-md mx-auto">
+<button class="w-full h-14 bg-on-surface-variant/20 text-on-surface-variant/40 font-title-sm text-title-sm rounded-xl cursor-not-allowed transition-all" disabled="" id="btn-continue">
+                Continue
+            </button>
+</div>
+</div>
+<!-- Micro-interactions Script -->
+<script>
+        const btnCapture = document.getElementById('btn-capture');
+        const btnRetake = document.getElementById('btn-retake');
+        const btnContinue = document.getElementById('btn-continue');
+        const cameraFeed = document.getElementById('camera-feed');
+
+        btnCapture.addEventListener('click', () => {
+            // Shutter effect
+            cameraFeed.classList.add('shutter-effect');
+            setTimeout(() => cameraFeed.classList.remove('shutter-effect'), 300);
+
+            // UI State Change
+            btnCapture.classList.add('hidden');
+            btnRetake.classList.remove('hidden');
+            btnRetake.classList.add('col-span-1');
+            
+            // Enable Continue
+            btnContinue.disabled = false;
+            btnContinue.classList.remove('bg-on-surface-variant/20', 'text-on-surface-variant/40', 'cursor-not-allowed');
+            btnContinue.classList.add('bg-primary', 'text-on-primary', 'shadow-lg', 'hover:bg-primary-dark', 'active:scale-95');
+            
+            // Visual Confirmation
+            const feedback = document.querySelector('.bg-on-surface\\/60');
+            feedback.innerHTML = `<span class="material-symbols-outlined text-success text-[18px]">check</span><span class="text-white font-label-md text-label-md">Image Captured</span>`;
+        });
+
+        btnRetake.addEventListener('click', () => {
+            btnCapture.classList.remove('hidden');
+            btnRetake.classList.add('hidden');
+            
+            btnContinue.disabled = true;
+            btnContinue.classList.add('bg-on-surface-variant/20', 'text-on-surface-variant/40', 'cursor-not-allowed');
+            btnContinue.classList.remove('bg-primary', 'text-on-primary', 'shadow-lg', 'hover:bg-primary-dark', 'active:scale-95');
+            
+            const feedback = document.querySelector('.bg-on-surface\\/60');
+            feedback.innerHTML = `<span class="w-2 h-2 bg-success rounded-full animate-pulse"></span><span class="text-white font-label-md text-label-md">Face Detected</span>`;
+        });
+    </script>
+</body></html>

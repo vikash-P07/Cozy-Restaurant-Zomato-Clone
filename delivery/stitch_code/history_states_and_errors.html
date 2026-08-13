@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Delivery Pro - App States</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container": "#ffe9e8",
+                      "error-container": "#ffdad6",
+                      "tertiary-container": "#00837c",
+                      "surface-tint": "#bb162c",
+                      "on-tertiary-container": "#f3fffd",
+                      "on-background": "#271717",
+                      "surface-container-highest": "#f9dcda",
+                      "on-primary-container": "#fffbff",
+                      "on-tertiary-fixed": "#00201e",
+                      "on-error": "#ffffff",
+                      "surface-container-low": "#fff0ef",
+                      "secondary-container": "#fd811a",
+                      "inverse-primary": "#ffb3b1",
+                      "on-secondary-fixed-variant": "#733500",
+                      "on-surface": "#271717",
+                      "on-secondary-fixed": "#311300",
+                      "surface-container-lowest": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "primary-fixed-dim": "#ffb3b1",
+                      "on-tertiary": "#ffffff",
+                      "surface": "#F8F8F8",
+                      "text-secondary": "#6E6E6E",
+                      "text-muted": "#9E9E9E",
+                      "on-tertiary-fixed-variant": "#00504c",
+                      "on-surface-variant": "#5b403f",
+                      "on-primary-fixed-variant": "#92001c",
+                      "surface-variant": "#f9dcda",
+                      "border": "#E5E5E5",
+                      "secondary-fixed-dim": "#ffb689",
+                      "primary-dark": "#C81E2A",
+                      "outline": "#8f6f6e",
+                      "tertiary-fixed": "#8ef4eb",
+                      "primary-fixed": "#ffdad8",
+                      "error": "#D32F2F",
+                      "warning": "#F5A623",
+                      "success": "#2E7D32",
+                      "tertiary-fixed-dim": "#71d7cf",
+                      "surface-container-high": "#ffe1e0",
+                      "secondary": "#984800",
+                      "surface-dim": "#f0d3d2",
+                      "on-secondary-container": "#5f2b00",
+                      "on-secondary": "#ffffff",
+                      "on-primary-fixed": "#410007",
+                      "inverse-on-surface": "#ffedeb",
+                      "tertiary": "#006762",
+                      "primary-container": "#db313f",
+                      "background": "#fff8f7",
+                      "primary": "#b7122a",
+                      "inverse-surface": "#3e2c2b",
+                      "on-primary": "#ffffff",
+                      "secondary-fixed": "#ffdbc8",
+                      "surface-bright": "#fff8f7",
+                      "text-primary": "#1C1C1C",
+                      "outline-variant": "#e4bebc"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xxl": "32px",
+                      "lg": "16px",
+                      "xs": "4px",
+                      "sm": "8px",
+                      "screen-edge": "16px",
+                      "md": "12px",
+                      "gutter": "12px",
+                      "xl": "24px",
+                      "base": "4px"
+              },
+              "fontFamily": {
+                      "title-sm": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "caption": ["Inter"],
+                      "label-md": ["Inter"],
+                      "body-md": ["Inter"]
+              },
+              "fontSize": {
+                      "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .skeleton-shimmer {
+            background: linear-gradient(90deg, #f0f0f0 25%, #f8f8f8 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .state-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md overflow-x-hidden selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Top AppBar (from JSON) -->
+<header class="w-full top-0 sticky z-40 bg-background dark:bg-background">
+<div class="flex justify-between items-center px-screen-edge h-16 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-variant overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional high-resolution headshot of a friendly delivery agent wearing a clean red uniform cap and polo shirt, set against a blurred urban backdrop. The lighting is natural and bright, conveying reliability and trust. Professional corporate photography style for a service app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiOGJHoVKLVDSVKbNIy5pFCgUV_lB2qOfUhz7rS9fSH3a4KlufoNFVEVYyU6dndqWbosd9SrZ7iDdbP6DX9zJcXaAw51HsFsKdc0E89j8ChSR-7DOe_vdHb_R3W7RxtlN8Y08mQQBpxcjbZt0FwuXHy2WRWTktwTaynWnGndmUfTsK8znjDJm-OKxQqwLlz3BNZitZ2dKHvNw4Z_OrVtCC7pLVT8ZS6U1wT9O12AQsET2jz_NiTF0V"/>
+</div>
+<h1 class="font-headline-lg text-headline-lg-mobile text-primary dark:text-primary-fixed-dim tracking-tight">Delivery Pro</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 dark:hover:bg-surface-variant/20 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-screen-edge pb-32">
+<!-- Tab Switcher for Demo Purposes (State Selection) -->
+<div class="flex justify-center my-lg">
+<nav class="inline-flex p-1 bg-surface-container rounded-full gap-1 border border-outline-variant">
+<button class="px-6 py-2 rounded-full font-label-md text-label-md transition-all bg-primary text-on-primary" id="btn-empty" onclick="switchState('empty')">Empty</button>
+<button class="px-6 py-2 rounded-full font-label-md text-label-md transition-all text-on-surface-variant hover:bg-surface-container-high" id="btn-loading" onclick="switchState('loading')">Loading</button>
+<button class="px-6 py-2 rounded-full font-label-md text-label-md transition-all text-on-surface-variant hover:bg-surface-container-high" id="btn-error" onclick="switchState('error')">Error</button>
+</nav>
+</div>
+<section class="relative min-h-[60vh] flex flex-col items-center justify-center" id="content-canvas">
+<!-- EMPTY STATE -->
+<div class="state-transition flex flex-col items-center text-center max-w-sm space-y-xl" id="state-empty">
+<div class="w-64 h-64 animate-float">
+<img alt="Empty notification bell" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida/AP1WRLv7Gx4RFd_8vnLh3Nvo28yJEq4m24NAnhHRAJ6rPT7DqvXw1oDTyNzU6JwGQp7Q7k42esNzmzccq_I_h74r1TyD_F_ZXV-9VVUi9QjtFJoByXWIVF1sEhPA1kWqGKe3YxbHxw0ZHnkUsYKwatYdiJXv9ypUecPaJwawX4Rx7jum6mFxW1Sbmwg6FDBt8ttg-9f4hBLl0j6zT2FZ-wJS2tUWlsk_xTMaavgbi-uHDHbGUXtsqvVlUpCMvMc"/>
+</div>
+<div class="space-y-sm">
+<h2 class="font-headline-md text-headline-md text-on-surface">No Deliveries Found</h2>
+<p class="text-text-secondary">Your delivery queue is currently quiet. Once new requests come in, they will appear here for you to claim.</p>
+</div>
+<button class="bg-primary text-on-primary h-12 px-8 rounded-xl font-label-md text-label-md active:scale-95 transition-transform shadow-md">
+                    Refresh Feed
+                </button>
+</div>
+<!-- LOADING STATE (Hidden by default) -->
+<div class="hidden state-transition w-full max-w-2xl space-y-lg" id="state-loading">
+<div class="flex items-center justify-between mb-xl">
+<div class="h-8 w-48 skeleton-shimmer rounded-lg"></div>
+<div class="h-6 w-24 skeleton-shimmer rounded-full"></div>
+</div>
+<!-- Skeleton Cards -->
+<div class="grid grid-cols-1 gap-lg">
+<div class="p-lg bg-surface-container-lowest rounded-xl border border-border flex items-start gap-lg shadow-sm">
+<div class="w-16 h-16 rounded-lg skeleton-shimmer flex-shrink-0"></div>
+<div class="flex-1 space-y-sm">
+<div class="h-5 w-3/4 skeleton-shimmer rounded"></div>
+<div class="h-4 w-1/2 skeleton-shimmer rounded"></div>
+<div class="flex gap-2 pt-2">
+<div class="h-8 w-24 skeleton-shimmer rounded-full"></div>
+<div class="h-8 w-24 skeleton-shimmer rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="p-lg bg-surface-container-lowest rounded-xl border border-border flex items-start gap-lg shadow-sm">
+<div class="w-16 h-16 rounded-lg skeleton-shimmer flex-shrink-0"></div>
+<div class="flex-1 space-y-sm">
+<div class="h-5 w-2/3 skeleton-shimmer rounded"></div>
+<div class="h-4 w-1/3 skeleton-shimmer rounded"></div>
+<div class="flex gap-2 pt-2">
+<div class="h-8 w-24 skeleton-shimmer rounded-full"></div>
+<div class="h-8 w-24 skeleton-shimmer rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="p-lg bg-surface-container-lowest rounded-xl border border-border flex items-start gap-lg shadow-sm">
+<div class="w-16 h-16 rounded-lg skeleton-shimmer flex-shrink-0"></div>
+<div class="flex-1 space-y-sm">
+<div class="h-5 w-3/4 skeleton-shimmer rounded"></div>
+<div class="h-4 w-1/2 skeleton-shimmer rounded"></div>
+<div class="flex gap-2 pt-2">
+<div class="h-8 w-24 skeleton-shimmer rounded-full"></div>
+<div class="h-8 w-24 skeleton-shimmer rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ERROR STATE (Hidden by default) -->
+<div class="hidden state-transition flex flex-col items-center text-center max-w-sm space-y-xl" id="state-error">
+<div class="w-64 h-64">
+<img alt="Error broken cloud" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida/AP1WRLtexU0LKtQ8W8oeJxXzTa7DoC-zk9bsGVaDRF04JB16sQVhZ5HaZVJsvaswtcJugm9gnzVk3TRszpPf_Wjp_-x9fbM_UkTWmhW_1gzcNyoxqRtX7H23U_hPd0h9AAnrW-gGtFFY7hZOFVkLeRbusduTvsMhs5BzYa5KqEsp6mDNG0T9wW_fWS9bZl8mD6irir12H0jSYc8eWU9oTVdWkf1kaPM3-NLCqKcekF5TLpsfaSktrTAmFwlGFLw"/>
+</div>
+<div class="space-y-sm">
+<h2 class="font-headline-md text-headline-md text-on-surface">Could not load history</h2>
+<p class="text-text-secondary">We encountered a problem while fetching your data. Please check your connection or try again shortly.</p>
+</div>
+<div class="flex flex-col w-full gap-sm">
+<button class="bg-primary text-on-primary h-12 rounded-xl font-label-md text-label-md active:scale-95 transition-all shadow-md">
+                        Retry
+                    </button>
+<button class="bg-surface-container-high text-primary h-12 rounded-xl font-label-md text-label-md active:scale-95 transition-all">
+                        Contact Support
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Shell (from JSON) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-20 bg-surface-container-lowest pb-safe px-4 z-50 rounded-t-xl shadow-md border-t border-border dark:border-outline-variant">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-5 py-1 active:scale-90 transition-all duration-200 hover:bg-surface-container-high dark:hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<!-- Deliveries (Active for this demo context) -->
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-full px-5 py-1 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="local_shipping" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+<span class="font-label-md text-label-md">Deliveries</span>
+</a>
+<!-- Earnings -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-5 py-1 active:scale-90 transition-all duration-200 hover:bg-surface-container-high dark:hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="payments">payments</span>
+<span class="font-label-md text-label-md">Earnings</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-5 py-1 active:scale-90 transition-all duration-200 hover:bg-surface-container-high dark:hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        function switchState(state) {
+            // Hide all states
+            document.getElementById('state-empty').classList.add('hidden');
+            document.getElementById('state-loading').classList.add('hidden');
+            document.getElementById('state-error').classList.add('hidden');
+            
+            // Show selected state
+            document.getElementById('state-' + state).classList.remove('hidden');
+            
+            // Reset button styles
+            const buttons = ['empty', 'loading', 'error'];
+            buttons.forEach(b => {
+                const btn = document.getElementById('btn-' + b);
+                btn.classList.remove('bg-primary', 'text-on-primary');
+                btn.classList.add('text-on-surface-variant', 'hover:bg-surface-container-high');
+            });
+            
+            // Highlight active button
+            const activeBtn = document.getElementById('btn-' + state);
+            activeBtn.classList.add('bg-primary', 'text-on-primary');
+            activeBtn.classList.remove('text-on-surface-variant', 'hover:bg-surface-container-high');
+        }
+
+        // Simple floating animation logic for the bell
+        const floatAnimation = () => {
+            const el = document.querySelector('.animate-float');
+            if (el) {
+                let pos = 0;
+                let direction = 1;
+                setInterval(() => {
+                    pos += 0.2 * direction;
+                    if (pos > 10 || pos < -10) direction *= -1;
+                    el.style.transform = `translateY(${pos}px)`;
+                }, 20);
+            }
+        };
+        window.onload = floatAnimation;
+    </script>
+</body></html>

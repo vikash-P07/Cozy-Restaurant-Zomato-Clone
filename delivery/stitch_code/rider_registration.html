@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Rider Registration</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#271717",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#00504c",
+                    "tertiary-fixed-dim": "#71d7cf",
+                    "border": "#E5E5E5",
+                    "on-background": "#271717",
+                    "surface-container-low": "#fff0ef",
+                    "outline": "#8f6f6e",
+                    "on-primary-fixed-variant": "#92001c",
+                    "secondary": "#984800",
+                    "on-primary-container": "#fffbff",
+                    "on-error": "#ffffff",
+                    "inverse-surface": "#3e2c2b",
+                    "primary": "#b7122a",
+                    "text-secondary": "#6E6E6E",
+                    "surface": "#F8F8F8",
+                    "on-secondary": "#ffffff",
+                    "text-primary": "#1C1C1C",
+                    "on-primary-fixed": "#410007",
+                    "on-error-container": "#93000a",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "secondary-container": "#fd811a",
+                    "surface-container-high": "#ffe1e0",
+                    "surface-variant": "#f9dcda",
+                    "tertiary-container": "#00837c",
+                    "surface-container-highest": "#f9dcda",
+                    "surface-tint": "#bb162c",
+                    "secondary-fixed-dim": "#ffb689",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#5b403f",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#733500",
+                    "on-tertiary-fixed": "#00201e",
+                    "on-secondary-fixed": "#311300",
+                    "error": "#D32F2F",
+                    "surface-container": "#ffe9e8",
+                    "on-tertiary-container": "#f3fffd",
+                    "tertiary": "#006762",
+                    "text-muted": "#9E9E9E",
+                    "tertiary-fixed": "#8ef4eb",
+                    "primary-container": "#db313f",
+                    "primary-dark": "#C81E2A",
+                    "inverse-on-surface": "#ffedeb",
+                    "surface-bright": "#fff8f7",
+                    "background": "#fff8f7",
+                    "surface-dim": "#f0d3d2",
+                    "secondary-fixed": "#ffdbc8",
+                    "on-secondary-container": "#5f2b00",
+                    "primary-fixed": "#ffdad8",
+                    "outline-variant": "#e4bebc",
+                    "success": "#2E7D32",
+                    "inverse-primary": "#ffb3b1",
+                    "warning": "#F5A623",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "16px",
+                    "xxl": "32px",
+                    "md": "12px",
+                    "xl": "24px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "screen-edge": "16px",
+                    "gutter": "12px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "title-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "caption": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #b7122a !important;
+            ring: 2px;
+            ring-color: #ffdad8;
+        }
+        .active-interaction:active {
+            transform: scale(0.95);
+            transition: transform 100ms ease-in-out;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-24">
+<!-- Top AppBar -->
+<header class="bg-surface-container-lowest dark:bg-on-surface border-b border-outline-variant dark:border-outline fixed top-0 w-full z-50 flex items-center px-screen-edge h-14 w-full">
+<button class="mr-4 active-interaction text-primary dark:text-primary-fixed-dim p-2 rounded-full hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Registration</h1>
+</header>
+<!-- Main Content Canvas -->
+<main class="mt-14 p-lg max-w-md mx-auto">
+<section class="flex flex-col items-center mb-xl">
+<!-- Profile Photo Upload -->
+<div class="relative group cursor-pointer active-interaction">
+<div class="w-28 h-28 rounded-full bg-surface-container-high border-2 border-dashed border-outline-variant flex flex-col items-center justify-center overflow-hidden transition-all group-hover:border-primary">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant mb-1" data-icon="add_a_photo">add_a_photo</span>
+<span class="font-caption text-caption text-on-surface-variant">Add Photo</span>
+</div>
+<div class="absolute bottom-0 right-0 bg-primary text-on-primary p-2 rounded-full shadow-lg border-2 border-background">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+</div>
+</div>
+<p class="mt-md font-title-sm text-title-sm text-primary">Upload Profile Photo</p>
+<p class="text-caption text-on-surface-variant text-center max-w-[240px]">Make sure your face is clearly visible for verification.</p>
+</section>
+<!-- Registration Form -->
+<form class="space-y-xl">
+<!-- Full Name -->
+<div class="relative">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs ml-1">Full Name</label>
+<div class="flex items-center bg-surface-container border border-outline-variant rounded-xl px-lg py-md focus-within:border-primary transition-all">
+<span class="material-symbols-outlined text-on-surface-variant mr-md" data-icon="person">person</span>
+<input class="bg-transparent border-none p-0 w-full text-body-md focus:ring-0" placeholder="Enter your full name" required="" type="text"/>
+</div>
+</div>
+<!-- Mobile Number -->
+<div class="relative">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs ml-1">Mobile Number</label>
+<div class="flex items-center bg-surface-container border border-outline-variant rounded-xl px-lg py-md focus-within:border-primary transition-all">
+<span class="material-symbols-outlined text-on-surface-variant mr-md" data-icon="smartphone">smartphone</span>
+<span class="text-body-md font-bold mr-xs text-on-surface">+91</span>
+<input class="bg-transparent border-none p-0 w-full text-body-md focus:ring-0" placeholder="98765 43210" required="" type="tel"/>
+</div>
+</div>
+<!-- Email Address -->
+<div class="relative">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs ml-1">Email Address</label>
+<div class="flex items-center bg-surface-container border border-outline-variant rounded-xl px-lg py-md focus-within:border-primary transition-all">
+<span class="material-symbols-outlined text-on-surface-variant mr-md" data-icon="mail">mail</span>
+<input class="bg-transparent border-none p-0 w-full text-body-md focus:ring-0" placeholder="name@example.com" required="" type="email"/>
+</div>
+</div>
+<!-- Two Column Row: DOB and Gender -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<!-- Date of Birth -->
+<div class="relative">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs ml-1">Date of Birth</label>
+<div class="flex items-center bg-surface-container border border-outline-variant rounded-xl px-lg py-md focus-within:border-primary transition-all">
+<span class="material-symbols-outlined text-on-surface-variant mr-md" data-icon="calendar_today">calendar_today</span>
+<input class="bg-transparent border-none p-0 w-full text-body-md focus:ring-0 appearance-none" required="" type="date"/>
+</div>
+</div>
+<!-- Gender -->
+<div class="relative">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs ml-1">Gender</label>
+<div class="flex items-center bg-surface-container border border-outline-variant rounded-xl px-lg py-md focus-within:border-primary transition-all">
+<span class="material-symbols-outlined text-on-surface-variant mr-md" data-icon="group">group</span>
+<select class="bg-transparent border-none p-0 w-full text-body-md focus:ring-0 appearance-none bg-no-repeat bg-right" style="background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22%235b403f%22%20d%3D%22M7%2010l5%205%205-5z%22/%3E%3C/svg%3E'); background-size: 20px;">
+<option value="">Select</option>
+<option value="male">Male</option>
+<option value="female">Female</option>
+<option value="other">Other</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Quick Choice Chip Layout for Gender (Alternative visual) -->
+<div class="hidden">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs ml-1">Select Gender</label>
+<div class="flex gap-sm">
+<button class="px-xl py-sm rounded-full border border-outline-variant text-body-md hover:bg-primary-fixed transition-colors active-interaction" type="button">Male</button>
+<button class="px-xl py-sm rounded-full border border-primary bg-primary-fixed text-primary font-bold text-body-md active-interaction" type="button">Female</button>
+<button class="px-xl py-sm rounded-full border border-outline-variant text-body-md hover:bg-primary-fixed transition-colors active-interaction" type="button">Other</button>
+</div>
+</div>
+<!-- Image Asset for Branding / Trust -->
+<div class="bg-primary-fixed/20 rounded-xl p-lg flex items-center gap-lg mt-xxl overflow-hidden relative">
+<div class="flex-1">
+<p class="font-title-sm text-title-sm text-on-primary-fixed">Partner Rewards</p>
+<p class="text-caption text-on-primary-fixed-variant">Complete registration to unlock up to $500 joining bonus this month.</p>
+</div>
+<div class="w-16 h-16 shrink-0">
+<img class="w-full h-full object-contain" data-alt="A clean, vibrant 3D illustration of a golden trophy and gift boxes representing rewards and success, set against a soft blurred background with the brand's primary red and neutral tones, conveying a sense of professional achievement and logistics excellence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuColm0YkKatdklnAusVpNLLHj0R40ivv0sjODpVKnCZvKIb6oR-7_mh5up06wu4HDMemjDLmbT94X62OQLo8Ko1IP0iCVvqoW1cysJyAdGx_U_mb9yWbpky30Ig1sT44km6eevvq8TwLNkVKhHnioe5OAHMo6mvym6cxmr8p-199TpYFjeikSZ1RHngsz-UoTvyaFGyYaLvBwXttdk07ww-c6UdWQ6SRZbcUMxghIq6Y9FbMowimrZs"/>
+</div>
+</div>
+<!-- Continued CTA -->
+<div class="pt-xxl pb-xl">
+<button class="w-full h-12 bg-primary text-on-primary rounded-xl font-title-sm text-title-sm shadow-md active-interaction hover:bg-primary-dark transition-all flex items-center justify-center gap-sm" type="submit">
+                    Continue
+                    <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<p class="text-caption text-on-surface-variant text-center mt-md px-lg">
+                    By continuing, you agree to our <a class="text-primary underline" href="#">Terms &amp; Conditions</a> and <a class="text-primary underline" href="#">Privacy Policy</a>.
+                </p>
+</div>
+</form>
+</main>
+<!-- Bottom Navigation (Shell) -->
+<nav class="bg-surface-container-lowest dark:bg-on-surface border-t border-outline-variant dark:border-outline shadow-lg fixed bottom-0 w-full z-50 flex justify-around items-center h-16 w-full px-2">
+<!-- Registration (Active) -->
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim bg-primary-fixed dark:bg-primary-fixed-dim/20 rounded-xl px-4 py-1 active-interaction" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_ind">assignment_ind</span>
+<span class="font-label-md text-label-md">Registration</span>
+</a>
+<!-- Earnings -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container transition-all active-interaction" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-md text-label-md">Earnings</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container transition-all active-interaction" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+<!-- Support -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container transition-all active-interaction" href="#">
+<span class="material-symbols-outlined" data-icon="support_agent">support_agent</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</nav>
+<!-- Micro-interaction for form inputs -->
+<script>
+        document.querySelectorAll('input, select').forEach(element => {
+            element.addEventListener('focus', () => {
+                element.parentElement.classList.add('ring-2', 'ring-primary-fixed', 'border-primary');
+            });
+            element.addEventListener('blur', () => {
+                element.parentElement.classList.remove('ring-2', 'ring-primary-fixed', 'border-primary');
+            });
+        });
+
+        // Simple form validation visual cue
+        const form = document.querySelector('form');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin" data-icon="progress_activity">progress_activity</span> Processing...';
+            btn.classList.add('opacity-80', 'pointer-events-none');
+            
+            setTimeout(() => {
+                btn.innerHTML = 'Success! Redirecting...';
+                btn.classList.remove('bg-primary');
+                btn.classList.add('bg-success');
+            }, 1500);
+        });
+    </script>
+</body></html>

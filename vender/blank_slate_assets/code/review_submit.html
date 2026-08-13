@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Restaurant Onboarding - Step 7</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "text-muted": "#9E9E9E",
+                    "surface-container-highest": "#f9dcda",
+                    "primary": "#b7122a",
+                    "primary-dark": "#C81E2A",
+                    "inverse-on-surface": "#ffedeb",
+                    "secondary": "#984800",
+                    "surface-container-low": "#fff0ef",
+                    "on-tertiary-container": "#f3fffd",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#00504c",
+                    "surface-tint": "#bb162c",
+                    "surface-container-high": "#ffe1e0",
+                    "secondary-fixed": "#ffdbc8",
+                    "secondary-container": "#fd811a",
+                    "on-primary-fixed-variant": "#92001c",
+                    "surface": "#F8F8F8",
+                    "text-primary": "#1C1C1C",
+                    "success": "#2E7D32",
+                    "inverse-surface": "#3e2c2b",
+                    "on-primary-container": "#fffbff",
+                    "background": "#fff8f7",
+                    "on-secondary": "#ffffff",
+                    "warning": "#F5A623",
+                    "tertiary-fixed-dim": "#71d7cf",
+                    "secondary-fixed-dim": "#ffb689",
+                    "on-tertiary": "#ffffff",
+                    "primary-container": "#db313f",
+                    "tertiary": "#006762",
+                    "primary-fixed": "#ffdad8",
+                    "tertiary-fixed": "#8ef4eb",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#8f6f6e",
+                    "on-error-container": "#93000a",
+                    "tertiary-container": "#00837c",
+                    "on-surface-variant": "#5b403f",
+                    "on-surface": "#271717",
+                    "text-secondary": "#6E6E6E",
+                    "on-primary-fixed": "#410007",
+                    "on-background": "#271717",
+                    "on-secondary-fixed-variant": "#733500",
+                    "on-secondary-fixed": "#311300",
+                    "inverse-primary": "#ffb3b1",
+                    "error": "#D32F2F",
+                    "surface-variant": "#f9dcda",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#f0d3d2",
+                    "surface-bright": "#fff8f7",
+                    "border": "#E5E5E5",
+                    "error-container": "#ffdad6",
+                    "surface-container": "#ffe9e8",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "outline-variant": "#e4bebc",
+                    "on-tertiary-fixed": "#00201e",
+                    "on-secondary-container": "#5f2b00"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "24px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "base": "4px",
+                    "screen-edge": "16px",
+                    "gutter": "12px",
+                    "lg": "16px",
+                    "xxl": "32px",
+                    "md": "12px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "title-sm": ["Inter"],
+                    "caption": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #ffffff;
+            color: #271717;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .review-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .review-card:active {
+            transform: scale(0.99);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="flex items-center w-full px-screen-edge h-16 bg-surface dark:bg-on-surface docked full-width top-0 border-b border-outline-variant dark:border-outline flat no shadows sticky top-0 z-40">
+<button class="mr-4 active:scale-95 transition-transform duration-100">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Restaurant Onboarding</h1>
+</header>
+<main class="max-w-3xl mx-auto px-screen-edge mt-xl">
+<!-- Step Indicator -->
+<div class="mb-xxl">
+<div class="flex justify-between items-center mb-sm">
+<span class="font-label-md text-label-md text-primary uppercase tracking-wider">Step 6 of 7</span>
+<span class="font-body-md text-body-md text-text-secondary">Almost there!</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[85.7%] transition-all duration-500 ease-out"></div>
+</div>
+</div>
+<!-- Section: Header -->
+<div class="mb-xl">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Review &amp; Submit</h2>
+<p class="font-body-md text-body-md text-text-secondary mt-xs">Please review your registration details carefully before final submission.</p>
+</div>
+<!-- Bento Grid Summary -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<!-- Info Section -->
+<section class="bg-surface-container-lowest p-lg rounded-xl border border-border review-card flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-md">
+<h3 class="font-title-sm text-title-sm text-on-surface">Restaurant Info</h3>
+<button class="text-primary p-1 hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined" style="font-size: 20px;">edit</span>
+</button>
+</div>
+<div class="space-y-base">
+<p class="font-caption text-caption text-text-muted">Name</p>
+<p class="font-body-md text-body-md font-semibold">The Crimson Bistro</p>
+</div>
+<div class="mt-sm space-y-base">
+<p class="font-caption text-caption text-text-muted">Cuisine</p>
+<p class="font-body-md text-body-md">Contemporary Italian, Fine Dining</p>
+</div>
+</div>
+</section>
+<!-- Branding Section (Visual) -->
+<section class="bg-surface-container-lowest p-lg rounded-xl border border-border review-card relative overflow-hidden group">
+<div class="flex justify-between items-start mb-md relative z-10">
+<h3 class="font-title-sm text-title-sm text-on-surface">Branding</h3>
+<button class="text-primary p-1 bg-white/80 hover:bg-white rounded-full transition-colors shadow-sm">
+<span class="material-symbols-outlined" style="font-size: 20px;">edit</span>
+</button>
+</div>
+<div class="flex items-center gap-md relative z-10">
+<div class="w-16 h-16 rounded-full border-2 border-white shadow-md overflow-hidden bg-white">
+<img class="w-full h-full object-cover" data-alt="A minimalist and elegant restaurant logo featuring a stylized crimson fork and leaf intertwined, set against a clean white circular background. Professional, high-end branding aesthetic suitable for a fine dining Italian establishment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_0F150VNDx5bHLWWp4thO949-bBtEDuhEhKD6hXJk6W1nU2F8xwdRnY9hzMcwUdLw3lbZT0jildTBCmko7oGnUE9TVon2Wmst4M0JhtIYt6_9O9dHWucApLlCPgCJhEpQsBtljnbEKgsLydhv8tZPnjpfq7G-Dd68cT9M2Xe81gq7AgThc6UQZX7he9XguTdn7fsIQ46ALQa8az8q67U49afcQtE73j8_KkdA0u1qthVtO1Qcc47mE5xu2d_DvHE87pHiDj8HWt8"/>
+</div>
+<div>
+<p class="font-body-md text-body-md font-semibold">Brand Identity</p>
+<p class="font-caption text-caption text-text-secondary">Logo &amp; Banner uploaded</p>
+</div>
+</div>
+<!-- Background Decorative Pattern -->
+<div class="absolute inset-0 opacity-5 pointer-events-none">
+<svg height="100%" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="20" id="grid" patternunits="userSpaceOnUse" width="20">
+<path d="M 20 0 L 0 0 0 20" fill="none" stroke="currentColor" stroke-width="0.5"></path>
+</pattern>
+</defs>
+<rect fill="url(#grid)" height="100%" width="100%"></rect>
+</svg>
+</div>
+</section>
+<!-- Address Section -->
+<section class="bg-surface-container-lowest p-lg rounded-xl border border-border review-card md:col-span-2">
+<div class="flex justify-between items-start mb-md">
+<h3 class="font-title-sm text-title-sm text-on-surface">Location &amp; Address</h3>
+<button class="text-primary p-1 hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined" style="font-size: 20px;">edit</span>
+</button>
+</div>
+<div class="flex flex-col md:flex-row gap-lg">
+<div class="flex-1 space-y-sm">
+<div>
+<p class="font-caption text-caption text-text-muted">Street Address</p>
+<p class="font-body-md text-body-md">452 Velocity Boulevard, Suite 12</p>
+</div>
+<div>
+<p class="font-caption text-caption text-text-muted">City &amp; Zip</p>
+<p class="font-body-md text-body-md">San Francisco, CA 94103</p>
+</div>
+</div>
+<div class="flex-1 h-32 rounded-lg overflow-hidden border border-border">
+<img class="w-full h-full object-cover" data-alt="A high-contrast, clean minimalist map showing a pinpoint on a city grid. The map style is neutral with primary red accents for the location marker, matching the Appetite &amp; Velocity design system's corporate and modern aesthetic." data-location="San Francisco" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1eDxGFJaH8pgJ43NiSEw-u1vsWKFmrxrcfaYP28wIS2yvpjDZNkukKoxFYnW9pNF3ntlN09ANKnSHDKrO-hX5Lkp7F4vDojSLapeiPTYfGhfQPTGcup2AsWSCKVOMb40-a5flEgXBgwlfE7vTOWkD8QTLSX0SVBvTPbV9MkrE2Tv9Ccrg2mmXSJb3JYvjshnsT9pFsOpc-1A91sKWTluZcs-zDXbgooiRx66mbsoWnNT2Gznj0uV1cOwsTFoYnPxQiadsiY0PVbo"/>
+</div>
+</div>
+</section>
+<!-- Legal & Bank Info (Side by Side) -->
+<section class="bg-surface-container-lowest p-lg rounded-xl border border-border review-card">
+<div class="flex justify-between items-start mb-md">
+<h3 class="font-title-sm text-title-sm text-on-surface">Legal Info</h3>
+<button class="text-primary p-1 hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined" style="font-size: 20px;">edit</span>
+</button>
+</div>
+<div class="space-y-sm">
+<div>
+<p class="font-caption text-caption text-text-muted">Business Tax ID</p>
+<p class="font-body-md text-body-md font-mono">XX-XXXX892</p>
+</div>
+<div>
+<p class="font-caption text-caption text-text-muted">License Status</p>
+<div class="flex items-center gap-xs mt-1">
+<span class="w-2 h-2 rounded-full bg-success"></span>
+<p class="font-caption text-caption text-success font-semibold">Verified</p>
+</div>
+</div>
+</div>
+</section>
+<section class="bg-surface-container-lowest p-lg rounded-xl border border-border review-card">
+<div class="flex justify-between items-start mb-md">
+<h3 class="font-title-sm text-title-sm text-on-surface">Bank Details</h3>
+<button class="text-primary p-1 hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined" style="font-size: 20px;">edit</span>
+</button>
+</div>
+<div class="space-y-sm">
+<div>
+<p class="font-caption text-caption text-text-muted">Account Holder</p>
+<p class="font-body-md text-body-md">Crimson Bistro LLC</p>
+</div>
+<div>
+<p class="font-caption text-caption text-text-muted">Bank &amp; Account</p>
+<p class="font-body-md text-body-md">Velocity Trust •••• 4290</p>
+</div>
+</div>
+</section>
+</div>
+<!-- Agreement Checkbox -->
+<div class="mt-xxl p-lg bg-surface-container-low rounded-xl border border-primary/10">
+<label class="flex gap-md cursor-pointer group">
+<div class="relative flex items-center">
+<input class="peer h-5 w-5 rounded border-outline text-primary focus:ring-primary" type="checkbox"/>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant group-hover:text-on-surface transition-colors">
+                    I certify that the information provided is accurate and I agree to the <a class="text-primary font-semibold underline decoration-primary/30" href="#">Partner Terms of Service</a> and <a class="text-primary font-semibold underline decoration-primary/30" href="#">Privacy Policy</a>.
+                </span>
+</label>
+</div>
+</main>
+<!-- BottomNavBar / Sticky Action -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-between items-center px-lg py-md mb-safe bg-surface-container-lowest dark:bg-inverse-surface shadow-md docked full-width bottom-0 rounded-t-xl border-t border-border">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-2 hover:bg-surface-container-low dark:hover:bg-surface-variant rounded-full transition-all duration-200 active:scale-98">
+<span class="material-symbols-outlined">save</span>
+<span class="font-label-md text-label-md">Save Progress</span>
+</button>
+<button class="flex items-center gap-sm bg-primary text-on-primary rounded-full px-8 py-3 shadow-lg hover:bg-primary-dark transition-all duration-200 active:scale-95">
+<span class="font-label-md text-label-md">Submit Registration</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</nav>
+<script>
+        // Simple scale interaction for cards
+        document.querySelectorAll('.review-card').forEach(card => {
+            card.addEventListener('mousedown', () => {
+                card.style.transform = 'scale(0.985)';
+            });
+            card.addEventListener('mouseup', () => {
+                card.style.transform = 'scale(1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'scale(1)';
+            });
+        });
+
+        // Submit Button animation logic
+        const submitBtn = document.querySelector('button.bg-primary');
+        submitBtn.addEventListener('click', () => {
+            submitBtn.innerHTML = `
+                <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <span class="font-label-md text-label-md">Processing...</span>
+            `;
+            submitBtn.classList.add('opacity-80', 'cursor-not-allowed');
+            setTimeout(() => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                // Reset in real app redirect would happen here
+            }, 1500);
+        });
+    </script>
+</body></html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>COZY Restaurant Partner - Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "text-primary": "#1C1C1C",
+                        "on-surface": "#271717",
+                        "error": "#D32F2F",
+                        "secondary": "#984800",
+                        "on-background": "#271717",
+                        "tertiary-fixed-dim": "#71d7cf",
+                        "outline": "#8f6f6e",
+                        "on-primary-container": "#fffbff",
+                        "on-surface-variant": "#5b403f",
+                        "secondary-container": "#fd811a",
+                        "on-tertiary-fixed": "#00201e",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#00837c",
+                        "primary-dark": "#C81E2A",
+                        "secondary-fixed": "#ffdbc8",
+                        "on-primary-fixed-variant": "#92001c",
+                        "warning": "#F5A623",
+                        "on-error-container": "#93000a",
+                        "background": "#fff8f7",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#ffe1e0",
+                        "outline-variant": "#e4bebc",
+                        "inverse-surface": "#3e2c2b",
+                        "tertiary-fixed": "#8ef4eb",
+                        "on-secondary-fixed-variant": "#733500",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#bb162c",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#db313f",
+                        "on-tertiary-container": "#f3fffd",
+                        "text-muted": "#9E9E9E",
+                        "surface-container-low": "#fff0ef",
+                        "surface-dim": "#f0d3d2",
+                        "surface": "#F8F8F8",
+                        "surface-container": "#ffe9e8",
+                        "primary-fixed": "#ffdad8",
+                        "primary": "#b7122a",
+                        "secondary-fixed-dim": "#ffb689",
+                        "inverse-on-surface": "#ffedeb",
+                        "tertiary": "#006762",
+                        "on-secondary-container": "#5f2b00",
+                        "surface-container-highest": "#f9dcda",
+                        "surface-bright": "#fff8f7",
+                        "on-primary-fixed": "#410007",
+                        "on-tertiary-fixed-variant": "#00504c",
+                        "primary-fixed-dim": "#ffb3b1",
+                        "success": "#2E7D32",
+                        "inverse-primary": "#ffb3b1",
+                        "on-secondary-fixed": "#311300",
+                        "border": "#E5E5E5",
+                        "surface-variant": "#f9dcda",
+                        "text-secondary": "#6E6E6E"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "lg": "16px",
+                        "xl": "24px",
+                        "xs": "4px",
+                        "screen-edge": "16px",
+                        "xxl": "32px",
+                        "gutter": "12px",
+                        "base": "4px",
+                        "md": "12px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "title-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "caption": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fff8f7;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .login-card {
+            box-shadow: 0 8px 32px rgba(183, 18, 42, 0.04);
+        }
+        input:focus {
+            outline: none;
+            border-color: #b7122a !important;
+            box-shadow: 0 0 0 2px rgba(183, 18, 42, 0.1) !important;
+        }
+        .animate-subtle-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen bg-white">
+<!-- Top Navigation Placeholder (Suppressed per Rules for Transactional screens) -->
+<main class="flex-grow flex flex-col items-center justify-center px-screen-edge py-xxl relative overflow-hidden">
+<!-- Background Ambient Elements -->
+
+
+<!-- Identity Section -->
+<div class="w-full max-w-sm flex flex-col items-center mb-xl z-10">
+<div class="w-24 h-24 mb-lg rounded-xl overflow-hidden shadow-lg bg-white p-2 animate-subtle-float">
+<img class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida/AP1WRLscIfg7hQStgKeXCz3ozoRiUbcP1z0ni2TH87p0maii_43RMdGJj9SQYf46CU490eJvW0sHLNa2wq887vQnWxwIJmBBHn_9s-q9Rx_AYwJphzZtPCp8oGqBfNPshJf_892p6NH1WajYTyEHUsNlkSCT6anZvBhcv0qSzVaMqZHTN73PT8-Y3zxdu1gr4uiGKAz1gi_EaAnBiJbVfw2nh7HGeRYAeExJYJc21kfGLBN3YX7lmCUjf1vZ6w">
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary text-center tracking-tight mb-xs">
+                COZY Restaurant Partner
+            </h1>
+<p class="font-body-md text-body-md text-text-secondary text-center">
+                Manage your kitchen with ease.
+            </p>
+</div>
+<!-- Login Form Section -->
+<div class="w-full max-w-sm bg-white dark:bg-surface-dim rounded-xl p-xl login-card z-10 border border-outline-variant">
+<h2 class="font-title-sm text-title-sm text-on-surface mb-lg">Login or Sign up</h2>
+<form class="space-y-lg" onsubmit="return false;">
+<!-- Phone Input with Picker -->
+<div class="relative">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs ml-1">Phone Number</label>
+<div class="flex items-stretch h-12 border border-outline-variant rounded-lg overflow-hidden bg-surface-container-lowest focus-within:ring-2 focus-within:ring-primary/20">
+<div class="flex items-center px-md bg-surface-container-low border-r border-outline-variant cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="font-label-md text-label-md text-on-surface">+91</span>
+<span class="material-symbols-outlined text-sm ml-xs">expand_more</span>
+</div>
+<input class="flex-grow border-none px-md font-body-md text-body-md text-text-primary bg-transparent focus:ring-0" maxlength="10" placeholder="Enter 10 digit mobile number" type="tel">
+</div>
+</div>
+<!-- Continue Button -->
+<button class="w-full h-12 bg-primary text-on-primary font-label-md text-label-md rounded-lg flex items-center justify-center shadow-md active:scale-[0.98] transition-all duration-100" onclick="handleLogin(this)">
+                    Continue
+                </button>
+</form>
+<div class="mt-lg flex items-center justify-center gap-sm">
+<div class="h-[1px] flex-grow bg-outline-variant"></div>
+<span class="font-caption text-caption text-text-muted">Or login with</span>
+<div class="h-[1px] flex-grow bg-outline-variant"></div>
+</div>
+<div class="mt-lg flex gap-md">
+<button class="flex-1 h-11 border border-outline-variant rounded-lg flex items-center justify-center hover:bg-surface-container-low transition-colors active:scale-95 duration-100">
+<span class="material-symbols-outlined text-text-primary">mail</span>
+</button>
+<button class="flex-1 h-11 border border-outline-variant rounded-lg flex items-center justify-center hover:bg-surface-container-low transition-colors active:scale-95 duration-100">
+<span class="material-symbols-outlined text-text-primary">person</span>
+</button>
+</div>
+</div>
+<!-- Supportive Visual (Atmospheric) -->
+<div class="mt-xl text-center z-10">
+<a class="inline-flex items-center gap-xs font-label-md text-label-md text-secondary hover:underline" href="#">
+<span class="material-symbols-outlined text-[20px]">support_agent</span>
+                Contact Partner Support
+            </a>
+</div>
+</main>
+<!-- Footer Links -->
+<footer class="mt-auto px-screen-edge py-lg border-t border-outline-variant/30 flex flex-col items-center">
+<div class="flex flex-wrap justify-center gap-xl mb-xs">
+<a class="font-caption text-caption text-text-secondary hover:text-primary transition-colors" href="#">Terms &amp; Conditions</a>
+<a class="font-caption text-caption text-text-secondary hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-caption text-caption text-text-secondary hover:text-primary transition-colors" href="#">Help Center</a>
+</div>
+<p class="font-caption text-caption text-text-muted mt-base">
+            © 2024 COZY Eats Inc.
+        </p>
+</footer>
+<!-- Micro-interaction Script -->
+<script>
+        function handleLogin(btn) {
+            const originalContent = btn.innerHTML;
+            btn.innerHTML = `
+                <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+            `;
+            btn.disabled = true;
+            
+            // Simulating a delay for UX feel
+            setTimeout(() => {
+                btn.innerHTML = originalContent;
+                btn.disabled = false;
+                // Add success feedback or redirect logic here
+            }, 2000);
+        }
+
+        // Handle numeric input only
+        const phoneInput = document.querySelector('input[type="tel"]');
+        phoneInput.addEventListener('input', function (e) {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+    </script>
+
+
+</body></html>

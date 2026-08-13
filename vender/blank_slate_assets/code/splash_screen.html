@@ -1,0 +1,233 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>COZY Restaurant Partner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "text-primary": "#1C1C1C",
+                    "on-surface": "#271717",
+                    "error": "#D32F2F",
+                    "secondary": "#984800",
+                    "on-background": "#271717",
+                    "tertiary-fixed-dim": "#71d7cf",
+                    "outline": "#8f6f6e",
+                    "on-primary-container": "#fffbff",
+                    "on-surface-variant": "#5b403f",
+                    "secondary-container": "#fd811a",
+                    "on-tertiary-fixed": "#00201e",
+                    "error-container": "#ffdad6",
+                    "tertiary-container": "#00837c",
+                    "primary-dark": "#C81E2A",
+                    "secondary-fixed": "#ffdbc8",
+                    "on-primary-fixed-variant": "#92001c",
+                    "warning": "#F5A623",
+                    "on-error-container": "#93000a",
+                    "background": "#fff8f7",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "surface-container-high": "#ffe1e0",
+                    "outline-variant": "#e4bebc",
+                    "inverse-surface": "#3e2c2b",
+                    "tertiary-fixed": "#8ef4eb",
+                    "on-secondary-fixed-variant": "#733500",
+                    "on-primary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "surface-tint": "#bb162c",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#db313f",
+                    "on-tertiary-container": "#f3fffd",
+                    "text-muted": "#9E9E9E",
+                    "surface-container-low": "#fff0ef",
+                    "surface-dim": "#f0d3d2",
+                    "surface": "#F8F8F8",
+                    "surface-container": "#ffe9e8",
+                    "primary-fixed": "#ffdad8",
+                    "primary": "#b7122a",
+                    "secondary-fixed-dim": "#ffb689",
+                    "inverse-on-surface": "#ffedeb",
+                    "tertiary": "#006762",
+                    "on-secondary-container": "#5f2b00",
+                    "surface-container-highest": "#f9dcda",
+                    "surface-bright": "#fff8f7",
+                    "on-primary-fixed": "#410007",
+                    "on-tertiary-fixed-variant": "#00504c",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "success": "#2E7D32",
+                    "inverse-primary": "#ffb3b1",
+                    "on-secondary-fixed": "#311300",
+                    "border": "#E5E5E5",
+                    "surface-variant": "#f9dcda",
+                    "text-secondary": "#6E6E6E"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "lg": "16px",
+                    "xl": "24px",
+                    "xs": "4px",
+                    "screen-edge": "16px",
+                    "xxl": "32px",
+                    "gutter": "12px",
+                    "base": "4px",
+                    "md": "12px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "title-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "caption": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #fff8f7; /* background token */
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .background-slide {
+            animation: backgroundSlide 20s linear infinite alternate;
+        }
+
+        @keyframes backgroundSlide {
+            0% { transform: scale(1.0); }
+            100% { transform: scale(1.1); }
+        }
+
+        .overlay-gradient {
+            background: linear-gradient(to bottom, rgba(255, 248, 247, 0) 0%, rgba(255, 248, 247, 0.8) 50%, rgba(255, 248, 247, 1) 100%);
+        }
+
+        .pulse-loader {
+            width: 40px;
+            height: 4px;
+            background: #e4bebc; /* outline-variant */
+            border-radius: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pulse-loader::after {
+            content: '';
+            position: absolute;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #b7122a; /* primary */
+            animation: loading 1.5s infinite ease-in-out;
+        }
+
+        @keyframes loading {
+            0% { left: -100%; }
+            50% { left: 0%; }
+            100% { left: 100%; }
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen" style="background-color: rgb(255, 255, 255);">
+<!-- Atmospheric Background Element (Bottom Half Focus) -->
+<div class="fixed inset-0 w-full h-full overflow-hidden z-0">
+<div class="absolute inset-0 w-full h-full background-slide opacity-30">
+<div class="w-full h-full bg-cover bg-center" data-alt="A luxurious, modern commercial restaurant kitchen with stainless steel surfaces, warm ambient spotlighting reflecting off copper pans, and a clean, high-end atmosphere. The scene is bright and professional, incorporating a warm color palette that complements a premium red and white brand identity. Minimalist interior design with soft focus depth of field." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCOzYhwTHYZJRB0i4WmEKBo5Rl9IvlzfYuJmRtZV1IeoZ1PqLBGhYqz7pEJTybaHUPEHgykXHm6TiiyOpQ-zIhfQdeWhRu2y0h7EgkKBufxhM4bCpCPzVWczsi5cQV1KBpJbsF3e0RmTcvcFn06zT7-O4UuStBDh8n_EMXPppw70w0iQpITWqgH-CbFlGv-3Ra3VJMl7R2I_NQTfdS3ctBuS_ftYX30X-mRxYKCESrb1OZae0i8PRZIKskKBucFA1kpxiD50afkyOE')">
+</div>
+</div>
+<!-- Gradient overlay to transition from image to the clean background color -->
+<div class="absolute inset-0 overlay-gradient z-10" style="background: linear-gradient(rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.8) 50%, rgb(255, 255, 255) 100%);"></div>
+</div>
+<!-- Main Content Container -->
+<main class="relative z-20 flex flex-col items-center justify-center w-full max-w-md px-screen-edge text-center">
+<!-- Logo Section -->
+<div class="fade-in-up mb-xl">
+<div class="relative group">
+<img alt="COZY Restaurant Partner Logo" class="w-32 h-32 md:w-40 md:h-40 object-contain drop-shadow-sm transition-transform duration-500 hover:scale-105" src="https://lh3.googleusercontent.com/aida/AP1WRLscIfg7hQStgKeXCz3ozoRiUbcP1z0ni2TH87p0maii_43RMdGJj9SQYf46CU490eJvW0sHLNa2wq887vQnWxwIJmBBHn_9s-q9Rx_AYwJphzZtPCp8oGqBfNPshJf_892p6NH1WajYTyEHUsNlkSCT6anZvBhcv0qSzVaMqZHTN73PT8-Y3zxdu1gr4uiGKAz1gi_EaAnBiJbVfw2nh7HGeRYAeExJYJc21kfGLBN3YX7lmCUjf1vZ6w">
+</div>
+</div>
+<!-- Identity Section -->
+<div class="fade-in-up space-y-sm" style="animation-delay: 0.3s;">
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">
+                COZY Restaurant Partner
+            </h1>
+<p class="font-body-md text-body-md text-text-secondary max-w-[280px] mx-auto leading-relaxed">
+                Empowering your kitchen with seamless management and growth.
+            </p>
+</div>
+<!-- Interactive Loading State -->
+<div class="fade-in-up mt-xxl flex flex-col items-center" style="animation-delay: 0.6s;">
+<div class="pulse-loader"></div>
+<span class="mt-md font-label-md text-label-md text-outline tracking-widest">INITIALIZING DASHBOARD</span>
+</div>
+</main>
+<!-- Bottom Decorative Branding (Subtle) -->
+<footer class="fixed bottom-lg z-20 fade-in-up" style="animation-delay: 0.9s;">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-[18px]">verified_user</span>
+<span class="font-caption text-caption text-text-muted uppercase tracking-tighter">Secure Partner Portal</span>
+</div>
+</footer>
+<!-- Micro-interaction Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Optional: Redirect or transition after a delay to simulate a real splash screen
+            // setTimeout(() => {
+            //    window.location.href = '/dashboard';
+            // }, 4000);
+
+            // Add a slight parallax effect based on mouse movement for desktop
+            if (window.innerWidth > 768) {
+                document.addEventListener('mousemove', (e) => {
+                    const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+                    const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+                    const bg = document.querySelector('.background-slide');
+                    if (bg) {
+                        bg.style.transform = `translate(${moveX}px, ${moveY}px) scale(1.1)`;
+                    }
+                });
+            }
+        });
+    </script>
+
+
+</body></html>

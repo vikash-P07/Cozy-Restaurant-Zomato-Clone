@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Performance Details - COZY Delivery Partner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ffdad6",
+                    "primary": "#b7122a",
+                    "primary-container": "#db313f",
+                    "on-error": "#ffffff",
+                    "on-secondary-container": "#5f2b00",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "primary-dark": "#C81E2A",
+                    "surface-container-highest": "#f9dcda",
+                    "on-primary-fixed": "#410007",
+                    "surface": "#F8F8F8",
+                    "surface-container-low": "#fff0ef",
+                    "on-surface-variant": "#5b403f",
+                    "surface-container-high": "#ffe1e0",
+                    "surface-variant": "#f9dcda",
+                    "tertiary-container": "#00837c",
+                    "border": "#E5E5E5",
+                    "on-tertiary-fixed-variant": "#00504c",
+                    "text-muted": "#9E9E9E",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#f0d3d2",
+                    "on-surface": "#271717",
+                    "on-primary-fixed-variant": "#92001c",
+                    "secondary-fixed-dim": "#ffb689",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#ffedeb",
+                    "on-secondary-fixed-variant": "#733500",
+                    "text-secondary": "#6E6E6E",
+                    "inverse-primary": "#ffb3b1",
+                    "warning": "#F5A623",
+                    "on-tertiary": "#ffffff",
+                    "outline-variant": "#e4bebc",
+                    "surface-bright": "#fff8f7",
+                    "on-tertiary-container": "#f3fffd",
+                    "inverse-surface": "#3e2c2b",
+                    "success": "#2E7D32",
+                    "tertiary-fixed": "#8ef4eb",
+                    "on-secondary-fixed": "#311300",
+                    "on-tertiary-fixed": "#00201e",
+                    "error": "#D32F2F",
+                    "background": "#fff8f7",
+                    "outline": "#8f6f6e",
+                    "secondary-fixed": "#ffdbc8",
+                    "on-background": "#271717",
+                    "tertiary-fixed-dim": "#71d7cf",
+                    "secondary-container": "#fd811a",
+                    "secondary": "#984800",
+                    "surface-container": "#ffe9e8",
+                    "primary-fixed": "#ffdad8",
+                    "text-primary": "#1C1C1C",
+                    "tertiary": "#006762",
+                    "on-primary": "#ffffff",
+                    "surface-tint": "#bb162c",
+                    "on-primary-container": "#fffbff",
+                    "on-error-container": "#93000a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "xxl": "32px",
+                    "screen-edge": "16px",
+                    "xl": "24px",
+                    "xs": "4px",
+                    "base": "4px",
+                    "md": "12px",
+                    "gutter": "12px",
+                    "lg": "16px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "caption": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "title-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #FFFFFF;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            user-select: none;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .review-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .review-card:active {
+            transform: scale(0.98);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-text-primary custom-scrollbar">
+<!-- TopAppBar -->
+<nav class="w-full sticky top-0 z-50 bg-surface-container-lowest dark:bg-on-background border-b border-border dark:border-outline-variant flex items-center justify-between px-screen-edge h-14">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform duration-150 p-2 hover:bg-surface-container-low rounded-full">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Performance Details</h1>
+</div>
+<button class="active:scale-95 transition-transform duration-150 p-2 hover:bg-surface-container-low rounded-full">
+<span class="material-symbols-outlined text-primary">more_vert</span>
+</button>
+</nav>
+<main class="pb-24 max-w-2xl mx-auto">
+<!-- Hero Summary Section -->
+<section class="px-screen-edge py-xl bg-white">
+<div class="flex flex-col md:flex-row gap-8 items-center md:items-start">
+<!-- Average Score Circle -->
+<div class="flex flex-col items-center">
+<div class="relative w-32 h-32 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-dasharray="364" stroke-dashoffset="14" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-[32px] font-extrabold text-text-primary leading-none">4.8</span>
+<div class="flex text-primary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+</div>
+<p class="mt-2 font-label-md text-label-md text-text-secondary">Overall Rating</p>
+<p class="font-caption text-caption text-text-muted">Based on 1,248 orders</p>
+</div>
+<!-- Bar Chart Distribution -->
+<div class="flex-1 w-full space-y-2">
+<!-- 5 Star -->
+<div class="flex items-center gap-3">
+<span class="w-4 font-label-md text-label-md">5</span>
+<div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[85%]"></div>
+</div>
+<span class="w-8 text-right font-caption text-caption text-text-secondary">85%</span>
+</div>
+<!-- 4 Star -->
+<div class="flex items-center gap-3">
+<span class="w-4 font-label-md text-label-md">4</span>
+<div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[10%]"></div>
+</div>
+<span class="w-8 text-right font-caption text-caption text-text-secondary">10%</span>
+</div>
+<!-- 3 Star -->
+<div class="flex items-center gap-3">
+<span class="w-4 font-label-md text-label-md">3</span>
+<div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[3%]"></div>
+</div>
+<span class="w-8 text-right font-caption text-caption text-text-secondary">3%</span>
+</div>
+<!-- 2 Star -->
+<div class="flex items-center gap-3">
+<span class="w-4 font-label-md text-label-md">2</span>
+<div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[1%]"></div>
+</div>
+<span class="w-8 text-right font-caption text-caption text-text-secondary">1%</span>
+</div>
+<!-- 1 Star -->
+<div class="flex items-center gap-3">
+<span class="w-4 font-label-md text-label-md">1</span>
+<div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[1%]"></div>
+</div>
+<span class="w-8 text-right font-caption text-caption text-text-secondary">1%</span>
+</div>
+</div>
+</div>
+</section>
+<div class="h-2 bg-surface"></div>
+<!-- Filter Chips -->
+<div class="px-screen-edge py-md flex gap-2 overflow-x-auto no-scrollbar">
+<button class="px-4 py-1.5 rounded-full bg-primary text-white font-label-md text-label-md whitespace-nowrap">All Reviews</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container-low text-text-secondary border border-border font-label-md text-label-md whitespace-nowrap">Latest</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container-low text-text-secondary border border-border font-label-md text-label-md whitespace-nowrap">Positive</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container-low text-text-secondary border border-border font-label-md text-label-md whitespace-nowrap">Critical</button>
+</div>
+<!-- Review List -->
+<section class="px-screen-edge space-y-4 py-sm">
+<!-- Review Card 1 -->
+<div class="review-card p-lg border border-border rounded-xl bg-white shadow-sm">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-primary font-bold">JD</div>
+<div>
+<h3 class="font-title-sm text-title-sm text-text-primary">John D.</h3>
+<p class="font-caption text-caption text-text-muted">Ordered from Spicy Bistro</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<div class="flex text-primary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-caption text-caption text-text-muted mt-1">#ORD-1234</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-text-secondary leading-relaxed mb-lg">
+                    Great service and very fast! The delivery partner was professional and the food arrived piping hot. Highly recommended!
+                </p>
+<div class="flex items-center justify-between border-t border-border pt-md">
+<span class="font-caption text-caption text-text-muted italic">2 hours ago</span>
+<button class="flex items-center gap-2 px-4 py-2 border border-primary text-primary font-label-md text-label-md rounded-lg active:scale-95 transition-all duration-150">
+<span class="material-symbols-outlined text-[18px]">reply</span>
+                        Reply
+                    </button>
+</div>
+</div>
+<!-- Review Card 2 -->
+<div class="review-card p-lg border border-border rounded-xl bg-white shadow-sm">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-primary font-bold">AS</div>
+<div>
+<h3 class="font-title-sm text-title-sm text-text-primary">Alice Smith</h3>
+<p class="font-caption text-caption text-text-muted">Ordered from Garden Fresh</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<div class="flex text-primary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 0;">star</span>
+</div>
+<span class="font-caption text-caption text-text-muted mt-1">#ORD-1256</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-text-secondary leading-relaxed mb-lg">
+                    Fast delivery and very polite rider. Only 4 stars because the order tracking was a bit glitchy in the app, but the driver was perfect.
+                </p>
+<div class="flex items-center justify-between border-t border-border pt-md">
+<span class="font-caption text-caption text-text-muted italic">Yesterday</span>
+<button class="flex items-center gap-2 px-4 py-2 border border-primary text-primary font-label-md text-label-md rounded-lg active:scale-95 transition-all duration-150">
+<span class="material-symbols-outlined text-[18px]">reply</span>
+                        Reply
+                    </button>
+</div>
+</div>
+<!-- Review Card 3 -->
+<div class="review-card p-lg border border-border rounded-xl bg-white shadow-sm">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-primary font-bold">MR</div>
+<div>
+<h3 class="font-title-sm text-title-sm text-text-primary">Mike Ross</h3>
+<p class="font-caption text-caption text-text-muted">Ordered from Burger King</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<div class="flex text-primary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-caption text-caption text-text-muted mt-1">#ORD-1289</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-text-secondary leading-relaxed mb-lg">
+                    Always reliable and follows delivery instructions perfectly. Thank you for finding the back entrance so easily!
+                </p>
+<div class="flex items-center justify-between border-t border-border pt-md">
+<div class="flex items-center gap-2 px-3 py-1 bg-surface-container-low rounded-full">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-[11px] font-bold text-primary uppercase">Replied</span>
+</div>
+<span class="font-caption text-caption text-text-muted italic">2 days ago</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface-container-lowest dark:bg-on-background shadow-lg border-t border-border dark:border-outline-variant flex justify-around items-center h-16 px-4 pb-safe">
+<button class="flex flex-col items-center justify-center text-text-secondary dark:text-outline active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-text-secondary dark:text-outline active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">pedal_bike</span>
+<span class="font-label-md text-label-md">Deliveries</span>
+</button>
+<button class="flex flex-col items-center justify-center text-text-secondary dark:text-outline active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Earnings</span>
+</button>
+<button class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-bold active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</button>
+</nav>
+<script>
+        // Simple micro-interaction for reply buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if(this.textContent.trim().toLowerCase() === 'reply') {
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">sync</span> Sending...';
+                    this.classList.add('opacity-70');
+                    setTimeout(() => {
+                        this.innerHTML = '<span class="material-symbols-outlined text-[18px]">done</span> Sent';
+                        this.classList.remove('border-primary', 'text-primary');
+                        this.classList.add('bg-success', 'text-white', 'border-success');
+                    }, 800);
+                }
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Restaurant Onboarding - Branding</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "text-muted": "#9E9E9E",
+                    "surface-container-highest": "#f9dcda",
+                    "primary": "#b7122a",
+                    "primary-dark": "#C81E2A",
+                    "inverse-on-surface": "#ffedeb",
+                    "secondary": "#984800",
+                    "surface-container-low": "#fff0ef",
+                    "on-tertiary-container": "#f3fffd",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#00504c",
+                    "surface-tint": "#bb162c",
+                    "surface-container-high": "#ffe1e0",
+                    "secondary-fixed": "#ffdbc8",
+                    "secondary-container": "#fd811a",
+                    "on-primary-fixed-variant": "#92001c",
+                    "surface": "#F8F8F8",
+                    "text-primary": "#1C1C1C",
+                    "success": "#2E7D32",
+                    "inverse-surface": "#3e2c2b",
+                    "on-primary-container": "#fffbff",
+                    "background": "#fff8f7",
+                    "on-secondary": "#ffffff",
+                    "warning": "#F5A623",
+                    "tertiary-fixed-dim": "#71d7cf",
+                    "secondary-fixed-dim": "#ffb689",
+                    "on-tertiary": "#ffffff",
+                    "primary-container": "#db313f",
+                    "tertiary": "#006762",
+                    "primary-fixed": "#ffdad8",
+                    "tertiary-fixed": "#8ef4eb",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#8f6f6e",
+                    "on-error-container": "#93000a",
+                    "tertiary-container": "#00837c",
+                    "on-surface-variant": "#5b403f",
+                    "on-surface": "#271717",
+                    "text-secondary": "#6E6E6E",
+                    "on-primary-fixed": "#410007",
+                    "on-background": "#271717",
+                    "on-secondary-fixed-variant": "#733500",
+                    "on-secondary-fixed": "#311300",
+                    "inverse-primary": "#ffb3b1",
+                    "error": "#D32F2F",
+                    "surface-variant": "#f9dcda",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#f0d3d2",
+                    "surface-bright": "#fff8f7",
+                    "border": "#E5E5E5",
+                    "error-container": "#ffdad6",
+                    "surface-container": "#ffe9e8",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "outline-variant": "#e4bebc",
+                    "on-tertiary-fixed": "#00201e",
+                    "on-secondary-container": "#5f2b00"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "24px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "base": "4px",
+                    "screen-edge": "16px",
+                    "gutter": "12px",
+                    "lg": "16px",
+                    "xxl": "32px",
+                    "md": "12px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "title-sm": ["Inter"],
+                    "caption": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tap:active {
+            transform: scale(0.98);
+            transition: transform 0.1s ease;
+        }
+        .upload-dashed {
+            border: 2px dashed #e4bebc;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="flex items-center w-full px-screen-edge h-16 bg-surface dark:bg-on-surface border-b border-outline-variant dark:border-outline fixed top-0 z-50">
+<button class="mr-4 text-primary dark:text-primary-fixed-dim Active: scale-95 transition-transform duration-100">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Restaurant Onboarding</h1>
+</header>
+<main class="flex-1 mt-16 pb-32 px-screen-edge">
+<!-- Step Indicator -->
+<div class="py-xl">
+<div class="flex justify-between items-center mb-sm">
+<span class="font-label-md text-label-md text-primary">Step 5 of 7</span>
+<span class="font-body-md text-body-md text-text-secondary">Restaurant Branding</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[71.4%] rounded-full"></div>
+</div>
+</div>
+<!-- Section: Logo & Cover -->
+<section class="space-y-xl">
+<h2 class="font-headline-md text-headline-md text-on-surface">Primary Assets</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-xl">
+<!-- Logo Upload -->
+<div class="col-span-1">
+<p class="font-title-sm text-title-sm mb-md text-on-surface">Restaurant Logo</p>
+<div class="aspect-square w-full max-w-[200px] upload-dashed rounded-xl bg-surface-container-lowest flex flex-col items-center justify-center cursor-pointer hover:bg-surface-container-low transition-colors group relative overflow-hidden">
+<img class="absolute inset-0 w-full h-full object-cover hidden" data-alt="A clean, minimalist circular logo for a high-end restaurant, featuring elegant gold typography on a deep crimson background. The style is modern corporate, emphasizing luxury and precision. Bright studio lighting illuminates the textures of the brand asset." id="logo-preview" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJYGD4mJBTTykvu9mI0h_Pz7LnPq0bG6Aonc4GzfjogpW2XCbhn8sWGf04LG_hcyfcfW3v4xIw1PhqDkLxo3N5AcTGyfz5U4VBnE-OqRbEGszMZacdVsgsrCuE3XyqTragZZ4QOCG7vHV4yudhaedfCFANzK4mLBRToFpI6BBT0ufeOK7LyGOdTt-sOMHRc4kZIZY-21yse24lPv1GqKX_r59nSQBKAjFWEYFcANSd1MHvKZQcRL7XG0bUVmkG8OyvPu1Wyd4TsRw"/>
+<div class="flex flex-col items-center group-hover:scale-110 transition-transform" id="logo-placeholder">
+<span class="material-symbols-outlined text-primary text-4xl mb-sm">add_a_photo</span>
+<span class="font-caption text-caption text-text-muted">1:1 Ratio</span>
+</div>
+</div>
+</div>
+<!-- Cover Image Upload -->
+<div class="col-span-1 md:col-span-2">
+<p class="font-title-sm text-title-sm mb-md text-on-surface">Cover Image</p>
+<div class="aspect-[16/9] w-full upload-dashed rounded-xl bg-surface-container-lowest flex flex-col items-center justify-center cursor-pointer hover:bg-surface-container-low transition-colors group relative overflow-hidden">
+<img class="absolute inset-0 w-full h-full object-cover opacity-60" data-alt="A panoramic, high-quality photograph of a bustling, vibrant restaurant interior with warm ambient lighting. The scene captures the energetic atmosphere of a premium dining establishment with elegant table settings and soft wooden textures. The aesthetic is appetite-driven and inviting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCW3r4WTBn-e5BF2o9HbVxhjg0KLiPpLyAqV-fFi6BuMFbAHpcYTtyORWvwb9bt5j6jbgCtZ5N94bUBp6_PtRUO7Az2znKm2RkPJweSLAH0wbkmQBXurMQSc7eCvbcvUuX4u0IMm1TMtf5x7S11m_O6t9J2hOPWdrAPmqydNo0BJyJHAAhJVjFlzb-XpAnIZgVlu4huL-KyC5zqyP7XZdqpeLiKDKFzspubtxhqyDW3mbuMTQDvvn8m6jNF1QtweXa-NPomN5Vg0-E"/>
+<div class="z-10 flex flex-col items-center">
+<span class="material-symbols-outlined text-primary text-4xl mb-sm">image</span>
+<span class="font-label-md text-label-md text-on-surface font-bold bg-white/80 px-4 py-1 rounded-full">Change Cover</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Gallery Upload (Bento Layout) -->
+<section class="mt-xxl">
+<div class="flex justify-between items-end mb-xl">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Photo Gallery</h2>
+<p class="font-body-md text-body-md text-text-secondary">Showcase your menu, ambiance, and team (min. 4 photos)</p>
+</div>
+<button class="bg-primary-container text-on-primary-container px-lg py-sm rounded-full font-label-md text-label-md flex items-center gap-base active-tap">
+<span class="material-symbols-outlined text-[20px]">upload</span>
+                    Add Photos
+                </button>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-md">
+<!-- Gallery Item 1 (Large) -->
+<div class="col-span-2 row-span-2 relative aspect-square rounded-xl overflow-hidden group">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="A close-up shot of a gourmet signature dish, expertly plated with vibrant garnishes. The food looks fresh and appetizing, captured with a shallow depth of field. The lighting is soft and natural, emphasizing the rich reds and greens of the ingredients." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDXfU1ogco61rSx7qnkQMbDSCcaay4tVkdoXT8lotqUEySo_4cfz-rIkvAXwNDyN3qv7wTl4PlTtlCVa4e2jcC4cQwgODTnt7J8UUE7_97RESLV3H3tslASZSrv8PyJC9UMDcbyjd02o0ukVco93N_PAr3doywY4A3CeBUNbc5T5wGUgVhYPs35cjDSoSn37zZv3afNbTbZ3bXmhFDbAybM2bL9GV-tA1LJiu7ftngzXjgs-hXeqlKxskfptWVkaTRL7xsNFnL35Zk')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-md">
+<span class="text-white font-label-md text-label-md">Signature Dish</span>
+</div>
+<button class="absolute top-md right-md bg-white/20 backdrop-blur-md p-xs rounded-full text-white hover:bg-error transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Gallery Item 2 -->
+<div class="relative aspect-square rounded-xl overflow-hidden group">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="A professional shot of a modern restaurant kitchen, clean and organized. Stainless steel surfaces gleam under bright task lighting. Chefs in white uniforms are visible in the background, suggesting a professional and high-velocity culinary environment." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCFftPBjBTApxgAf3cCc7knTMq-GBW7pnr9UEII2D4F3C1JiZawzb0UlkTMiZY_vbYbQvUsgd77sbWPSVT1bSbO0OHXPBFzL8v8LGPwfnFhq1RRFjn8SJ-URjk7ws6nT3cbH8bB20ul8ese5c4Tk4PzMQ5lJJuauhIw5jrDEM9rDqi3xaNh6STYoiemlcDXZtQv-qzLEpGB4hkP8-JjksXiBqyYwEf-Px_OqqxO7niPcfJ3a6WR7FCitLfW-sD_Eil5hnJpjCYyez4')"></div>
+<button class="absolute top-sm right-sm bg-black/40 p-xs rounded-full text-white">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Gallery Item 3 -->
+<div class="relative aspect-square rounded-xl overflow-hidden group">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="An artistic shot of a craft cocktail being poured into a crystal glass. The lighting is moody and sophisticated, highlighting the clarity of the drink and the splash of citrus. The color palette is warm with golden and orange tones." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC-vk-cjTakNOmwrbu0Bv2sY3hKOgyTme8NTm8iIU1s6jzpho0114D-V9surK3a7ry383hpeQSu9dZAcOO4D6igMnJIsVaBATEjqXW2LVENBW11gApJlGZbfCoWQIEy7E7-FkICTno3snWQcvuBdR1PiJLLLqzbeiC1DXTnIeMU0wiXA124zOuoiN7LDdpWgxgEiIJ9vdaCpBscupBDG3_5ygxhzzDN9LV8LlV4jBafIRRRPjEtC4md70kCOT5BfOFtk7n0_XDlQ8k')"></div>
+<button class="absolute top-sm right-sm bg-black/40 p-xs rounded-full text-white">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Gallery Item 4 -->
+<div class="relative aspect-square rounded-xl overflow-hidden group">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Exterior view of a chic restaurant at dusk. The building is modern with large windows, glowing warmly from within. The signage is crisp and well-lit. The overall mood is welcoming and high-end corporate." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAoAEOvSFI9TG-SN37cqgPq3mCy7qvVuNMJhWJOvEjsZYJ6bl8P1eAcOONu-UgecojHEnwu1St9ek8-2irxgZ42-sTPEisOTXZ_QBuOTb8QR8zan5qlVdF6f_WwT87OkcJ9QRESN6mzJEyFhAKWWq2l5ohPGphK8sP--JtqnXCFM-LMqPCLVqYYNfu0IT3TUoIi5uxdHSiM7BSdwIhW5CaDprNo4b0FBrjCl5fdIL54FVZ29lbUzAVw2K0LoirvLdFNDePkezPURGk')"></div>
+<button class="absolute top-sm right-sm bg-black/40 p-xs rounded-full text-white">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Gallery Item 5 -->
+<div class="relative aspect-square rounded-xl overflow-hidden group">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="A detailed shot of the restaurant's interior seating area. Plush velvet chairs in deep red surround marble tables. The lighting is provided by elegant, modern chandeliers. The atmosphere is luxurious and quiet." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAYxCZttqCIC8O3g5uZOKmJtbP5Oy69Mabqltx8sfeetdGHoVoXcsyQrAggw4x1mSuWr_166egEAxhtcbkBIaR-h2mVx5ZkiDB--VoaoKlbuLVBWqAmxfHYjMJ86N-C-dTFSNx3DFb86HpyzldPnPloiH_rQHdI7IB1FTDwKgIre2_yq2nozmxI0Ma7-R16ESa7QJucNrXmUE7dO1EaqYYAswd5xxnhWGfgTXH-OGuDJymQ1g8Nsf4-sEN-APUp_bMP1pJ51Ord6Ko')"></div>
+<button class="absolute top-sm right-sm bg-black/40 p-xs rounded-full text-white">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Empty Add Slot -->
+<div class="aspect-square upload-dashed rounded-xl bg-surface flex flex-col items-center justify-center cursor-pointer hover:bg-surface-container-low transition-colors group">
+<span class="material-symbols-outlined text-text-muted group-hover:text-primary transition-colors text-3xl">add</span>
+<span class="font-caption text-caption text-text-muted mt-base">Add More</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Action Shell) -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-between items-center px-lg py-md mb-safe bg-surface-container-lowest dark:bg-inverse-surface shadow-md rounded-t-xl">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-2 Active: scale-98 transition-all duration-200">
+<span class="material-symbols-outlined">save</span>
+<span class="font-label-md text-label-md">Save Progress</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary text-on-primary rounded-full px-10 py-3 Active: scale-98 transition-all duration-200 shadow-md">
+<div class="flex items-center gap-sm">
+<span class="font-label-md text-label-md">Continue</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</div>
+</button>
+</nav>
+<script>
+        // Micro-interaction for gallery item deletion (UI only)
+        document.querySelectorAll('button .material-symbols-outlined').forEach(icon => {
+            if (icon.innerText === 'close') {
+                icon.closest('button').addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const container = this.closest('.relative');
+                    container.style.opacity = '0';
+                    container.style.transform = 'scale(0.9)';
+                    container.style.transition = 'all 0.3s ease';
+                    setTimeout(() => container.remove(), 300);
+                });
+            }
+        });
+
+        // Hover effect for the main container
+        document.body.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            // Subtle parallax or lighting shift could be added here
+        });
+    </script>
+</body></html>

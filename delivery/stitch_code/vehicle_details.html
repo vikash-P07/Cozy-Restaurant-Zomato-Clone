@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vehicle Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#e4bebc",
+                    "secondary-fixed-dim": "#ffb689",
+                    "surface-dim": "#f0d3d2",
+                    "secondary-fixed": "#ffdbc8",
+                    "on-primary-container": "#fffbff",
+                    "primary-fixed": "#ffdad8",
+                    "border": "#E5E5E5",
+                    "inverse-surface": "#3e2c2b",
+                    "tertiary": "#006762",
+                    "secondary": "#984800",
+                    "inverse-on-surface": "#ffedeb",
+                    "error": "#D32F2F",
+                    "surface-container-low": "#fff0ef",
+                    "primary-container": "#db313f",
+                    "secondary-container": "#fd811a",
+                    "text-primary": "#1C1C1C",
+                    "tertiary-fixed-dim": "#71d7cf",
+                    "on-primary": "#ffffff",
+                    "surface-container-high": "#ffe1e0",
+                    "background": "#ffffff",
+                    "on-tertiary-container": "#f3fffd",
+                    "text-secondary": "#6E6E6E",
+                    "on-secondary-fixed-variant": "#733500",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-container": "#5f2b00",
+                    "surface": "#F8F8F8",
+                    "surface-variant": "#f9dcda",
+                    "on-surface-variant": "#5b403f",
+                    "on-background": "#271717",
+                    "surface-container-highest": "#f9dcda",
+                    "success": "#2E7D32",
+                    "surface-container": "#ffe9e8",
+                    "surface-tint": "#bb162c",
+                    "on-secondary-fixed": "#311300",
+                    "on-tertiary-fixed": "#00201e",
+                    "outline": "#8f6f6e",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed": "#8ef4eb",
+                    "warning": "#F5A623",
+                    "primary-dark": "#C81E2A",
+                    "inverse-primary": "#ffb3b1",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "on-tertiary-fixed-variant": "#00504c",
+                    "text-muted": "#9E9E9E",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#fff8f7",
+                    "on-primary-fixed": "#410007",
+                    "error-container": "#ffdad6",
+                    "on-surface": "#271717",
+                    "primary": "#b7122a",
+                    "on-primary-fixed-variant": "#92001c",
+                    "tertiary-container": "#00837c",
+                    "on-tertiary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "24px",
+                    "md": "12px",
+                    "gutter": "12px",
+                    "sm": "8px",
+                    "xs": "4px",
+                    "screen-edge": "16px",
+                    "base": "4px",
+                    "lg": "16px",
+                    "xxl": "32px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "title-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "caption": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .active-nav-bg {
+            background-color: rgba(183, 18, 42, 0.1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-20">
+<!-- Top App Bar -->
+<header class="w-full top-0 sticky bg-background border-b border-border z-40 flex justify-between items-center px-screen-edge h-14 w-full">
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-container-low transition-colors p-2 rounded-full active:scale-95 duration-100">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Vehicle Details</h1>
+</div>
+<button class="hover:bg-surface-container-low transition-colors p-2 rounded-full active:scale-95 duration-100">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</header>
+<main class="max-w-md mx-auto p-screen-edge space-y-xl">
+<!-- Hero Vehicle Visualization (Bento Style Card) -->
+<div class="relative w-full aspect-video rounded-xl overflow-hidden shadow-sm group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A professional, high-end studio photograph of a modern, sleek crimson red motorcycle parked against a clean, minimal white background. The lighting is soft and cinematic, highlighting the chrome details and matte finish of the bike. The overall aesthetic is corporate yet energetic, emphasizing speed and reliability in a logistics context. High-contrast and vibrant colors dominate the frame." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn1yvMwGKzYXgcYiTW039Z5ipUDpdf6Ve5JzmC0Zz7KZkqxID8DGBztAi-RIl7pWGyGDuuuSy0sWkyUJmFBKLcRaag_DQK3kPtaZEG94yL9rmfFGlYRgY36l-HF-3pW-PAKbQEvkySXpuMVt_fHuDIKNynWYAow_pr0f_StjxgbqdZTzMxT43h2bi7n88tyXuoP6Mx2yFwjLy2kD5yCWfaloiCE350CS2gZsa0u7HXLQmxKn7vWIz2"/>
+<div class="absolute top-4 left-4">
+<div class="bg-primary text-on-primary px-3 py-1 rounded-full text-caption font-bold shadow-lg">
+                    ACTIVE
+                </div>
+</div>
+<div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/60 to-transparent">
+<p class="text-white font-title-sm">ABC-1234</p>
+<p class="text-white/80 font-caption">Registered Personal Vehicle</p>
+</div>
+</div>
+<!-- Details Grid (Bento Pattern) -->
+<div class="grid grid-cols-2 gap-4">
+<!-- Primary Identifiers -->
+<div class="col-span-2 p-xl rounded-xl border border-border bg-surface-container-lowest">
+<div class="flex items-start justify-between">
+<div>
+<p class="text-text-muted font-caption uppercase tracking-wider mb-xs">Vehicle Type</p>
+<h3 class="text-text-primary font-headline-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">motorcycle</span>
+                            Motorcycle
+                        </h3>
+</div>
+<button class="bg-primary text-on-primary px-lg py-2 rounded-xl font-label-md hover:bg-primary-dark transition-all active:scale-95 duration-100 flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-sm">edit</span>
+                        Edit
+                    </button>
+</div>
+</div>
+<!-- Brand & Model -->
+<div class="p-lg rounded-xl border border-border bg-surface">
+<p class="text-text-muted font-caption mb-xs">Brand</p>
+<p class="text-text-primary font-title-sm">Honda</p>
+</div>
+<div class="p-lg rounded-xl border border-border bg-surface">
+<p class="text-text-muted font-caption mb-xs">Model</p>
+<p class="text-text-primary font-title-sm">CBR 250R</p>
+</div>
+<!-- Documents Section -->
+<div class="col-span-2 p-xl rounded-xl border border-border bg-surface-container-lowest">
+<h4 class="text-text-primary font-title-sm mb-lg border-b border-border pb-sm">Registration & Documents</h4>
+<div class="space-y-lg">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">assignment</span>
+</div>
+<div>
+<p class="text-text-muted font-caption">RC Number</p>
+<p class="text-text-primary font-label-md">RC-992031-X</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-success">verified</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">verified_user</span>
+</div>
+<div>
+<p class="text-text-muted font-caption">Insurance Status</p>
+<p class="text-success font-label-md">Active until Oct 2025</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-text-muted">info</span>
+</div>
+</div>
+</div>
+<!-- Quick Stats -->
+<div class="col-span-2 grid grid-cols-3 gap-2">
+<div class="bg-surface-container p-md rounded-xl text-center">
+<p class="text-text-muted text-[10px] uppercase font-bold">Trips</p>
+<p class="text-primary font-headline-md">1.2k</p>
+</div>
+<div class="bg-surface-container p-md rounded-xl text-center">
+<p class="text-text-muted text-[10px] uppercase font-bold">Rating</p>
+<p class="text-primary font-headline-md">4.9</p>
+</div>
+<div class="bg-surface-container p-md rounded-xl text-center">
+<p class="text-text-muted text-[10px] uppercase font-bold">Fuel</p>
+<p class="text-primary font-headline-md">Petrol</p>
+</div>
+</div>
+</div>
+<!-- Help Section -->
+<div class="p-xl rounded-xl bg-primary/5 border border-primary/10 flex items-center gap-4">
+<span class="material-symbols-outlined text-primary scale-125">support_agent</span>
+<div>
+<p class="text-text-primary font-label-md">Need to change your vehicle?</p>
+<p class="text-text-secondary font-caption">Contact support for manual verification of a new vehicle type.</p>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-16 px-4 bg-background border-t border-border z-50 rounded-t-xl shadow-md">
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="font-label-md text-label-md">Deliveries</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Earnings</span>
+</button>
+<button class="flex flex-col items-center justify-center text-primary bg-primary-fixed-dim/20 rounded-full px-4 py-1 scale-90 duration-150 ease-out">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</button>
+</nav>
+<script>
+        // Micro-interaction for buttons
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.classList.add('scale-95');
+            });
+            button.addEventListener('mouseup', () => {
+                button.classList.remove('scale-95');
+            });
+            button.addEventListener('mouseleave', () => {
+                button.classList.remove('scale-95');
+            });
+        });
+
+        // Simple scroll reveal for cards
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('main > div').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.6s ease-out';
+            observer.observe(card);
+        });
+    </script>
+</body></html>

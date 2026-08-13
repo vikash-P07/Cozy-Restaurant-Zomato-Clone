@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Customer Arrival - Delivery Partner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#bb162c",
+                    "on-tertiary-fixed": "#00201e",
+                    "surface-container-highest": "#f9dcda",
+                    "inverse-surface": "#3e2c2b",
+                    "secondary-container": "#fd811a",
+                    "primary-container": "#db313f",
+                    "surface": "#F8F8F8",
+                    "on-secondary-fixed": "#311300",
+                    "on-background": "#271717",
+                    "outline-variant": "#e4bebc",
+                    "error": "#D32F2F",
+                    "background": "#fff8f7",
+                    "inverse-on-surface": "#ffedeb",
+                    "surface-bright": "#fff8f7",
+                    "tertiary-fixed-dim": "#71d7cf",
+                    "tertiary-fixed": "#8ef4eb",
+                    "on-tertiary": "#ffffff",
+                    "warning": "#F5A623",
+                    "tertiary": "#006762",
+                    "primary-dark": "#C81E2A",
+                    "tertiary-container": "#00837c",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "surface-container-high": "#ffe1e0",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#fffbff",
+                    "on-secondary-fixed-variant": "#733500",
+                    "error-container": "#ffdad6",
+                    "primary-fixed": "#ffdad8",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#ffb689",
+                    "on-primary": "#ffffff",
+                    "primary": "#b7122a",
+                    "surface-dim": "#f0d3d2",
+                    "surface-container-low": "#fff0ef",
+                    "on-surface-variant": "#5b403f",
+                    "surface-container": "#ffe9e8",
+                    "on-primary-fixed-variant": "#92001c",
+                    "on-primary-fixed": "#410007",
+                    "text-secondary": "#6E6E6E",
+                    "inverse-primary": "#ffb3b1",
+                    "on-secondary-container": "#5f2b00",
+                    "on-tertiary-container": "#f3fffd",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "secondary-fixed": "#ffdbc8",
+                    "text-primary": "#1C1C1C",
+                    "outline": "#8f6f6e",
+                    "on-tertiary-fixed-variant": "#00504c",
+                    "border": "#E5E5E5",
+                    "on-surface": "#271717",
+                    "text-muted": "#9E9E9E",
+                    "success": "#2E7D32",
+                    "secondary": "#984800",
+                    "surface-variant": "#f9dcda"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "screen-edge": "16px",
+                    "base": "4px",
+                    "xs": "4px",
+                    "xl": "24px",
+                    "gutter": "12px",
+                    "sm": "8px",
+                    "md": "12px",
+                    "lg": "16px",
+                    "xxl": "32px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "title-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "caption": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["22px", {"lineHeight": "28px", "fontWeight": "800"}],
+                    "headline-md-mobile": ["18px", {"lineHeight": "24px", "fontWeight": "700"}],
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+        .map-gradient { background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,248,247,1) 90%); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col">
+<!-- Top App Bar -->
+<header class="w-full top-0 sticky bg-surface border-b border-outline-variant flex items-center justify-between px-screen-edge h-14 z-40">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 duration-100 hover:bg-surface-container-high transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-md-mobile text-headline-md-mobile text-primary">Delivery Details</h1>
+</div>
+<button class="active:scale-95 duration-100 hover:bg-surface-container-high transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined text-primary">help</span>
+</button>
+</header>
+<main class="flex-grow pb-32">
+<!-- Map Viewport -->
+<div class="relative w-full h-64 overflow-hidden">
+<div class="absolute inset-0 w-full h-full" data-alt="A high-resolution satellite-style navigation map showing a detailed urban street grid centered on a modern residential skyscraper. The map uses a clean, professional color palette of muted blues and grays with clear red markers indicating the final destination point. Soft natural daylight illuminates the city scene, maintaining a high-contrast, functional interface look consistent with logistics applications." data-location="New York Central Towers" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDEfjcK2cGPmyVsFQk4W0B61P7YdgTcxyMchwJu_qBMHvY402bIGTNTe8Uf3vHNo5GSYPw4CXJuNQ33brnDGtYLdnm72WID5iHNq9BDs992s82rP_AlzdpEUWPLYHtY_FPxv_p53FRueQAHpfFaIrjEnacatsdXIpvyizMo2Z0eG_1UqwtpYrZ56BM6QZnm7NbEy0onHWx2qhDydATiQeKAASBY4Apb1Dh5EVMC-njZAbNdDOnBZvJl')"></div>
+<div class="absolute inset-0 map-gradient"></div>
+<!-- Floating Distance Badge -->
+<div class="absolute bottom-6 left-screen-edge bg-surface-container-lowest shadow-lg rounded-xl px-4 py-3 flex items-center gap-3">
+<div class="bg-primary-container text-on-primary-container p-2 rounded-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">directions_bike</span>
+</div>
+<div>
+<p class="font-caption text-text-muted">Distance</p>
+<p class="font-title-sm text-on-surface">You've arrived</p>
+</div>
+</div>
+</div>
+<!-- Content Canvas -->
+<div class="px-screen-edge -mt-4 relative z-10">
+<!-- Customer Card -->
+<div class="bg-surface-container-lowest rounded-xxl p-lg shadow-sm border border-outline-variant space-y-lg">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-md">
+<div class="w-14 h-14 rounded-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A professional and friendly headshot of a middle-aged man with a warm smile, John Doe, wearing a casual polo shirt. The lighting is soft and studio-quality, emphasizing a trustworthy and approachable demeanor. The background is a clean, neutral gray to maintain professional focus on the subject, fitting the corporate identity of a premium delivery service." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbK9DAoPPPvzg6X3592LtPYes2FaU8xpRj7TEKM8tOiv4zmOWmvvmC5GlFzJxpFnjuYnpZlMUAHK2CwYocaDacNHFYM7PQOnNhLk8EXUum28SR54GVEkIQp6yeB9CpO_6FFo-F002kWb385YwKDvD3oTZ_PqKtnfa-m6bo1207yzZj5nw6-6KhNFPBRjlH47P1WisFeEnCUX00k7kP9yzCl7W0wQN2JdE8mc65n5ao8OhWmaoM4mRD"/>
+</div>
+<div>
+<h2 class="font-headline-md text-on-surface">John Doe</h2>
+<p class="font-body-md text-text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">star</span> 4.9 Customer Rating
+                            </p>
+</div>
+</div>
+<div class="flex gap-sm">
+<button class="bg-surface-container-high text-primary w-12 h-12 rounded-full flex items-center justify-center active:scale-95 duration-100">
+<span class="material-symbols-outlined">call</span>
+</button>
+<button class="bg-surface-container-high text-primary w-12 h-12 rounded-full flex items-center justify-center active:scale-95 duration-100">
+<span class="material-symbols-outlined">chat</span>
+</button>
+</div>
+</div>
+<div class="h-px bg-outline-variant w-full"></div>
+<!-- Address & Notes -->
+<div class="space-y-lg">
+<div class="flex gap-lg">
+<div class="flex-shrink-0 mt-1">
+<span class="material-symbols-outlined text-primary">location_on</span>
+</div>
+<div class="space-y-1">
+<p class="font-label-md text-text-muted">DELIVERY ADDRESS</p>
+<p class="font-title-sm text-on-surface">Apt 4B, Central Towers</p>
+<p class="font-body-md text-text-secondary">Floor 4, Sector 12, Midtown Complex</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-lg rounded-xl border-l-4 border-secondary flex gap-lg items-start">
+<div class="flex-shrink-0">
+<span class="material-symbols-outlined text-secondary">description</span>
+</div>
+<div>
+<p class="font-label-md text-secondary">DELIVERY NOTES</p>
+<p class="font-body-md text-on-surface-variant font-semibold">"Ring bell once"</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Order Summary Quick View -->
+<div class="mt-xl space-y-md">
+<h3 class="font-label-md text-text-muted px-1">ORDER SUMMARY</h3>
+<div class="bg-surface-container-lowest rounded-xl p-lg border border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-text-secondary">shopping_bag</span>
+<span class="font-body-md text-on-surface">Order #88219 â¢ 3 Items</span>
+</div>
+<span class="font-title-sm text-primary">$42.50</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Sticky Primary Action -->
+<div class="fixed bottom-16 left-0 right-0 px-screen-edge py-4 bg-gradient-to-t from-background to-transparent z-40">
+<button class="w-full h-14 bg-primary text-on-primary rounded-xl font-headline-md flex items-center justify-center gap-3 shadow-lg shadow-primary/20 active:scale-95 duration-200 transition-all" id="arrival-btn">
+<span class="material-symbols-outlined">check_circle</span>
+            I'm Arrived
+        </button>
+</div>
+<!-- Bottom Nav Bar -->
+<nav class="fixed bottom-0 left-0 right-0 flex justify-around items-center px-2 py-2 w-full pb-safe bg-surface border-t border-outline-variant shadow-lg z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all px-4 py-1.5 rounded-xl active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-1.5 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">directions_bike</span>
+<span class="font-label-md text-label-md">Deliveries</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all px-4 py-1.5 rounded-xl active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Earnings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all px-4 py-1.5 rounded-xl active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        document.getElementById('arrival-btn').addEventListener('click', function() {
+            this.classList.remove('bg-primary');
+            this.classList.add('bg-success');
+            this.innerHTML = '<span class="material-symbols-outlined">task_alt</span> Arrived';
+            
+            // Subtle haptic-like vibration simulation or visual cue
+            const btn = this;
+            setTimeout(() => {
+                // Potential transition to next task/verification screen
+                console.log('Transitioning to delivery completion...');
+            }, 500);
+        });
+    </script>
+</body></html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#fffbff",
+                        "surface-container-low": "#fff0ef",
+                        "primary-container": "#db313f",
+                        "text-muted": "#9E9E9E",
+                        "tertiary-container": "#00837c",
+                        "secondary": "#984800",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#733500",
+                        "primary-fixed-dim": "#ffb3b1",
+                        "on-tertiary-fixed-variant": "#00504c",
+                        "on-primary": "#ffffff",
+                        "on-secondary-container": "#5f2b00",
+                        "surface": "#F8F8F8",
+                        "inverse-primary": "#ffb3b1",
+                        "surface-container-high": "#ffe1e0",
+                        "tertiary": "#006762",
+                        "surface-bright": "#fff8f7",
+                        "on-tertiary-container": "#f3fffd",
+                        "on-background": "#271717",
+                        "inverse-on-surface": "#ffedeb",
+                        "primary-dark": "#C81E2A",
+                        "secondary-fixed-dim": "#ffb689",
+                        "primary": "#b7122a",
+                        "error": "#D32F2F",
+                        "success": "#2E7D32",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#71d7cf",
+                        "on-primary-fixed": "#410007",
+                        "surface-container-highest": "#f9dcda",
+                        "text-primary": "#1C1C1C",
+                        "text-secondary": "#6E6E6E",
+                        "on-surface-variant": "#5b403f",
+                        "on-secondary-fixed": "#311300",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#bb162c",
+                        "surface-dim": "#f0d3d2",
+                        "on-tertiary-fixed": "#00201e",
+                        "inverse-surface": "#3e2c2b",
+                        "on-surface": "#271717",
+                        "outline-variant": "#e4bebc",
+                        "primary-fixed": "#ffdad8",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#ffdbc8",
+                        "secondary-container": "#fd811a",
+                        "surface-container": "#ffe9e8",
+                        "surface-variant": "#f9dcda",
+                        "on-secondary": "#ffffff",
+                        "border": "#E5E5E5",
+                        "warning": "#F5A623",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#8ef4eb",
+                        "outline": "#8f6f6e",
+                        "on-primary-fixed-variant": "#92001c",
+                        "background": "#fff8f7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "24px",
+                        "xxl": "32px",
+                        "md": "12px",
+                        "xs": "4px",
+                        "base": "4px",
+                        "sm": "8px",
+                        "gutter": "12px",
+                        "screen-edge": "16px",
+                        "lg": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "caption": ["Inter"],
+                        "body-md": ["Inter"],
+                        "title-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { background-color: #FFFFFF; font-family: 'Inter', sans-serif; }
+        .countdown-timer {
+            position: relative;
+            height: 4px;
+            width: 100%;
+            background: #E5E5E5;
+            overflow: hidden;
+        }
+        .countdown-progress {
+            position: absolute;
+            height: 100%;
+            background: #b7122a;
+            width: 100%;
+            animation: countdown 30s linear forwards;
+        }
+        @keyframes countdown {
+            from { width: 100%; }
+            to { width: 0%; }
+        }
+        .bento-header {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 12px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-text-primary">
+<!-- Top App Bar -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-background flex justify-between items-center px-screen-edge py-md w-full">
+<div class="flex items-center gap-sm">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Delivery Requests</h1>
+</div>
+<div class="flex items-center gap-md">
+<button class="hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+</button>
+<button class="hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">filter_list</span>
+</button>
+<button class="hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200 relative">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="absolute top-0 right-0 block h-2 w-2 rounded-full bg-primary ring-2 ring-background"></span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 pb-24 px-screen-edge space-y-xl">
+<!-- Welcome Section -->
+<section class="space-y-xs">
+<p class="font-body-md text-text-secondary">Ready to roll? 4 New requests found</p>
+</section>
+<!-- Delivery Request Cards -->
+<div class="space-y-xl">
+<!-- Request Card 1 -->
+<article class="bg-surface rounded-xl overflow-hidden border border-border shadow-sm flex flex-col group transition-all duration-300">
+<div class="countdown-timer">
+<div class="countdown-progress"></div>
+</div>
+<div class="p-md space-y-md">
+<div class="flex justify-between items-start">
+<div class="flex gap-md">
+<div class="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A close-up shot of a gourmet spicy burger from Spicy Bistro, captured with warm ambient lighting in a high-end light-mode aesthetic. The background shows a modern restaurant interior with neutral colors and clean lines, emphasizing fresh ingredients and professional food photography style using the corporate delivery app color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYQDr5bLUnOCwdDi8Aq7HoayIUqOJexGmwAwOI4DecYn2PWW7DCxQ30gpexLpoMCIRzFAiWisvYg6aQnbNL_PxxcQSkeqkTa90GisfVW6gg0mAcWMWdfvkaPqtfin1o0134zZqZcMn52OyLGIB9VXdNR1Mn4vRKo7ShDrpxHcr78dndarJc1jAI8VtTEFnd2hko_GPjl6ZNKHbzV7Zq6bBvj-i88e1UoJIE1srtHxsJQMYC9-gaOQK"/>
+</div>
+<div>
+<h3 class="font-title-sm text-title-sm text-text-primary">Spicy Bistro</h3>
+<div class="flex items-center gap-xs mt-1">
+<span class="material-symbols-outlined text-caption text-success" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-caption text-caption text-text-secondary">4.8 (500+ ratings)</span>
+</div>
+<div class="mt-1 inline-block bg-primary-container/10 px-sm py-xs rounded">
+<p class="font-caption text-caption text-primary font-bold">New Request</p>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="font-headline-md text-headline-md text-primary">$5.50</p>
+<p class="font-caption text-caption text-text-secondary">Est. Earnings</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-md border-y border-border py-md">
+<div class="space-y-sm">
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">trip_origin</span>
+<div class="flex-1">
+<p class="font-caption text-caption text-text-secondary leading-none">Pickup</p>
+<p class="font-body-md text-body-md text-text-primary truncate">123 Culinary Way, Downtown</p>
+</div>
+</div>
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-success" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<div class="flex-1">
+<p class="font-caption text-caption text-text-secondary leading-none">Drop-off (Marina Bay)</p>
+<p class="font-body-md text-body-md text-text-primary truncate">88 Ocean View Towers, Apt 4B</p>
+</div>
+</div>
+</div>
+<div class="space-y-sm text-right">
+<div>
+<p class="font-label-md text-label-md text-text-primary">25 mins</p>
+<p class="font-caption text-caption text-text-secondary">Total Est. Time</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-text-primary">4.2 km</p>
+<p class="font-caption text-caption text-text-secondary">Total Distance</p>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-center bg-surface-container-low p-sm rounded-lg">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">payments</span>
+<span class="font-body-md text-body-md text-text-primary">Cash on Delivery</span>
+</div>
+<div class="text-right">
+<p class="font-label-md text-label-md text-text-primary">$42.80</p>
+<p class="font-caption text-caption text-text-secondary">Order Amount</p>
+</div>
+</div>
+<div class="flex gap-md pt-sm">
+<button class="flex-1 border border-outline text-text-primary font-label-md text-label-md py-md rounded-xl active:scale-95 transition-transform duration-150 hover:bg-surface-variant">
+                            Reject
+                        </button>
+<button class="flex-[2] bg-primary text-on-primary font-label-md text-label-md py-md rounded-xl active:scale-95 transition-transform duration-150 shadow-sm hover:bg-primary-dark">
+                            Accept
+                        </button>
+</div>
+</div>
+</article>
+<!-- Request Card 2 (Bento variant) -->
+<article class="bg-surface rounded-xl overflow-hidden border border-border shadow-sm flex flex-col transition-all duration-300">
+<div class="countdown-timer">
+<div class="countdown-progress" style="animation-duration: 45s; background: #F5A623;"></div>
+</div>
+<div class="p-md space-y-md">
+<div class="flex justify-between items-start">
+<div class="flex gap-md">
+<div class="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="An overhead flat-lay photograph of fresh sushi and ramen on a minimal light-toned wooden table. The lighting is soft and natural, perfect for a high-end corporate food delivery application. The scene is pristine and organized, using the brand's primary red as a focal point in the bowl design and chopstick rests." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsF2ToTa99oSbcy10PG-lL2D2Tuck-YYKyoJpTzTcxGUEixdTKw-YuQVsGcyzaBGPo3_ZHp9loYCfIjBJeANqQxPXN6XPTGXsmlNFK61JONPzVPk_zASchngmInlYPcEkQ-6yn1N9FTeCCXEOPP4Gk0MgTfK_y9VDUyN7qHVmRkujzwNMAhLkBcKEG6dbiMfuXGs8WMQiV7VTzL5Z32i07t-U7tZJ8czgoXKWpEm6EuV1eIXbDO_PN"/>
+</div>
+<div>
+<h3 class="font-title-sm text-title-sm text-text-primary">Zen Garden Sushi</h3>
+<div class="flex items-center gap-xs mt-1">
+<span class="material-symbols-outlined text-caption text-success" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-caption text-caption text-text-secondary">4.6 (1.2k ratings)</span>
+</div>
+<div class="mt-1 inline-block bg-tertiary-container/10 px-sm py-xs rounded">
+<p class="font-caption text-caption text-tertiary font-bold">High Demand Area</p>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="font-headline-md text-headline-md text-primary">$7.25</p>
+<p class="font-caption text-caption text-text-secondary">Est. Earnings</p>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-sm">
+<div class="bg-surface-container p-sm rounded-lg flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-primary mb-1">distance</span>
+<p class="font-label-md text-label-md">1.2 km</p>
+<p class="font-caption text-caption text-text-secondary">To Pickup</p>
+</div>
+<div class="bg-surface-container p-sm rounded-lg flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-primary mb-1">route</span>
+<p class="font-label-md text-label-md">3.8 km</p>
+<p class="font-caption text-caption text-text-secondary">To Drop</p>
+</div>
+<div class="bg-surface-container p-sm rounded-lg flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-primary mb-1">schedule</span>
+<p class="font-label-md text-label-md">18 mins</p>
+<p class="font-caption text-caption text-text-secondary">Total Time</p>
+</div>
+</div>
+<div class="space-y-sm bg-surface-container-low p-md rounded-lg border-l-4 border-primary">
+<div class="flex gap-sm">
+<span class="material-symbols-outlined text-primary text-body-md" style="font-variation-settings: 'FILL' 1;">trip_origin</span>
+<p class="font-body-md text-body-md text-text-primary">Zen Garden, North Wing, Mall of Tech</p>
+</div>
+<div class="flex gap-sm">
+<span class="material-symbols-outlined text-success text-body-md" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<p class="font-body-md text-body-md text-text-primary">Silicon Valley Research Park, Bldg 7</p>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">account_balance_wallet</span>
+<span class="font-body-md text-body-md text-text-primary">Online Payment</span>
+</div>
+<p class="font-label-md text-label-md text-text-secondary">Order #8832</p>
+</div>
+<div class="flex gap-md pt-sm">
+<button class="flex-1 border border-outline text-text-primary font-label-md text-label-md py-md rounded-xl active:scale-95 transition-transform duration-150 hover:bg-surface-variant">
+                            Reject
+                        </button>
+<button class="flex-[2] bg-primary text-on-primary font-label-md text-label-md py-md rounded-xl active:scale-95 transition-transform duration-150 shadow-sm hover:bg-primary-dark">
+                            Accept
+                        </button>
+</div>
+</div>
+</article>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-md py-sm bg-surface rounded-t-xl shadow-sm border-t border-outline-variant">
+<a class="flex flex-col items-center justify-center text-text-secondary px-4 py-1 hover:bg-surface-container-high transition-colors active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="delivery_dining" style="font-variation-settings: 'FILL' 1;">delivery_dining</span>
+<span class="font-label-md text-label-md">Deliveries</span>
+</a>
+<a class="flex flex-col items-center justify-center text-text-secondary px-4 py-1 hover:bg-surface-container-high transition-colors active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-md text-label-md">Earnings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-text-secondary px-4 py-1 hover:bg-surface-container-high transition-colors active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction: Rejecting a card
+        document.querySelectorAll('button').forEach(btn => {
+            if(btn.textContent.trim() === 'Reject') {
+                btn.addEventListener('click', function() {
+                    const card = this.closest('article');
+                    card.style.transform = 'translateX(-100px)';
+                    card.style.opacity = '0';
+                    setTimeout(() => card.remove(), 300);
+                });
+            }
+        });
+
+        // Micro-interaction: Accepting a card
+        document.querySelectorAll('button').forEach(btn => {
+            if(btn.textContent.trim() === 'Accept') {
+                btn.addEventListener('click', function() {
+                    const card = this.closest('article');
+                    card.classList.add('ring-2', 'ring-success');
+                    this.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Accepting...';
+                    setTimeout(() => {
+                        this.textContent = 'Accepted!';
+                        this.classList.remove('bg-primary');
+                        this.classList.add('bg-success');
+                    }, 800);
+                });
+            }
+        });
+    </script>
+</body></html>

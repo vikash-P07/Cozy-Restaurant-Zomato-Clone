@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Personal Information</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#e4bebc",
+                        "secondary-fixed-dim": "#ffb689",
+                        "surface-dim": "#f0d3d2",
+                        "secondary-fixed": "#ffdbc8",
+                        "on-primary-container": "#fffbff",
+                        "primary-fixed": "#ffdad8",
+                        "border": "#E5E5E5",
+                        "inverse-surface": "#3e2c2b",
+                        "tertiary": "#006762",
+                        "secondary": "#984800",
+                        "inverse-on-surface": "#ffedeb",
+                        "error": "#D32F2F",
+                        "surface-container-low": "#fff0ef",
+                        "primary-container": "#db313f",
+                        "secondary-container": "#fd811a",
+                        "text-primary": "#1C1C1C",
+                        "tertiary-fixed-dim": "#71d7cf",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#ffe1e0",
+                        "background": "#fff8f7",
+                        "on-tertiary-container": "#f3fffd",
+                        "text-secondary": "#6E6E6E",
+                        "on-secondary-fixed-variant": "#733500",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#5f2b00",
+                        "surface": "#F8F8F8",
+                        "surface-variant": "#f9dcda",
+                        "on-surface-variant": "#5b403f",
+                        "on-background": "#271717",
+                        "surface-container-highest": "#f9dcda",
+                        "success": "#2E7D32",
+                        "surface-container": "#ffe9e8",
+                        "surface-tint": "#bb162c",
+                        "on-secondary-fixed": "#311300",
+                        "on-tertiary-fixed": "#00201e",
+                        "outline": "#8f6f6e",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#8ef4eb",
+                        "warning": "#F5A623",
+                        "primary-dark": "#C81E2A",
+                        "inverse-primary": "#ffb3b1",
+                        "primary-fixed-dim": "#ffb3b1",
+                        "on-tertiary-fixed-variant": "#00504c",
+                        "text-muted": "#9E9E9E",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#fff8f7",
+                        "on-primary-fixed": "#410007",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#271717",
+                        "primary": "#b7122a",
+                        "on-primary-fixed-variant": "#92001c",
+                        "tertiary-container": "#00837c",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "24px",
+                        "md": "12px",
+                        "gutter": "12px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "screen-edge": "16px",
+                        "base": "4px",
+                        "lg": "16px",
+                        "xxl": "32px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "title-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "caption": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .form-input-focus:focus-within label {
+            color: #b7122a;
+        }
+        .form-input-focus:focus-within .input-border {
+            border-color: #b7122a;
+            border-width: 2px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-lowest text-on-surface min-h-screen pb-xxl">
+<!-- Top App Bar (Shared Component Context) -->
+<header class="bg-background dark:bg-background border-b border-border dark:border-outline-variant w-full top-0 sticky z-50 flex justify-between items-center px-screen-edge h-14 w-full">
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-container-low transition-colors p-2 rounded-full active:scale-95 duration-100">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary">Personal Information</h1>
+</div>
+<div class="flex items-center">
+<button class="hover:bg-surface-container-low transition-colors p-2 rounded-full active:scale-95 duration-100">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary">help_outline</span>
+</button>
+</div>
+</header>
+<main class="max-w-2xl mx-auto px-screen-edge py-xl">
+<!-- Hero/Profile Section -->
+<section class="flex flex-col items-center mb-xxl">
+<div class="relative group">
+<div class="w-24 h-24 rounded-full overflow-hidden border-2 border-primary-container shadow-md">
+<img class="w-full h-full object-cover" data-alt="A professional studio headshot of a friendly delivery professional or corporate employee against a warm, neutral background. The lighting is soft and flattering, highlighting a clean-shaven face and clear eyes. The overall mood is trustworthy and efficient, perfectly matching a modern logistics app aesthetic with subtle red and warm gray tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQCrsZ1pCqQYTxqy4a7MeO-RM29v5izGv80R0e8CrdAAiIK_BclgGkPnvFzfJ17_HOJg01HNHLwvRn_IPKKXmlhlxqiV_u05rXfUtCte62TmZHbSuyixcqIUo-5Wri0zHZVf-sdzLi2lXOd1PV7Uu4Pt54DArXCDemY7UrSPXKfH5X_fpMWJRTsondXlSdK6VP3Zpoe8jl370Fdg5QdPK9AqDahdLiSDGO0X5uOacQkAiCt2KouEXZ"/>
+</div>
+<button class="absolute bottom-0 right-0 bg-primary text-on-primary p-1.5 rounded-full shadow-lg border-2 border-white hover:bg-primary-dark transition-all active:scale-90">
+<span class="material-symbols-outlined text-[20px]">photo_camera</span>
+</button>
+</div>
+<p class="mt-4 font-title-sm text-title-sm text-on-surface">Alex Johnston</p>
+<p class="font-caption text-caption text-text-secondary">Member since Jan 2023</p>
+</section>
+<!-- Form Fields -->
+<form class="space-y-lg" id="personalInfoForm">
+<!-- Full Name -->
+<div class="form-input-focus group flex flex-col gap-1">
+<label class="font-label-md text-label-md text-text-secondary px-1 transition-colors">Full Name</label>
+<div class="input-border flex items-center border border-outline rounded-lg px-lg py-3 bg-surface-container-lowest transition-all">
+<span class="material-symbols-outlined text-on-surface-variant mr-3">person</span>
+<input class="bg-transparent border-none p-0 focus:ring-0 w-full font-body-md text-body-md text-on-surface" placeholder="Enter your full name" type="text" value="Alex Johnston"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<!-- Date of Birth -->
+<div class="form-input-focus group flex flex-col gap-1">
+<label class="font-label-md text-label-md text-text-secondary px-1 transition-colors">Date of Birth</label>
+<div class="input-border flex items-center border border-outline rounded-lg px-lg py-3 bg-surface-container-lowest transition-all">
+<span class="material-symbols-outlined text-on-surface-variant mr-3">calendar_today</span>
+<input class="bg-transparent border-none p-0 focus:ring-0 w-full font-body-md text-body-md text-on-surface" type="date" value="1992-05-14"/>
+</div>
+</div>
+<!-- Gender -->
+<div class="form-input-focus group flex flex-col gap-1">
+<label class="font-label-md text-label-md text-text-secondary px-1 transition-colors">Gender</label>
+<div class="input-border flex items-center border border-outline rounded-lg px-lg py-3 bg-surface-container-lowest transition-all">
+<span class="material-symbols-outlined text-on-surface-variant mr-3">wc</span>
+<select class="bg-transparent border-none p-0 focus:ring-0 w-full font-body-md text-body-md text-on-surface appearance-none">
+<option value="male">Male</option>
+<option value="female">Female</option>
+<option value="other">Other</option>
+<option value="prefer_not_to_say">Prefer not to say</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Email -->
+<div class="form-input-focus group flex flex-col gap-1">
+<label class="font-label-md text-label-md text-text-secondary px-1 transition-colors">Email Address</label>
+<div class="input-border flex items-center border border-outline rounded-lg px-lg py-3 bg-surface-container-lowest transition-all">
+<span class="material-symbols-outlined text-on-surface-variant mr-3">mail</span>
+<input class="bg-transparent border-none p-0 focus:ring-0 w-full font-body-md text-body-md text-on-surface" placeholder="example@domain.com" type="email" value="alex.j@example.com"/>
+</div>
+</div>
+<!-- Mobile -->
+<div class="form-input-focus group flex flex-col gap-1">
+<label class="font-label-md text-label-md text-text-secondary px-1 transition-colors">Mobile Number</label>
+<div class="input-border flex items-center border border-outline rounded-lg px-lg py-3 bg-surface-container-lowest transition-all">
+<span class="material-symbols-outlined text-on-surface-variant mr-3">phone_iphone</span>
+<input class="bg-transparent border-none p-0 focus:ring-0 w-full font-body-md text-body-md text-on-surface" placeholder="+1 (000) 000-0000" type="tel" value="+1 (555) 012-3456"/>
+</div>
+</div>
+<!-- Address -->
+<div class="form-input-focus group flex flex-col gap-1">
+<label class="font-label-md text-label-md text-text-secondary px-1 transition-colors">Residential Address</label>
+<div class="input-border flex items-start border border-outline rounded-lg px-lg py-3 bg-surface-container-lowest transition-all">
+<span class="material-symbols-outlined text-on-surface-variant mr-3 mt-0.5">location_on</span>
+<textarea class="bg-transparent border-none p-0 focus:ring-0 w-full font-body-md text-body-md text-on-surface resize-none" placeholder="123 Utility Street, Logistics District, Cityville, 90210" rows="3">123 Utility Street, Logistics District, Cityville, 90210</textarea>
+</div>
+</div>
+<!-- Verification Status Banner -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-lg flex items-start gap-4 mt-xl">
+<div class="bg-success/10 p-2 rounded-full">
+<span class="material-symbols-outlined text-success" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<div>
+<h4 class="font-title-sm text-title-sm text-on-surface">Identity Verified</h4>
+<p class="font-caption text-caption text-text-secondary">Your information matches your official documents. Some fields are locked to maintain security.</p>
+</div>
+</div>
+</form>
+</main>
+<!-- Fixed Bottom Action Bar -->
+<footer class="fixed bottom-0 left-0 w-full bg-surface-container-lowest border-t border-border px-screen-edge py-md flex flex-col items-center gap-base">
+<button class="w-full max-w-2xl bg-primary text-on-primary font-label-md text-label-md py-4 rounded-full shadow-md hover:bg-primary-dark active:scale-[0.98] transition-all duration-150 flex items-center justify-center gap-2" id="saveBtn">
+            Save Changes
+        </button>
+</footer>
+<script>
+        // Simple micro-interaction for the save button
+        document.getElementById('saveBtn').addEventListener('click', function() {
+            const btn = this;
+            const originalContent = btn.innerHTML;
+            
+            // Visual feedback
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Saving...';
+            btn.disabled = true;
+            btn.style.opacity = '0.8';
+
+            setTimeout(() => {
+                btn.innerHTML = '<span class="material-symbols-outlined">check_circle</span> Success';
+                btn.classList.replace('bg-primary', 'bg-success');
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalContent;
+                    btn.classList.replace('bg-success', 'bg-primary');
+                    btn.disabled = false;
+                    btn.style.opacity = '1';
+                }, 2000);
+            }, 1200);
+        });
+
+        // Form focus visual feedback handling (handled mostly by CSS but good for complex states)
+        const inputs = document.querySelectorAll('input, select, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.closest('.form-input-focus').querySelector('.input-border').style.boxShadow = '0 0 0 1px #b7122a';
+            });
+            input.addEventListener('blur', () => {
+                input.closest('.form-input-focus').querySelector('.input-border').style.boxShadow = 'none';
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Government ID Verification</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#271717",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#00504c",
+                    "tertiary-fixed-dim": "#71d7cf",
+                    "border": "#E5E5E5",
+                    "on-background": "#271717",
+                    "surface-container-low": "#fff0ef",
+                    "outline": "#8f6f6e",
+                    "on-primary-fixed-variant": "#92001c",
+                    "secondary": "#984800",
+                    "on-primary-container": "#fffbff",
+                    "on-error": "#ffffff",
+                    "inverse-surface": "#3e2c2b",
+                    "primary": "#b7122a",
+                    "text-secondary": "#6E6E6E",
+                    "surface": "#F8F8F8",
+                    "on-secondary": "#ffffff",
+                    "text-primary": "#1C1C1C",
+                    "on-primary-fixed": "#410007",
+                    "on-error-container": "#93000a",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "secondary-container": "#fd811a",
+                    "surface-container-high": "#ffe1e0",
+                    "surface-variant": "#f9dcda",
+                    "tertiary-container": "#00837c",
+                    "surface-container-highest": "#f9dcda",
+                    "surface-tint": "#bb162c",
+                    "secondary-fixed-dim": "#ffb689",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#5b403f",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#733500",
+                    "on-tertiary-fixed": "#00201e",
+                    "on-secondary-fixed": "#311300",
+                    "error": "#D32F2F",
+                    "surface-container": "#ffe9e8",
+                    "on-tertiary-container": "#f3fffd",
+                    "tertiary": "#006762",
+                    "text-muted": "#9E9E9E",
+                    "tertiary-fixed": "#8ef4eb",
+                    "primary-container": "#db313f",
+                    "primary-dark": "#C81E2A",
+                    "inverse-on-surface": "#ffedeb",
+                    "surface-bright": "#fff8f7",
+                    "background": "#fff8f7",
+                    "surface-dim": "#f0d3d2",
+                    "secondary-fixed": "#ffdbc8",
+                    "on-secondary-container": "#5f2b00",
+                    "primary-fixed": "#ffdad8",
+                    "outline-variant": "#e4bebc",
+                    "success": "#2E7D32",
+                    "inverse-primary": "#ffb3b1",
+                    "warning": "#F5A623",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "16px",
+                    "xxl": "32px",
+                    "md": "12px",
+                    "xl": "24px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "screen-edge": "16px",
+                    "gutter": "12px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "title-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "caption": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            background-color: #FFFFFF;
+            color: #1C1C1C;
+            -webkit-font-smoothing: antialiased;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(228, 190, 188, 0.5);
+        }
+        .active-scale:active {
+            transform: scale(0.98);
+            transition: transform 0.1s ease-in-out;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen flex flex-col font-body-md text-body-md">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface-container-lowest flex items-center px-screen-edge h-14 w-full border-b border-outline-variant">
+<button aria-label="Go back" class="mr-4 text-primary active:scale-95 duration-100 ease-in-out h-10 w-10 flex items-center justify-center rounded-full hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Government ID</h1>
+</header>
+<main class="flex-grow pt-20 pb-32 px-screen-edge max-w-xl mx-auto w-full">
+<!-- Instructional Header -->
+<section class="mb-xl">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Identity Verification</h2>
+<p class="text-on-surface-variant font-body-md text-body-md">Please provide your Aadhaar details to proceed with your delivery partner onboarding.</p>
+</section>
+<!-- Form Field -->
+<div class="mb-xl">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-sm" for="aadhaar_number">Aadhaar Number</label>
+<div class="relative">
+<input class="w-full h-14 bg-surface border border-outline-variant rounded-xl px-4 font-title-sm text-title-sm focus:ring-2 focus:ring-primary focus:border-transparent transition-all outline-none" id="aadhaar_number" maxlength="14" placeholder="0000 0000 0000" type="text"/>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 text-success hidden" id="valid-check">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+</div>
+</div>
+<p class="text-caption font-caption text-on-surface-variant mt-sm px-1">Your Aadhaar number is used strictly for identity verification purposes.</p>
+</div>
+<!-- Document Upload Bento Grid -->
+<div class="bento-grid">
+<!-- Front Upload -->
+<div class="glass-card rounded-xl p-md flex flex-col items-center justify-center border-dashed border-2 border-outline-variant min-h-[180px] cursor-pointer hover:bg-surface-container-low transition-all active-scale group">
+<div class="relative w-full aspect-[1.6/1] mb-sm rounded-lg overflow-hidden bg-surface-dim flex items-center justify-center">
+<img class="absolute inset-0 w-full h-full object-cover opacity-20 grayscale group-hover:opacity-40 transition-opacity" data-alt="A clean, minimalist 3D rendering of an identification card's front side, resting on a soft light-mode surface. The lighting is bright and professional, highlighting the card's rectangular edges and a placeholder profile icon. The color scheme is dominated by soft whites and subtle red accents, maintaining a modern corporate delivery brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBh1GKg4XWpfYfyaytFehLaOOBSRS-wrRVJKrnlEcW1mhezdFWobaZ6V2wZYZYhoNH93JwOS5Pl-u_qqblZpc-pNJ3oNsMMsptLnRUQs7-uKPnejyIIL1M-2w4gMOXT9cFY_VmhWQs72YMhQP_Obaof2YG4_-Kim6xxMy9K_fJZ7DwOZ5M1FPNy3qw3bekEYNNBTYsiv8Fke_bTFe-CGbeE0wJsIa18dG80z0PXr7hZo7B7tNXNYq2P"/>
+<div class="relative z-10 flex flex-col items-center text-primary">
+<span class="material-symbols-outlined !text-4xl mb-xs" data-icon="add_a_photo">add_a_photo</span>
+<span class="font-label-md text-label-md">Upload Front</span>
+</div>
+</div>
+<span class="text-caption font-caption text-on-surface-variant text-center">Ensure all details are clearly visible</span>
+</div>
+<!-- Back Upload -->
+<div class="glass-card rounded-xl p-md flex flex-col items-center justify-center border-dashed border-2 border-outline-variant min-h-[180px] cursor-pointer hover:bg-surface-container-low transition-all active-scale group">
+<div class="relative w-full aspect-[1.6/1] mb-sm rounded-lg overflow-hidden bg-surface-dim flex items-center justify-center">
+<img class="absolute inset-0 w-full h-full object-cover opacity-20 grayscale group-hover:opacity-40 transition-opacity" data-alt="A professional 3D representation of the back of a government identity card, showing placeholder text areas for addresses and a barcode. The setting is a bright, high-key studio environment with soft shadows and a pristine white background. The aesthetic is clean and high-fidelity, featuring brand-consistent red highlights and a trustworthy corporate feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXWpudXxofsbWYh5DeLqDzCRTS6bUc1yHNTfaZJ4fmrKOdCrYC9oj6lKi6vFIwHkiLV9a57-iTiDDL70RsBJws7AC5BhGZeltDz1oQgYCfkbeoZq8fpOnN_VYzigIQeyNZgfhZBQf7pOzq14TtGHirr6V8nh8OiWYiq7Gd956Z3VQro7Br20WrjroZveozixatLxZ-nz7aJknXV9jfZAmNPwWfaVfbSIX47-b-FPxTH-Dn3p0s5Qlv"/>
+<div class="relative z-10 flex flex-col items-center text-primary">
+<span class="material-symbols-outlined !text-4xl mb-xs" data-icon="add_a_photo">add_a_photo</span>
+<span class="font-label-md text-label-md">Upload Back</span>
+</div>
+</div>
+<span class="text-caption font-caption text-on-surface-variant text-center">Capture the address and QR code</span>
+</div>
+</div>
+<!-- Guidelines Card -->
+<div class="mt-xl bg-surface-container-low rounded-xl p-lg border border-outline-variant/30">
+<div class="flex gap-md items-start">
+<span class="material-symbols-outlined text-secondary" data-icon="info">info</span>
+<div class="flex-1">
+<h4 class="font-label-md text-label-md text-on-surface mb-xs">Photo Guidelines</h4>
+<ul class="text-caption font-caption text-on-surface-variant space-y-1">
+<li class="flex items-center gap-xs"><span class="w-1 h-1 bg-outline rounded-full"></span> Original document only (no xerox)</li>
+<li class="flex items-center gap-xs"><span class="w-1 h-1 bg-outline rounded-full"></span> Avoid glare from camera flash</li>
+<li class="flex items-center gap-xs"><span class="w-1 h-1 bg-outline rounded-full"></span> Ensure corners are not cropped</li>
+</ul>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Action Bar -->
+<div class="fixed bottom-0 left-0 w-full p-screen-edge bg-white border-t border-outline-variant flex flex-col gap-sm z-40">
+<button class="w-full h-12 bg-primary text-on-primary rounded-xl font-title-sm text-title-sm active-scale shadow-lg hover:bg-primary-dark transition-colors flex items-center justify-center gap-sm">
+            Continue
+            <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<!-- Interactive Layer: Simple JS for Input Formatting -->
+<script>
+        const aadhaarInput = document.getElementById('aadhaar_number');
+        const checkIcon = document.getElementById('valid-check');
+
+        aadhaarInput.addEventListener('input', (e) => {
+            let value = e.target.value.replace(/\D/g, '');
+            let formattedValue = '';
+            
+            for (let i = 0; i < value.length; i++) {
+                if (i > 0 && i % 4 === 0) {
+                    formattedValue += ' ';
+                }
+                formattedValue += value[i];
+            }
+            
+            e.target.value = formattedValue;
+
+            if (value.length === 12) {
+                checkIcon.classList.remove('hidden');
+                aadhaarInput.classList.add('border-success');
+                aadhaarInput.classList.remove('border-outline-variant');
+            } else {
+                checkIcon.classList.add('hidden');
+                aadhaarInput.classList.remove('border-success');
+                aadhaarInput.classList.add('border-outline-variant');
+            }
+        });
+    </script>
+</body></html>

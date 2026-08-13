@@ -1,0 +1,197 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#ffffff",
+                    "tertiary": "#006762",
+                    "on-primary-fixed-variant": "#92001c",
+                    "primary-dark": "#C81E2A",
+                    "text-secondary": "#6E6E6E",
+                    "secondary": "#984800",
+                    "primary-fixed": "#ffdad8",
+                    "surface-bright": "#fff8f7",
+                    "background": "#fff8f7",
+                    "surface-container-low": "#fff0ef",
+                    "tertiary-container": "#00837c",
+                    "on-background": "#271717",
+                    "tertiary-fixed": "#8ef4eb",
+                    "surface-container-highest": "#f9dcda",
+                    "primary": "#b7122a",
+                    "on-tertiary-fixed-variant": "#00504c",
+                    "surface-container": "#ffe9e8",
+                    "error": "#D32F2F",
+                    "error-container": "#ffdad6",
+                    "on-primary-container": "#fffbff",
+                    "secondary-fixed": "#ffdbc8",
+                    "outline-variant": "#e4bebc",
+                    "on-tertiary-fixed": "#00201e",
+                    "on-secondary-container": "#5f2b00",
+                    "warning": "#F5A623",
+                    "surface": "#F8F8F8",
+                    "on-secondary-fixed": "#311300",
+                    "on-secondary-fixed-variant": "#733500",
+                    "on-primary-fixed": "#410007",
+                    "text-muted": "#9E9E9E",
+                    "on-surface-variant": "#5b403f",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "surface-container-high": "#ffe1e0",
+                    "text-primary": "#1C1C1C",
+                    "success": "#2E7D32",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed-dim": "#71d7cf",
+                    "outline": "#8f6f6e",
+                    "secondary-container": "#fd811a",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-tint": "#bb162c",
+                    "inverse-on-surface": "#ffedeb",
+                    "inverse-surface": "#3e2c2b",
+                    "on-surface": "#271717",
+                    "surface-dim": "#f0d3d2",
+                    "on-error": "#ffffff",
+                    "on-tertiary-container": "#f3fffd",
+                    "primary-container": "#db313f",
+                    "surface-variant": "#f9dcda",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed-dim": "#ffb689",
+                    "border": "#E5E5E5",
+                    "inverse-primary": "#ffb3b1"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "screen-edge": "16px",
+                    "xs": "4px",
+                    "xxl": "32px",
+                    "xl": "24px",
+                    "md": "12px",
+                    "lg": "16px",
+                    "gutter": "12px",
+                    "base": "4px",
+                    "sm": "8px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "title-sm": ["Inter"],
+                    "caption": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["22px", {"lineHeight": "28px", "fontWeight": "700"}],
+                    "headline-md-mobile": ["18px", {"lineHeight": "24px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .retry-scale:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-50 bg-surface-container-lowest dark:bg-on-background border-b border-outline-variant flex justify-between items-center px-screen-edge h-14 w-full">
+<div class="flex items-center gap-md">
+<button class="text-primary dark:text-primary-fixed hover:bg-surface-container-low transition-colors p-2 rounded-full active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary font-bold">COZY Delivery</h1>
+</div>
+<div class="flex items-center">
+<button class="text-primary dark:text-primary-fixed hover:bg-surface-container-low transition-colors p-2 rounded-full active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col items-center justify-center px-screen-edge text-center">
+<div class="max-w-md w-full flex flex-col items-center space-y-xl">
+<!-- Central Illustration -->
+<div class="w-64 h-64 md:w-80 md:h-80 relative flex items-center justify-center">
+<img class="w-full h-full object-contain transform hover:scale-105 transition-transform duration-700 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpYC9BnfJrl4xaaV8RnZxare94HPAH5s1y5UB0QoE3TX7Faon7zeU4wIUoP5HIBfZStY36Uk0IJDvlRutEjGmS8FB44Ot7Y5nCu_aJrjSQf8sxKsJ6SOOZ3_s8dwyvxm1V-A9hJNWbwEUl2sPgWET6v8FEIz_vB0jmEAQrb2uf7tsyjrzcPGSx7go_G034TVUa0wFQIFa86muFHCBxLRY5lzGCnL3t_78EnRr0fSU5Wkw0Lf29lhSh">
+</div>
+<!-- Text Content -->
+<div class="space-y-sm">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-background font-bold">
+                    No Internet Connection
+                </h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[280px] mx-auto">
+                    Please check your internet connection and try again.
+                </p>
+</div>
+<!-- Primary Action -->
+<div class="w-full pt-lg">
+<button class="retry-scale w-full bg-primary text-on-primary h-12 rounded-xl font-label-md text-label-md shadow-md hover:brightness-110 transition-all duration-150 flex items-center justify-center gap-sm group" onclick="handleRetry()">
+<span class="material-symbols-outlined group-hover:rotate-180 transition-transform duration-500" data-icon="refresh">refresh</span>
+                    Retry
+                </button>
+</div>
+<!-- Visual Decoration (Subtle) -->
+<div class="pt-xxl">
+<div class="flex gap-xs">
+<div class="w-2 h-2 rounded-full bg-outline-variant animate-pulse"></div>
+<div class="w-2 h-2 rounded-full bg-outline-variant animate-pulse [animation-delay:200ms]"></div>
+<div class="w-2 h-2 rounded-full bg-outline-variant animate-pulse [animation-delay:400ms]"></div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Suppressed on transactional/error screens per mandate, but included here for shell integrity if needed. In this error state, we prioritize the focal message, but per rules, we keep the core identity. Here we follow the rule to suppress shell for focused journeys if relevant, but since this is a top-level error, keeping it keeps the app structure familiar.) -->
+<!-- The prompt didn't strictly forbid it, but usually, error screens focus. For COZY Delivery's identity, we'll keep the footer if it's considered a destination. However, the mandate says suppress for "dead ends" or "focused journeys". An error is a dead end. I will suppress the FAB and BottomNav to prioritize the 'Retry' action. -->
+<script>
+        function handleRetry() {
+            const btn = document.querySelector('button');
+            const icon = btn.querySelector('.material-symbols-outlined');
+            
+            // Visual feedback for click
+            btn.classList.add('opacity-80');
+            icon.classList.add('animate-spin');
+            
+            // Simulate check
+            setTimeout(() => {
+                btn.classList.remove('opacity-80');
+                icon.classList.remove('animate-spin');
+                
+                // Randomly show a toast-like feedback for "no connection still"
+                const toast = document.createElement('div');
+                toast.className = 'fixed bottom-24 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-lg py-sm rounded-lg shadow-lg font-body-md text-body-md z-50 transition-opacity duration-300';
+                toast.innerText = 'Connection still unavailable';
+                document.body.appendChild(toast);
+                
+                setTimeout(() => {
+                    toast.classList.add('opacity-0');
+                    setTimeout(() => toast.remove(), 300);
+                }, 2000);
+            }, 1000);
+        }
+    </script>
+
+
+</body></html>

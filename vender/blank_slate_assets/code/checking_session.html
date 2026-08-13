@@ -1,0 +1,263 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Checking Login Status | COZY Restaurant Partner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+
+        @keyframes progress-indeterminate {
+            0% { left: -35%; right: 100%; }
+            60% { left: 100%; right: -90%; }
+            100% { left: 100%; right: -90%; }
+        }
+
+        @keyframes progress-indeterminate-short {
+            0% { left: -200%; right: 100%; }
+            60% { left: 107%; right: -8%; }
+            100% { left: 107%; right: -8%; }
+        }
+
+        .m3-progress-line {
+            position: relative;
+            height: 4px;
+            display: block;
+            width: 100%;
+            background-color: #ffdad8; /* primary-fixed fallback */
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .m3-progress-line::before {
+            content: '';
+            position: absolute;
+            background-color: #b7122a; /* primary fallback */
+            top: 0;
+            left: 0;
+            bottom: 0;
+            will-change: left, right;
+            animation: progress-indeterminate 2.1s cubic-bezier(0.65, 0.815, 0.735, 0.395) infinite;
+        }
+
+        .m3-progress-line::after {
+            content: '';
+            position: absolute;
+            background-color: #b7122a; /* primary fallback */
+            top: 0;
+            left: 0;
+            bottom: 0;
+            will-change: left, right;
+            animation: progress-indeterminate-short 2.1s cubic-bezier(0.165, 0.84, 0.44, 1) infinite;
+            animation-delay: 1.15s;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pulse-logo {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.9; }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "text-primary": "#1C1C1C",
+                      "on-surface": "#271717",
+                      "error": "#D32F2F",
+                      "secondary": "#984800",
+                      "on-background": "#271717",
+                      "tertiary-fixed-dim": "#71d7cf",
+                      "outline": "#8f6f6e",
+                      "on-primary-container": "#fffbff",
+                      "on-surface-variant": "#5b403f",
+                      "secondary-container": "#fd811a",
+                      "on-tertiary-fixed": "#00201e",
+                      "error-container": "#ffdad6",
+                      "tertiary-container": "#00837c",
+                      "primary-dark": "#C81E2A",
+                      "secondary-fixed": "#ffdbc8",
+                      "on-primary-fixed-variant": "#92001c",
+                      "warning": "#F5A623",
+                      "on-error-container": "#93000a",
+                      "background": "#fff8f7",
+                      "on-secondary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "surface-container-high": "#ffe1e0",
+                      "outline-variant": "#e4bebc",
+                      "inverse-surface": "#3e2c2b",
+                      "tertiary-fixed": "#8ef4eb",
+                      "on-secondary-fixed-variant": "#733500",
+                      "on-primary": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "surface-tint": "#bb162c",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-container": "#db313f",
+                      "on-tertiary-container": "#f3fffd",
+                      "text-muted": "#9E9E9E",
+                      "surface-container-low": "#fff0ef",
+                      "surface-dim": "#f0d3d2",
+                      "surface": "#F8F8F8",
+                      "surface-container": "#ffe9e8",
+                      "primary-fixed": "#ffdad8",
+                      "primary": "#b7122a",
+                      "secondary-fixed-dim": "#ffb689",
+                      "inverse-on-surface": "#ffedeb",
+                      "tertiary": "#006762",
+                      "on-secondary-container": "#5f2b00",
+                      "surface-container-highest": "#f9dcda",
+                      "surface-bright": "#fff8f7",
+                      "on-primary-fixed": "#410007",
+                      "on-tertiary-fixed-variant": "#00504c",
+                      "primary-fixed-dim": "#ffb3b1",
+                      "success": "#2E7D32",
+                      "inverse-primary": "#ffb3b1",
+                      "on-secondary-fixed": "#311300",
+                      "border": "#E5E5E5",
+                      "surface-variant": "#f9dcda",
+                      "text-secondary": "#6E6E6E"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "sm": "8px",
+                      "lg": "16px",
+                      "xl": "24px",
+                      "xs": "4px",
+                      "screen-edge": "16px",
+                      "xxl": "32px",
+                      "gutter": "12px",
+                      "base": "4px",
+                      "md": "12px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Inter"],
+                      "title-sm": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "caption": ["Inter"],
+                      "body-md": ["Inter"],
+                      "label-md": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                      "title-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                      "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                      "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                      "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                      "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-text-primary min-h-screen flex flex-col selection:bg-primary-fixed selection:text-on-primary-fixed overflow-hidden bg-surface-container-lowest">
+<!-- Brand Header -->
+<header class="w-full top-0 sticky flex items-center px-screen-edge h-14 bg-surface-bright dark:bg-surface-dim">
+<div class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">
+            COZY Restaurant Partner
+        </div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex items-center justify-center relative p-screen-edge">
+<!-- Subtle Ambient Background Decor -->
+
+<!-- Session Checking Card -->
+<div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant p-xxl rounded-xl shadow-lg fade-in z-10 flex flex-col items-center text-center">
+<!-- Icon/Logo Presentation -->
+<div class="mb-xl relative">
+<div class="w-20 h-20 bg-primary-container rounded-full flex items-center justify-center text-on-primary-container pulse-logo shadow-md">
+<span class="material-symbols-outlined text-[40px]" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+</div>
+<!-- Mini Spinner Over Logo -->
+<div class="absolute -bottom-1 -right-1 w-8 h-8 bg-surface-container-highest rounded-full flex items-center justify-center border-2 border-surface-container-lowest">
+<span class="material-symbols-outlined text-primary text-xl animate-spin">sync</span>
+</div>
+</div>
+<!-- Headlines -->
+<h1 class="font-headline-lg text-headline-lg text-text-primary mb-xs">
+                Checking Login...
+            </h1>
+<p class="font-body-md text-body-md text-text-secondary mb-xl">
+                Auto Login in progress
+            </p>
+<!-- M3 Indeterminate Progress Bar -->
+<div class="w-full max-w-[240px] mb-xxl">
+<div class="m3-progress-line"></div>
+</div>
+<!-- Contextual Decorative Card -->
+<div class="w-full bg-surface-container-low p-lg rounded-lg flex items-start text-left gap-md border border-outline-variant/30">
+<div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">security</span>
+</div>
+<div>
+<span class="font-title-sm text-title-sm text-text-primary block">Verifying secure session</span>
+<span class="font-caption text-caption text-text-secondary">Your restaurant dashboard is being prepared securely.</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Identity -->
+<footer class="w-full h-16 flex items-center justify-center px-screen-edge opacity-50">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">copyright</span>
+<span class="font-caption text-caption">2024 COZY Logistics Network</span>
+</div>
+</footer>
+<!-- Interactive Layer for Simulated Micro-interaction -->
+<script>
+        // Simple visual feedback: when the user hovers over the card, the progress speed slightly increases (simulated)
+        const progressBar = document.querySelector('.m3-progress-line');
+        const card = document.querySelector('.max-w-md');
+        
+        card.addEventListener('mouseenter', () => {
+            // Optional: add a class to speed up or change color
+        });
+
+        // Accessibility enhancement
+        document.title = "Checking Login Status | COZY Restaurant Partner";
+
+        // Simulated Auto-Navigation (for prototype feel)
+        /* 
+        setTimeout(() => {
+            console.log("Session verified, redirecting...");
+        }, 5000);
+        */
+    </script>
+
+
+</body></html>

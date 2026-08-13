@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .active-fill {
+      font-variation-settings: 'FILL' 1;
+    }
+    /* Hide scrollbar for cleaner look */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    
+    .notification-card {
+      transition: transform 0.1s ease-out;
+    }
+    .notification-card:active {
+      transform: scale(0.98);
+    }
+    
+    #notification-detail-overlay {
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "surface-container-high": "#ffe1e0",
+                  "on-secondary": "#ffffff",
+                  "inverse-surface": "#3e2c2b",
+                  "primary-dark": "#C81E2A",
+                  "on-primary-container": "#fffbff",
+                  "success": "#2E7D32",
+                  "surface-tint": "#bb162c",
+                  "on-secondary-fixed-variant": "#733500",
+                  "surface": "#F8F8F8",
+                  "tertiary": "#006762",
+                  "primary-fixed": "#ffdad8",
+                  "secondary-container": "#fd811a",
+                  "surface-container-lowest": "#ffffff",
+                  "on-tertiary-container": "#f3fffd",
+                  "on-error": "#ffffff",
+                  "primary-container": "#db313f",
+                  "text-secondary": "#6E6E6E",
+                  "surface-container-low": "#fff0ef",
+                  "text-muted": "#9E9E9E",
+                  "on-tertiary": "#ffffff",
+                  "primary-fixed-dim": "#ffb3b1",
+                  "on-primary": "#ffffff",
+                  "surface-container-highest": "#f9dcda",
+                  "text-primary": "#1C1C1C",
+                  "surface-dim": "#f0d3d2",
+                  "on-primary-fixed-variant": "#92001c",
+                  "on-surface": "#271717",
+                  "error": "#D32F2F",
+                  "outline-variant": "#e4bebc",
+                  "tertiary-container": "#00837c",
+                  "inverse-on-surface": "#ffedeb",
+                  "on-tertiary-fixed-variant": "#00504c",
+                  "on-primary-fixed": "#410007",
+                  "warning": "#F5A623",
+                  "surface-container": "#ffe9e8",
+                  "on-surface-variant": "#5b403f",
+                  "on-background": "#271717",
+                  "error-container": "#ffdad6",
+                  "on-secondary-fixed": "#311300",
+                  "on-tertiary-fixed": "#00201e",
+                  "primary": "#b7122a",
+                  "on-secondary-container": "#5f2b00",
+                  "outline": "#8f6f6e",
+                  "tertiary-fixed-dim": "#71d7cf",
+                  "secondary": "#984800",
+                  "surface-variant": "#f9dcda",
+                  "secondary-fixed-dim": "#ffb689",
+                  "secondary-fixed": "#ffdbc8",
+                  "background": "#ffffff",
+                  "inverse-primary": "#ffb3b1",
+                  "on-error-container": "#93000a",
+                  "border": "#E5E5E5",
+                  "surface-bright": "#fff8f7",
+                  "tertiary-fixed": "#8ef4eb"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "xs": "4px",
+                  "sm": "8px",
+                  "md": "12px",
+                  "gutter": "12px",
+                  "screen-edge": "16px",
+                  "xl": "24px",
+                  "lg": "16px",
+                  "xxl": "32px",
+                  "base": "4px"
+          },
+          "fontFamily": {
+                  "caption": ["Inter"],
+                  "title-sm": ["Inter"],
+                  "label-md": ["Inter"],
+                  "headline-md": ["Inter"],
+                  "headline-lg": ["Inter"],
+                  "body-md": ["Inter"]
+          },
+          "fontSize": {
+                  "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                  "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                  "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                  "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                  "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                  "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md">
+<!-- Top App Bar -->
+<header class="bg-background sticky top-0 z-40 flex justify-between items-center px-screen-edge h-14 w-full border-b border-border">
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors active:scale-95 duration-100">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Notifications</h1>
+</div>
+<div class="flex items-center gap-1">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors active:scale-95 duration-100">
+<span class="material-symbols-outlined text-primary">settings</span>
+</button>
+</div>
+</header>
+<!-- Category Tabs -->
+<nav class="flex overflow-x-auto no-scrollbar px-screen-edge py-md gap-sm bg-background border-b border-border">
+<button class="px-xl py-xs rounded-full bg-primary text-on-primary font-label-md text-label-md whitespace-nowrap">All</button>
+<button class="px-xl py-xs rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md whitespace-nowrap hover:bg-surface-container-high transition-colors">Deliveries</button>
+<button class="px-xl py-xs rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md whitespace-nowrap hover:bg-surface-container-high transition-colors">Earnings</button>
+<button class="px-xl py-xs rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md whitespace-nowrap hover:bg-surface-container-high transition-colors">Support</button>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-screen-edge py-xl space-y-lg mb-20">
+<!-- New Delivery Notification -->
+<div class="notification-card bg-surface border border-border rounded-xl p-md flex flex-col gap-md">
+<div class="flex items-start gap-md">
+<div class="w-12 h-12 bg-secondary-container/20 rounded-lg flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-title-sm text-title-sm text-text-primary">New Delivery</h3>
+<span class="font-caption text-caption text-text-muted">2m ago</span>
+</div>
+<p class="font-body-md text-body-md text-text-secondary mt-xs">A new pickup is available at Gourmet Kitchen. Distance: 1.2 miles.</p>
+</div>
+</div>
+<div class="flex gap-sm">
+<button class="flex-1 py-md bg-primary text-on-primary rounded-lg font-label-md text-label-md active:scale-95 transition-all">View Request</button>
+<button class="px-md py-md bg-surface-container text-text-primary border border-border rounded-lg font-label-md text-label-md active:scale-95 transition-all">Dismiss</button>
+</div>
+</div>
+<!-- Settlement Notification (The Trigger) -->
+<div class="notification-card cursor-pointer bg-surface border border-border rounded-xl p-md flex items-start gap-md hover:border-primary/30 transition-colors" onclick="openDetail()">
+<div class="w-12 h-12 bg-success/10 rounded-lg flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-success" style="font-variation-settings: 'FILL' 1;">payments</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-title-sm text-title-sm text-text-primary">Settlement</h3>
+<span class="font-caption text-caption text-text-muted">1h ago</span>
+</div>
+<p class="font-body-md text-body-md text-text-secondary mt-xs">Your earnings of <span class="font-semibold text-text-primary">$450.20</span> have been processed for transfer.</p>
+</div>
+<div class="self-center">
+<span class="material-symbols-outlined text-text-muted">chevron_right</span>
+</div>
+</div>
+<!-- Customer Message Notification -->
+<div class="notification-card bg-surface border border-border rounded-xl p-md flex items-start gap-md">
+<div class="w-12 h-12 bg-tertiary-container/20 rounded-lg flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-tertiary-container" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-title-sm text-title-sm text-text-primary">Customer Message</h3>
+<span class="font-caption text-caption text-text-muted">3h ago</span>
+</div>
+<p class="font-body-md text-body-md text-text-secondary mt-xs">"Please leave the package near the blue vase at the front door. Thanks!"</p>
+</div>
+<div class="self-center">
+<span class="material-symbols-outlined text-text-muted">chevron_right</span>
+</div>
+</div>
+</main>
+<!-- Notification Detail Overlay (Hidden by Default) -->
+<div class="fixed inset-0 bg-background z-50 translate-y-full flex flex-col overflow-y-auto" id="notification-detail-overlay">
+<!-- Close Header -->
+<header class="flex justify-between items-center px-screen-edge h-14 w-full">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low" onclick="closeDetail()">
+<span class="material-symbols-outlined text-primary">close</span>
+</button>
+<h2 class="font-title-sm text-title-sm">Notification Detail</h2>
+<div class="w-10"></div> <!-- Spacer -->
+</header>
+<div class="flex-1 px-screen-edge py-xl">
+<!-- Illustration Section -->
+<div class="flex flex-col items-center text-center mb-xxl">
+<div class="relative w-48 h-48 mb-lg bg-surface-container-low rounded-full flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 opacity-20">
+
+</div>
+<div class="z-10 flex flex-col items-center">
+<div class="w-24 h-24 relative">
+<img class="w-full h-full object-contain drop-shadow-xl" data-alt="A 3D stylized digital wallet rendered in a high-gloss corporate aesthetic with a deep red leather texture and metallic gold accents. A large floating emerald green checkmark badge is superimposed in the corner, glowing with a soft neon light. The scene is bright, set against a clean white backdrop with soft diffused shadows and modern logistics vibes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPJ1_R2YDA_1oE7N0xiPvq_J7SHpYzaA0s7v4h3RSHqRL4U0gzpPAlojGr0jpHmEsVNzaQ-iJVESlIxBc5XnEuH55sWJGlkKE3R9L3AsjKmKQDz7KirToLGOBDtNAbR3kcHT_KR5PORazy7yde0agbtfi_E2-nbTHVrN-iYyZQS74b7-TlmnLjFm3RWpj-9J_gf4LJIcoTF81KYdFxyoUCBFAhZuLMV3fpTJdWXRweRi22ERwgyrrv"/>
+</div>
+</div>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-text-primary mb-sm">Settlement Update</h1>
+<p class="font-body-md text-body-md text-text-secondary max-w-xs mx-auto">
+          Weekly Earnings Settled successfully. <span class="text-success font-semibold">$450.20</span> transferred to your linked bank account.
+        </p>
+</div>
+<!-- Detail Grid -->
+<div class="bg-surface border border-border rounded-xl divide-y divide-border mb-xxl">
+<div class="p-md flex justify-between items-center">
+<span class="text-text-secondary font-label-md text-label-md">Timestamp</span>
+<span class="text-text-primary font-body-md text-body-md">Oct 24, 2023 â¢ 09:42 AM</span>
+</div>
+<div class="p-md flex justify-between items-center">
+<span class="text-text-secondary font-label-md text-label-md">Reference ID</span>
+<span class="text-text-primary font-body-md text-body-md font-mono">ST-98234-AXL</span>
+</div>
+<div class="p-md flex justify-between items-center">
+<span class="text-text-secondary font-label-md text-label-md">Destination Bank</span>
+<span class="text-text-primary font-body-md text-body-md">Chase Bank (****4290)</span>
+</div>
+</div>
+<!-- Breakdown Section -->
+<h3 class="font-label-md text-label-md text-text-primary mb-md px-xs uppercase tracking-wider">Breakdown</h3>
+<div class="space-y-sm px-xs mb-xxl">
+<div class="flex justify-between items-center">
+<span class="text-text-secondary font-body-md text-body-md">Base Delivery Pay</span>
+<span class="text-text-primary font-title-sm text-title-sm">$385.00</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-text-secondary font-body-md text-body-md">Customer Tips</span>
+<span class="text-text-primary font-title-sm text-title-sm">$65.20</span>
+</div>
+<hr class="border-border my-md"/>
+<div class="flex justify-between items-center">
+<span class="text-text-primary font-title-sm text-title-sm">Total Settlement</span>
+<span class="text-primary font-headline-md text-headline-md">$450.20</span>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full h-14 bg-primary text-on-primary rounded-xl font-headline-md text-headline-md flex items-center justify-center gap-sm active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+        View Wallet
+      </button>
+</div>
+</div>
+<!-- Persistent Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-16 px-4 bg-background border-t border-border z-40 shadow-md rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary bg-primary-fixed-dim/20 rounded-full px-4 py-1 active:scale-90 duration-150 ease-out" href="#">
+<span class="material-symbols-outlined active-fill">local_shipping</span>
+<span class="font-label-md text-label-md">Deliveries</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Earnings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<script>
+    function openDetail() {
+      const overlay = document.getElementById('notification-detail-overlay');
+      overlay.classList.remove('translate-y-full');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDetail() {
+      const overlay = document.getElementById('notification-detail-overlay');
+      overlay.classList.add('translate-y-full');
+      document.body.style.overflow = '';
+    }
+
+    // Interactive button scaling
+    document.querySelectorAll('button, a').forEach(el => {
+      el.addEventListener('touchstart', () => {
+        el.style.transform = 'scale(0.96)';
+      });
+      el.addEventListener('touchend', () => {
+        el.style.transform = 'scale(1)';
+      });
+    });
+  </script>
+</body></html>

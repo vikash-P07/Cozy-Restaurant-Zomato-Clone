@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Emergency Contact - Delivery Partner Onboarding</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#271717",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#00504c",
+                        "tertiary-fixed-dim": "#71d7cf",
+                        "border": "#E5E5E5",
+                        "on-background": "#271717",
+                        "surface-container-low": "#fff0ef",
+                        "outline": "#8f6f6e",
+                        "on-primary-fixed-variant": "#92001c",
+                        "secondary": "#984800",
+                        "on-primary-container": "#fffbff",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#3e2c2b",
+                        "primary": "#b7122a",
+                        "text-secondary": "#6E6E6E",
+                        "surface": "#F8F8F8",
+                        "on-secondary": "#ffffff",
+                        "text-primary": "#1C1C1C",
+                        "on-primary-fixed": "#410007",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#ffb3b1",
+                        "secondary-container": "#fd811a",
+                        "surface-container-high": "#ffe1e0",
+                        "surface-variant": "#f9dcda",
+                        "tertiary-container": "#00837c",
+                        "surface-container-highest": "#f9dcda",
+                        "surface-tint": "#bb162c",
+                        "secondary-fixed-dim": "#ffb689",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#5b403f",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#733500",
+                        "on-tertiary-fixed": "#00201e",
+                        "on-secondary-fixed": "#311300",
+                        "error": "#D32F2F",
+                        "surface-container": "#ffe9e8",
+                        "on-tertiary-container": "#f3fffd",
+                        "tertiary": "#006762",
+                        "text-muted": "#9E9E9E",
+                        "tertiary-fixed": "#8ef4eb",
+                        "primary-container": "#db313f",
+                        "primary-dark": "#C81E2A",
+                        "inverse-on-surface": "#ffedeb",
+                        "surface-bright": "#fff8f7",
+                        "background": "#fff8f7",
+                        "surface-dim": "#f0d3d2",
+                        "secondary-fixed": "#ffdbc8",
+                        "on-secondary-container": "#5f2b00",
+                        "primary-fixed": "#ffdad8",
+                        "outline-variant": "#e4bebc",
+                        "success": "#2E7D32",
+                        "inverse-primary": "#ffb3b1",
+                        "warning": "#F5A623",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "16px",
+                        "xxl": "32px",
+                        "md": "12px",
+                        "xl": "24px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "screen-edge": "16px",
+                        "gutter": "12px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "title-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "caption": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #FFFFFF;
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .input-focus-ring:focus-within {
+            ring-color: theme('colors.primary');
+            border-color: theme('colors.primary');
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="antialiased text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface-container-lowest flex items-center px-screen-edge h-14 w-full border-b border-outline-variant">
+<button class="mr-4 p-2 rounded-full hover:bg-surface-variant transition-colors active:scale-95 duration-100 ease-in-out">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Emergency Contact</h1>
+</header>
+<main class="pt-20 pb-24 px-screen-edge max-w-md mx-auto">
+<!-- Progress Indicator -->
+<div class="mb-xl">
+<div class="flex justify-between items-center mb-sm">
+<span class="font-label-md text-label-md text-primary">Step 8 of 10</span>
+<span class="font-caption text-caption text-text-muted">Safety Setup</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[80%] transition-all duration-500"></div>
+</div>
+</div>
+<!-- Decorative Illustration Area (Bento-lite style) -->
+<div class="mb-xl grid grid-cols-1 gap-md">
+<div class="bg-surface-container p-xl rounded-xl relative overflow-hidden group">
+<div class="relative z-10">
+<h2 class="font-title-sm text-title-sm text-on-surface mb-xs">Safety First</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">We'll contact them only in case of an on-road emergency.</p>
+</div>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-8xl text-primary/10 rotate-12 group-hover:rotate-0 transition-transform duration-700">contact_emergency</span>
+</div>
+</div>
+<!-- Form Section -->
+<form class="space-y-lg">
+<!-- Contact Name -->
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant ml-1" for="contact-name">Contact Name</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-outline">person</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all font-body-md text-body-md" id="contact-name" placeholder="Full name of contact" type="text"/>
+</div>
+</div>
+<!-- Relationship -->
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant ml-1" for="relationship">Relationship</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-outline">family_restroom</span>
+<select class="w-full pl-12 pr-4 py-3 bg-surface border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all font-body-md text-body-md appearance-none" id="relationship">
+<option disabled="" selected="" value="">Select relationship</option>
+<option value="parent">Parent</option>
+<option value="spouse">Spouse</option>
+<option value="sibling">Sibling</option>
+<option value="friend">Friend</option>
+<option value="other">Other</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Phone Number -->
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant ml-1" for="phone-number">Phone Number</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-outline">call</span>
+<span class="absolute left-12 font-body-md text-body-md text-on-surface border-r border-outline-variant pr-2">+1</span>
+<input class="w-full pl-[5.5rem] pr-4 py-3 bg-surface border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all font-body-md text-body-md" id="phone-number" placeholder="000-000-0000" type="tel"/>
+</div>
+</div>
+<!-- Visual Hint/Trust Banner -->
+<div class="flex items-start gap-sm bg-tertiary-container/10 p-md rounded-lg mt-xl border border-tertiary-container/20">
+<span class="material-symbols-outlined text-tertiary text-xl" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<p class="font-caption text-caption text-on-tertiary-fixed-variant leading-tight">
+                    Your emergency contact information is encrypted and only accessible to our specialized safety response team during active deliveries.
+                </p>
+</div>
+</form>
+</main>
+<!-- Bottom CTA Fixed -->
+<div class="fixed bottom-0 left-0 right-0 p-screen-edge bg-surface-container-lowest border-t border-outline-variant flex flex-col gap-sm max-w-md mx-auto">
+<button class="w-full bg-primary text-on-primary py-4 rounded-xl font-title-sm text-title-sm shadow-lg active:scale-[0.98] transition-transform flex items-center justify-center gap-2">
+            Continue
+            <span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+<p class="text-center font-caption text-caption text-text-muted">
+            By continuing, you confirm this contact has consented to being listed.
+        </p>
+</div>
+<!-- Background Decoration (Subtle texture) -->
+<div class="fixed inset-0 pointer-events-none z-[-1] opacity-30">
+<div class="absolute top-1/4 -right-20 w-64 h-64 bg-primary-fixed rounded-full blur-[100px]"></div>
+<div class="absolute bottom-1/4 -left-20 w-64 h-64 bg-secondary-fixed rounded-full blur-[100px]"></div>
+</div>
+<script>
+        // Simple micro-interaction for input highlighting
+        const inputs = document.querySelectorAll('input, select');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.querySelector('.material-symbols-outlined').classList.add('text-primary');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.querySelector('.material-symbols-outlined').classList.remove('text-primary');
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Delivery Tracking - Loading</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#bb162c",
+                    "on-tertiary-fixed": "#00201e",
+                    "surface-container-highest": "#f9dcda",
+                    "inverse-surface": "#3e2c2b",
+                    "secondary-container": "#fd811a",
+                    "primary-container": "#db313f",
+                    "surface": "#F8F8F8",
+                    "on-secondary-fixed": "#311300",
+                    "on-background": "#271717",
+                    "outline-variant": "#e4bebc",
+                    "error": "#D32F2F",
+                    "background": "#fff8f7",
+                    "inverse-on-surface": "#ffedeb",
+                    "surface-bright": "#fff8f7",
+                    "tertiary-fixed-dim": "#71d7cf",
+                    "tertiary-fixed": "#8ef4eb",
+                    "on-tertiary": "#ffffff",
+                    "warning": "#F5A623",
+                    "tertiary": "#006762",
+                    "primary-dark": "#C81E2A",
+                    "tertiary-container": "#00837c",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "surface-container-high": "#ffe1e0",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#fffbff",
+                    "on-secondary-fixed-variant": "#733500",
+                    "error-container": "#ffdad6",
+                    "primary-fixed": "#ffdad8",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#ffb689",
+                    "on-primary": "#ffffff",
+                    "primary": "#b7122a",
+                    "surface-dim": "#f0d3d2",
+                    "surface-container-low": "#fff0ef",
+                    "on-surface-variant": "#5b403f",
+                    "surface-container": "#ffe9e8",
+                    "on-primary-fixed-variant": "#92001c",
+                    "on-primary-fixed": "#410007",
+                    "text-secondary": "#6E6E6E",
+                    "inverse-primary": "#ffb3b1",
+                    "on-secondary-container": "#5f2b00",
+                    "on-tertiary-container": "#f3fffd",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "secondary-fixed": "#ffdbc8",
+                    "text-primary": "#1C1C1C",
+                    "outline": "#8f6f6e",
+                    "on-tertiary-fixed-variant": "#00504c",
+                    "border": "#E5E5E5",
+                    "on-surface": "#271717",
+                    "text-muted": "#9E9E9E",
+                    "success": "#2E7D32",
+                    "secondary": "#984800",
+                    "surface-variant": "#f9dcda"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "screen-edge": "16px",
+                    "base": "4px",
+                    "xs": "4px",
+                    "xl": "24px",
+                    "gutter": "12px",
+                    "sm": "8px",
+                    "md": "12px",
+                    "lg": "16px",
+                    "xxl": "32px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "title-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "caption": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        .skeleton-dark {
+            background: linear-gradient(90deg, #e4bebc 25%, #f9dcda 50%, #e4bebc 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md antialiased min-h-screen flex flex-col">
+<!-- Top App Bar -->
+<header class="w-full top-0 sticky bg-surface border-b border-outline-variant flex items-center justify-between px-screen-edge h-14 z-40">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 duration-100 hover:bg-surface-container-high p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-primary">Delivery Details</h1>
+</div>
+<button class="active:scale-95 duration-100 hover:bg-surface-container-high p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined text-primary">help</span>
+</button>
+</header>
+<!-- Main Content: Loading State Canvas -->
+<main class="flex-1 flex flex-col relative overflow-hidden">
+<!-- Map Skeleton Background -->
+<div class="absolute inset-0 z-0">
+<!-- Simulated Map View with Loading Placeholder -->
+<div class="w-full h-full skeleton opacity-40"></div>
+<!-- Floating Map UI Skeletons -->
+<div class="absolute top-6 left-6 right-6 flex justify-between items-start">
+<div class="h-10 w-32 skeleton rounded-full shadow-sm"></div>
+<div class="flex flex-col gap-3">
+<div class="w-10 h-10 skeleton rounded-full shadow-sm"></div>
+<div class="w-10 h-10 skeleton rounded-full shadow-sm"></div>
+</div>
+</div>
+<!-- Central Map Marker Skeleton -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+<div class="w-12 h-12 skeleton rounded-full border-4 border-white shadow-lg"></div>
+<div class="w-4 h-1 skeleton mt-2 rounded-full opacity-50"></div>
+</div>
+</div>
+<!-- Sliding Status Panel (M3 Bottom Sheet Style) -->
+<div class="mt-auto relative z-10 bg-white rounded-t-[28px] shadow-[0_-8px_30px_rgb(0,0,0,0.04)] px-screen-edge pt-3 pb-24">
+<!-- Drag Handle -->
+<div class="w-8 h-1 skeleton mx-auto rounded-full mb-6"></div>
+<!-- Header Section Skeleton -->
+<div class="flex justify-between items-center mb-6">
+<div class="space-y-2">
+<div class="h-6 w-48 skeleton rounded-lg"></div>
+<div class="h-4 w-32 skeleton rounded-md opacity-60"></div>
+</div>
+<div class="w-14 h-14 skeleton rounded-2xl"></div>
+</div>
+<!-- Progress Tracker Skeleton -->
+<div class="mb-8 px-2">
+<div class="relative flex justify-between items-center w-full">
+<div class="absolute top-1/2 left-0 right-0 h-0.5 skeleton -translate-y-1/2 z-0"></div>
+<div class="w-6 h-6 skeleton rounded-full border-4 border-white z-10"></div>
+<div class="w-6 h-6 skeleton rounded-full border-4 border-white z-10"></div>
+<div class="w-6 h-6 skeleton rounded-full border-4 border-white z-10 opacity-40"></div>
+</div>
+<div class="flex justify-between mt-3">
+<div class="h-3 w-16 skeleton rounded"></div>
+<div class="h-3 w-16 skeleton rounded"></div>
+<div class="h-3 w-16 skeleton rounded opacity-40"></div>
+</div>
+</div>
+<!-- Bento-style Action Cards Skeleton -->
+<div class="grid grid-cols-2 gap-3 mb-6">
+<!-- Delivery Partner Card -->
+<div class="col-span-2 border border-outline-variant rounded-2xl p-4 flex items-center gap-4">
+<div class="w-12 h-12 skeleton rounded-full"></div>
+<div class="flex-1 space-y-2">
+<div class="h-4 w-24 skeleton rounded"></div>
+<div class="h-3 w-32 skeleton rounded opacity-60"></div>
+</div>
+<div class="flex gap-2">
+<div class="w-10 h-10 skeleton rounded-full"></div>
+<div class="w-10 h-10 skeleton rounded-full"></div>
+</div>
+</div>
+<!-- Order Summary Mini Card -->
+<div class="bg-surface-container-low border border-outline-variant rounded-2xl p-4 space-y-3">
+<div class="flex items-center gap-2">
+<div class="w-5 h-5 skeleton rounded-sm"></div>
+<div class="h-3 w-16 skeleton rounded"></div>
+</div>
+<div class="h-5 w-24 skeleton rounded"></div>
+</div>
+<!-- Earnings/Price Mini Card -->
+<div class="bg-surface-container-low border border-outline-variant rounded-2xl p-4 space-y-3">
+<div class="flex items-center gap-2">
+<div class="w-5 h-5 skeleton rounded-sm"></div>
+<div class="h-3 w-16 skeleton rounded"></div>
+</div>
+<div class="h-5 w-12 skeleton rounded"></div>
+</div>
+</div>
+<!-- Primary Action Skeleton -->
+<div class="w-full h-14 skeleton rounded-full"></div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<!-- Maps to Deliveries as active -->
+<nav class="fixed bottom-0 left-0 right-0 flex justify-around items-center px-2 py-2 w-full pb-safe z-50 bg-surface border-t border-outline-variant shadow-lg">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all active:scale-90 duration-200 py-1.5 px-4 rounded-xl" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<!-- Deliveries (Active) -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-1.5 transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">directions_bike</span>
+<span class="font-label-md text-label-md">Deliveries</span>
+</a>
+<!-- Earnings -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all active:scale-90 duration-200 py-1.5 px-4 rounded-xl" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Earnings</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all active:scale-90 duration-200 py-1.5 px-4 rounded-xl" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction: Mimic data loading completion after 5 seconds (UI only)
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log("Loading module initialized...");
+            
+            // Subtle parallax effect on the map background
+            window.addEventListener('mousemove', (e) => {
+                const map = document.querySelector('.absolute.inset-0.z-0');
+                const x = (window.innerWidth / 2 - e.pageX) / 50;
+                const y = (window.innerHeight / 2 - e.pageY) / 50;
+                map.style.transform = `scale(1.1) translate(${x}px, ${y}px)`;
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settlement History - COZY Delivery Partner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#bb162c",
+                    "on-primary-container": "#fffbff",
+                    "error": "#D32F2F",
+                    "surface-variant": "#f9dcda",
+                    "on-primary": "#ffffff",
+                    "primary-fixed": "#ffdad8",
+                    "surface-dim": "#f0d3d2",
+                    "surface-container-highest": "#f9dcda",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#5f2b00",
+                    "on-primary-fixed-variant": "#92001c",
+                    "outline-variant": "#e4bebc",
+                    "on-tertiary-fixed-variant": "#00504c",
+                    "on-surface-variant": "#5b403f",
+                    "primary-container": "#db313f",
+                    "on-surface": "#271717",
+                    "text-primary": "#1C1C1C",
+                    "success": "#2E7D32",
+                    "surface-container": "#ffe9e8",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "text-secondary": "#6E6E6E",
+                    "tertiary-fixed": "#8ef4eb",
+                    "surface": "#F8F8F8",
+                    "border": "#E5E5E5",
+                    "primary": "#b7122a",
+                    "on-background": "#271717",
+                    "inverse-on-surface": "#ffedeb",
+                    "secondary": "#984800",
+                    "background": "#fff8f7",
+                    "secondary-container": "#fd811a",
+                    "on-error": "#ffffff",
+                    "surface-container-high": "#ffe1e0",
+                    "on-secondary": "#ffffff",
+                    "warning": "#F5A623",
+                    "error-container": "#ffdad6",
+                    "surface-bright": "#fff8f7",
+                    "primary-dark": "#C81E2A",
+                    "on-tertiary-container": "#f3fffd",
+                    "tertiary-container": "#00837c",
+                    "secondary-fixed": "#ffdbc8",
+                    "on-secondary-fixed-variant": "#733500",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#3e2c2b",
+                    "on-primary-fixed": "#410007",
+                    "text-muted": "#9E9E9E",
+                    "on-secondary-fixed": "#311300",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#ffb689",
+                    "outline": "#8f6f6e",
+                    "on-tertiary-fixed": "#00201e",
+                    "tertiary": "#006762",
+                    "tertiary-fixed-dim": "#71d7cf",
+                    "surface-container-low": "#fff0ef",
+                    "inverse-primary": "#ffb3b1"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "xl": "24px",
+                    "sm": "8px",
+                    "lg": "16px",
+                    "md": "12px",
+                    "gutter": "12px",
+                    "screen-edge": "16px",
+                    "base": "4px",
+                    "xxl": "32px"
+            },
+            "fontFamily": {
+                    "title-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "caption": ["Inter"]
+            },
+            "fontSize": {
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab-indicator {
+            position: absolute;
+            bottom: 0;
+            height: 3px;
+            background-color: #b7122a;
+            border-radius: 3px 3px 0 0;
+            transition: all 0.3s ease;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#FFFFFF] text-on-background min-h-screen pb-20">
+<!-- Top App Bar -->
+<header class="w-full top-0 sticky bg-background border-b border-border z-50 flex justify-between items-center px-screen-edge h-14">
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-container-low p-2 rounded-full transition-colors active:scale-95 duration-100">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Settlement History</h1>
+</div>
+<button class="hover:bg-surface-container-low p-2 rounded-full transition-colors active:scale-95 duration-100">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</header>
+<!-- Tab Navigation -->
+<nav class="sticky top-14 bg-background z-40 flex border-b border-border">
+<button class="flex-1 py-4 font-label-md text-label-md text-primary font-bold relative transition-colors" onclick="switchTab(this, 'daily')">
+            Daily
+            <div class="active-tab-indicator left-0 w-full"></div>
+</button>
+<button class="flex-1 py-4 font-label-md text-label-md text-on-surface-variant relative transition-colors" onclick="switchTab(this, 'weekly')">
+            Weekly
+            <div class="active-tab-indicator left-0 w-full opacity-0"></div>
+</button>
+<button class="flex-1 py-4 font-label-md text-label-md text-on-surface-variant relative transition-colors" onclick="switchTab(this, 'monthly')">
+            Monthly
+            <div class="active-tab-indicator left-0 w-full opacity-0"></div>
+</button>
+</nav>
+<!-- Content Canvas -->
+<main class="p-screen-edge space-y-lg">
+<!-- Summary Banner (Appetite Design System Accent) -->
+<div class="bg-primary-container rounded-xl p-lg flex items-center justify-between shadow-sm overflow-hidden relative">
+<div class="relative z-10">
+<p class="font-label-md text-label-md text-on-primary-container opacity-80">Total Settled (July)</p>
+<h2 class="font-headline-lg text-headline-lg text-on-primary-container mt-xs">$4,250.00</h2>
+</div>
+<div class="h-16 w-16 bg-white/20 rounded-full flex items-center justify-center relative z-10 backdrop-blur-sm">
+<span class="material-symbols-outlined text-white text-3xl" style="font-variation-settings: 'FILL' 1;">payments</span>
+</div>
+<!-- Decorative circle -->
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-white/10 rounded-full"></div>
+</div>
+<!-- List of Settlement Cards -->
+<div class="space-y-lg" id="settlement-list">
+<!-- Card 1: Paid -->
+<div class="bg-surface rounded-xl border border-border overflow-hidden hover:shadow-md transition-shadow active:scale-[0.98] duration-150">
+<div class="p-lg">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<p class="font-caption text-caption text-text-muted mb-base">ID: SET-882910</p>
+<h3 class="font-title-sm text-title-sm text-text-primary">July 10 - July 11</h3>
+</div>
+<span class="px-2 py-1 bg-success/10 text-success rounded text-[10px] font-bold uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'wght' 700;">check_circle</span>
+                            Paid
+                        </span>
+</div>
+<div class="flex justify-between items-end mt-md">
+<div>
+<p class="font-caption text-caption text-text-secondary">Amount</p>
+<p class="font-headline-md text-headline-md text-primary">$142.50</p>
+</div>
+<button class="flex items-center gap-1 text-primary font-label-md text-label-md py-2 px-3 rounded-lg hover:bg-primary/5 transition-colors">
+                            View Details
+                            <span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2: Pending -->
+<div class="bg-surface rounded-xl border border-border overflow-hidden hover:shadow-md transition-shadow active:scale-[0.98] duration-150">
+<div class="p-lg">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<p class="font-caption text-caption text-text-muted mb-base">ID: SET-882905</p>
+<h3 class="font-title-sm text-title-sm text-text-primary">July 09 - July 10</h3>
+</div>
+<span class="px-2 py-1 bg-warning/10 text-warning rounded text-[10px] font-bold uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'wght' 700;">schedule</span>
+                            Pending
+                        </span>
+</div>
+<div class="flex justify-between items-end mt-md">
+<div>
+<p class="font-caption text-caption text-text-secondary">Amount</p>
+<p class="font-headline-md text-headline-md text-primary">$189.20</p>
+</div>
+<button class="flex items-center gap-1 text-primary font-label-md text-label-md py-2 px-3 rounded-lg hover:bg-primary/5 transition-colors">
+                            View Details
+                            <span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3: Failed -->
+<div class="bg-surface rounded-xl border border-border overflow-hidden hover:shadow-md transition-shadow active:scale-[0.98] duration-150">
+<div class="p-lg">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<p class="font-caption text-caption text-text-muted mb-base">ID: SET-882894</p>
+<h3 class="font-title-sm text-title-sm text-text-primary">July 08 - July 09</h3>
+</div>
+<span class="px-2 py-1 bg-error/10 text-error rounded text-[10px] font-bold uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'wght' 700;">error</span>
+                            Failed
+                        </span>
+</div>
+<div class="flex justify-between items-end mt-md">
+<div>
+<p class="font-caption text-caption text-text-secondary">Amount</p>
+<p class="font-headline-md text-headline-md text-primary">$95.00</p>
+</div>
+<button class="flex items-center gap-1 text-primary font-label-md text-label-md py-2 px-3 rounded-lg hover:bg-primary/5 transition-colors">
+                            Retry
+                            <span class="material-symbols-outlined text-sm">refresh</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 4: Paid -->
+<div class="bg-surface rounded-xl border border-border overflow-hidden hover:shadow-md transition-shadow active:scale-[0.98] duration-150">
+<div class="p-lg">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<p class="font-caption text-caption text-text-muted mb-base">ID: SET-882881</p>
+<h3 class="font-title-sm text-title-sm text-text-primary">July 07 - July 08</h3>
+</div>
+<span class="px-2 py-1 bg-success/10 text-success rounded text-[10px] font-bold uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'wght' 700;">check_circle</span>
+                            Paid
+                        </span>
+</div>
+<div class="flex justify-between items-end mt-md">
+<div>
+<p class="font-caption text-caption text-text-secondary">Amount</p>
+<p class="font-headline-md text-headline-md text-primary">$210.15</p>
+</div>
+<button class="flex items-center gap-1 text-primary font-label-md text-label-md py-2 px-3 rounded-lg hover:bg-primary/5 transition-colors">
+                            View Details
+                            <span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Branded Illustration for space filling -->
+<div class="mt-xxl mb-lg flex flex-col items-center justify-center py-xxl opacity-40">
+<div class="w-48 h-48 mb-lg bg-contain bg-no-repeat bg-center" data-alt="A minimalist vector illustration of a delivery partner standing next to a motor scooter, with coins and money symbols floating around them, in a clean light-mode corporate aesthetic using primary red and white colors." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBs-5Lkb6a-tK9JsH5OEY3VcDPwr34Sujt2Ibe2mj5mBi5Pdp4Guw9PMajW8GTISoifdQGvrSEQ6qo1nQ_-xAIiQ04581f0NldpHkn3FW_lBhwUMxe1FJ7ePCHGjvHAilXeKka_sHF8trRVEijUBTPz-wkeiL-Xj8ieHulPBue9yGhIGUh6Gy05cGztdRbcCZJYkYKKpav0EQgOLKMyCCa1aYn70MjTcV61Rg1CDk4tSwvzz4mp_SVe')"></div>
+<p class="font-body-md text-body-md text-text-secondary text-center max-w-[240px]">Settlements are automatically processed every 24 hours.</p>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-16 px-4 bg-background border-t border-border z-50 rounded-t-xl shadow-md">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150 ease-out" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150 ease-out" href="#">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="font-label-md text-label-md">Deliveries</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary bg-primary-fixed-dim/20 rounded-full px-4 py-1 transition-all active:scale-90 duration-150 ease-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-label-md text-label-md font-bold">Earnings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150 ease-out" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        function switchTab(el, type) {
+            // Reset all tabs
+            const tabs = el.parentElement.querySelectorAll('button');
+            tabs.forEach(tab => {
+                tab.classList.remove('text-primary', 'font-bold');
+                tab.classList.add('text-on-surface-variant');
+                const indicator = tab.querySelector('.active-tab-indicator');
+                indicator.classList.add('opacity-0');
+            });
+
+            // Set active tab
+            el.classList.add('text-primary', 'font-bold');
+            el.classList.remove('text-on-surface-variant');
+            const activeIndicator = el.querySelector('.active-tab-indicator');
+            activeIndicator.classList.remove('opacity-0');
+
+            // Dynamic content simulation
+            const list = document.getElementById('settlement-list');
+            list.style.opacity = '0.5';
+            setTimeout(() => {
+                list.style.opacity = '1';
+                // In a real app, this would filter/reload data based on 'type'
+            }, 200);
+        }
+
+        // Simple observer for entrance animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-4');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('#settlement-list > div').forEach((card, index) => {
+            card.classList.add('opacity-0', 'translate-y-4', 'transition-all', 'duration-500');
+            card.style.transitionDelay = `${index * 100}ms`;
+            observer.observe(card);
+        });
+    </script>
+</body></html>

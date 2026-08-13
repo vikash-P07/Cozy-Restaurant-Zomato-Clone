@@ -1,0 +1,261 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Verify OTP - COZY Delivery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#8ef4eb",
+                    "on-tertiary-fixed-variant": "#00504c",
+                    "tertiary": "#006762",
+                    "on-background": "#271717",
+                    "on-primary-container": "#fffbff",
+                    "background": "#fff8f7",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#ffe9e8",
+                    "surface-bright": "#fff8f7",
+                    "inverse-surface": "#3e2c2b",
+                    "on-surface": "#271717",
+                    "on-primary-fixed": "#410007",
+                    "surface-variant": "#f9dcda",
+                    "on-tertiary-fixed": "#00201e",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#ffb3b1",
+                    "surface-container-high": "#ffe1e0",
+                    "secondary-fixed": "#ffdbc8",
+                    "primary-dark": "#C81E2A",
+                    "outline": "#8f6f6e",
+                    "text-primary": "#1C1C1C",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "text-secondary": "#6E6E6E",
+                    "surface-container-low": "#fff0ef",
+                    "surface-tint": "#bb162c",
+                    "tertiary-container": "#00837c",
+                    "success": "#2E7D32",
+                    "on-primary-fixed-variant": "#92001c",
+                    "on-primary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "error": "#D32F2F",
+                    "surface-dim": "#f0d3d2",
+                    "on-secondary-container": "#5f2b00",
+                    "on-surface-variant": "#5b403f",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed-dim": "#71d7cf",
+                    "secondary": "#984800",
+                    "warning": "#F5A623",
+                    "on-secondary-fixed": "#311300",
+                    "surface-container-lowest": "#ffffff",
+                    "surface": "#F8F8F8",
+                    "outline-variant": "#e4bebc",
+                    "on-secondary-fixed-variant": "#733500",
+                    "on-tertiary-container": "#f3fffd",
+                    "surface-container-highest": "#f9dcda",
+                    "secondary-container": "#fd811a",
+                    "border": "#E5E5E5",
+                    "primary-fixed": "#ffdad8",
+                    "on-tertiary": "#ffffff",
+                    "text-muted": "#9E9E9E",
+                    "primary-container": "#db313f",
+                    "inverse-on-surface": "#ffedeb",
+                    "secondary-fixed-dim": "#ffb689",
+                    "primary": "#b7122a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "xs": "4px",
+                    "lg": "16px",
+                    "md": "12px",
+                    "gutter": "12px",
+                    "xl": "24px",
+                    "screen-edge": "16px",
+                    "base": "4px",
+                    "xxl": "32px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "caption": ["Inter"],
+                    "title-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-md-mobile": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .otp-input:focus {
+            box-shadow: 0 0 0 2px rgba(183, 18, 42, 0.2);
+        }
+        .bento-pattern {
+            background-image: radial-gradient(circle at 2px 2px, #e4bebc 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface font-body-md min-h-screen flex flex-col items-center justify-center bg-white">
+<!-- Top Navigation Shell (Suppressed for Transactional screen per logic, but keeping logo for identity) -->
+<header class="fixed top-0 w-full bg-surface-container-lowest flex justify-between items-center px-screen-edge h-14 z-50 border-b border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">local_shipping</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-primary font-bold">COZY Delivery</span>
+</div>
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-on-surface-variant">close</span>
+</button>
+</header>
+<main class="w-full max-w-md px-screen-edge py-xxl mt-14">
+<!-- Visual Backdrop / Brand Element -->
+<div class="mb-xxl relative overflow-hidden rounded-xl bg-surface-container-low h-48 flex items-center justify-center bento-pattern">
+<div class="text-center z-10 px-lg">
+<div class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center mx-auto mb-md shadow-lg">
+<span class="material-symbols-outlined text-[32px]">lock_open</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-xs">OTP Verification</h1>
+<p class="text-on-surface-variant font-body-md">We've sent a 6-digit code to <span class="font-bold text-on-surface">+1 ••• ••• 4429</span></p>
+</div>
+<!-- Decorative blur blobs -->
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-primary/10 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-10 -left-10 w-32 h-32 bg-tertiary/10 rounded-full blur-3xl"></div>
+</div>
+<!-- Verification Form -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-outline-variant mb-xl">
+<div class="flex justify-between items-center mb-lg">
+<span class="font-label-md text-label-md text-on-surface-variant">Enter Code</span>
+<button class="text-primary font-label-md text-label-md hover:underline flex items-center gap-1" onclick="window.location.reload()">
+                    Change Mobile Number
+                </button>
+</div>
+<!-- 6-Digit OTP Input -->
+<div class="grid grid-cols-6 gap-sm mb-lg" id="otp-container">
+<input class="otp-input w-full h-14 text-center text-headline-md font-headline-md border-2 border-outline-variant rounded-lg bg-surface focus:border-primary focus:outline-none transition-all" maxlength="1" pattern="\d*" type="text">
+<input class="otp-input w-full h-14 text-center text-headline-md font-headline-md border-2 border-outline-variant rounded-lg bg-surface focus:border-primary focus:outline-none transition-all" maxlength="1" pattern="\d*" type="text">
+<input class="otp-input w-full h-14 text-center text-headline-md font-headline-md border-2 border-outline-variant rounded-lg bg-surface focus:border-primary focus:outline-none transition-all" maxlength="1" pattern="\d*" type="text">
+<input class="otp-input w-full h-14 text-center text-headline-md font-headline-md border-2 border-outline-variant rounded-lg bg-surface focus:border-primary focus:outline-none transition-all" maxlength="1" pattern="\d*" type="text">
+<input class="otp-input w-full h-14 text-center text-headline-md font-headline-md border-2 border-outline-variant rounded-lg bg-surface focus:border-primary focus:outline-none transition-all" maxlength="1" pattern="\d*" type="text">
+<input class="otp-input w-full h-14 text-center text-headline-md font-headline-md border-2 border-outline-variant rounded-lg bg-surface focus:border-primary focus:outline-none transition-all" maxlength="1" pattern="\d*" type="text">
+</div>
+<!-- Auto Detect & Timer -->
+<div class="flex flex-col items-center gap-md mb-xl">
+<div class="flex items-center gap-2 text-on-surface-variant py-1 px-3 bg-surface-container rounded-full animate-pulse">
+<span class="material-symbols-outlined text-[18px]">sms</span>
+<span class="text-caption font-caption">Waiting for Auto Detect OTP...</span>
+</div>
+<div class="text-center">
+<p class="text-on-surface-variant font-body-md mb-1">Didn't receive the code?</p>
+<div id="resend-container">
+<span class="font-label-md text-label-md text-primary hidden" id="timer-text">Resend code in <span id="countdown" class="">00:00</span></span>
+<button class="text-primary font-label-md text-label-md hover:underline decoration-2 underline-offset-4" id="resend-btn">Resend OTP</button>
+</div>
+</div>
+</div>
+<!-- Verify Button -->
+<button class="w-full h-12 bg-primary text-on-primary rounded-xl font-label-md text-label-md flex items-center justify-center gap-2 shadow-md active:scale-[0.98] transition-transform duration-150 disabled:opacity-50 disabled:active:scale-100" id="verify-btn" disabled="">
+<span class="">Verify</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<!-- Footer / Help -->
+<div class="text-center px-lg">
+<p class="text-caption font-caption text-on-surface-variant mb-xl">By verifying, you agree to COZY Delivery's <a class="underline" href="#">Terms of Service</a> and <a class="underline" href="#">Privacy Policy</a>.</p>
+<a class="inline-flex items-center gap-2 text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">support_agent</span>
+<span class="">Contact Support</span>
+</a>
+</div>
+</main>
+<script>
+        // OTP Input Auto-Focus logic
+        const inputs = document.querySelectorAll('.otp-input');
+        const verifyBtn = document.getElementById('verify-btn');
+
+        inputs.forEach((input, index) => {
+            input.addEventListener('input', (e) => {
+                if (e.target.value.length === 1 && index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
+                checkInputs();
+            });
+
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && !e.target.value && index > 0) {
+                    inputs[index - 1].focus();
+                }
+            });
+        });
+
+        function checkInputs() {
+            const allFilled = Array.from(inputs).every(input => input.value.length === 1);
+            verifyBtn.disabled = !allFilled;
+        }
+
+        // Countdown Timer Logic
+        let timeLeft = 29;
+        const countdownEl = document.getElementById('countdown');
+        const timerTextEl = document.getElementById('timer-text');
+        const resendBtn = document.getElementById('resend-btn');
+
+        const timer = setInterval(() => {
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                timerTextEl.classList.add('hidden');
+                resendBtn.classList.remove('hidden');
+            } else {
+                timeLeft--;
+                countdownEl.textContent = `00:${timeLeft < 10 ? '0' + timeLeft : timeLeft}`;
+            }
+        }, 1000);
+
+        resendBtn.addEventListener('click', () => {
+            alert('OTP Resent successfully!');
+            window.location.reload();
+        });
+
+        // Micro-interaction for primary button
+        verifyBtn.addEventListener('click', () => {
+            if(!verifyBtn.disabled) {
+                verifyBtn.innerHTML = `<svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> <span>Verifying...</span>`;
+                setTimeout(() => {
+                    alert('Verification Successful!');
+                    verifyBtn.innerHTML = `<span>Verify</span><span class="material-symbols-outlined">arrow_forward</span>`;
+                }, 1500);
+            }
+        });
+
+        // Initialize button state
+        checkInputs();
+    </script>
+
+
+</body></html>

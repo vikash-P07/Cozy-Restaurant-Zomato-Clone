@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #f8f8f8 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: skeleton-loading 1.5s infinite;
+        }
+        @keyframes skeleton-loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .tab-active {
+            border-bottom: 2px solid #b7122a;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#fffbff",
+                        "surface-container-low": "#fff0ef",
+                        "primary-container": "#db313f",
+                        "text-muted": "#9E9E9E",
+                        "tertiary-container": "#00837c",
+                        "secondary": "#984800",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#733500",
+                        "primary-fixed-dim": "#ffb3b1",
+                        "on-tertiary-fixed-variant": "#00504c",
+                        "on-primary": "#ffffff",
+                        "on-secondary-container": "#5f2b00",
+                        "surface": "#F8F8F8",
+                        "inverse-primary": "#ffb3b1",
+                        "surface-container-high": "#ffe1e0",
+                        "tertiary": "#006762",
+                        "surface-bright": "#fff8f7",
+                        "on-tertiary-container": "#f3fffd",
+                        "on-background": "#271717",
+                        "inverse-on-surface": "#ffedeb",
+                        "primary-dark": "#C81E2A",
+                        "secondary-fixed-dim": "#ffb689",
+                        "primary": "#b7122a",
+                        "error": "#D32F2F",
+                        "success": "#2E7D32",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#71d7cf",
+                        "on-primary-fixed": "#410007",
+                        "surface-container-highest": "#f9dcda",
+                        "text-primary": "#1C1C1C",
+                        "text-secondary": "#6E6E6E",
+                        "on-surface-variant": "#5b403f",
+                        "on-secondary-fixed": "#311300",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#bb162c",
+                        "surface-dim": "#f0d3d2",
+                        "on-tertiary-fixed": "#00201e",
+                        "inverse-surface": "#3e2c2b",
+                        "on-surface": "#271717",
+                        "outline-variant": "#e4bebc",
+                        "primary-fixed": "#ffdad8",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#ffdbc8",
+                        "secondary-container": "#fd811a",
+                        "surface-container": "#ffe9e8",
+                        "surface-variant": "#f9dcda",
+                        "on-secondary": "#ffffff",
+                        "border": "#E5E5E5",
+                        "warning": "#F5A623",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#8ef4eb",
+                        "outline": "#8f6f6e",
+                        "on-primary-fixed-variant": "#92001c",
+                        "background": "#fff8f7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "24px",
+                        "xxl": "32px",
+                        "md": "12px",
+                        "xs": "4px",
+                        "base": "4px",
+                        "sm": "8px",
+                        "gutter": "12px",
+                        "screen-edge": "16px",
+                        "lg": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "caption": ["Inter"],
+                        "body-md": ["Inter"],
+                        "title-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-lowest min-h-screen text-on-background font-body-md flex flex-col">
+<!-- Top App Bar -->
+<header class="bg-background dark:bg-on-background docked full-width top-0 z-50">
+<div class="flex justify-between items-center px-screen-edge py-md w-full">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a friendly delivery rider wearing a red uniform polo shirt, captured in soft natural sunlight. The background is a slightly blurred city street with warm tones, reflecting a reliable and corporate logistics aesthetic. The lighting is high-key and professional, highlighting a clean and trustworthy appearance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3YAXIfmT34QVKfxe-lU1_1Qt9YtIiHOeDPPOy-qX9qpofQuo0hwqo3wWtilp2ySN--I8De2h7yEODS9V-_lwkWINuO68_o2WaGBXHEz-dDG9B-XNvJjuNQbtBJIdJpcEnmZQ0FyliG04gRZFVWSQs2_TCLikBLXdd6VqwliNfle7-PwZAA1s-Uk7ItG-VIGlzPdvN_gghG7aa-9IV851x2iU9riSRIYf8anKsjBxrLK0z6VdulrFN"/>
+</div>
+<div>
+<h1 class="font-title-sm text-title-sm-mobile md:text-title-sm text-primary">Good morning, Rider</h1>
+<p class="text-caption text-text-secondary">You're online • Downtown</p>
+</div>
+</div>
+<button class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200">notifications</button>
+</div>
+</header>
+<!-- Content Area (Scrollable) -->
+<main class="flex-1 w-full max-w-2xl mx-auto px-screen-edge py-xl pb-32">
+<!-- Screen Selector (For Demo Purposes) -->
+<div class="flex gap-sm mb-xxl overflow-x-auto no-scrollbar pb-sm">
+<button class="px-lg py-sm rounded-full bg-primary-container text-on-primary-container font-label-md transition-all" id="btn-no-requests" onclick="showState('no-requests')">No Requests</button>
+<button class="px-lg py-sm rounded-full bg-surface-container-high text-on-surface-variant font-label-md transition-all" id="btn-loading" onclick="showState('loading')">Loading</button>
+<button class="px-lg py-sm rounded-full bg-surface-container-high text-on-surface-variant font-label-md transition-all" id="btn-error" onclick="showState('error')">Error</button>
+</div>
+<!-- STATE 1: NO REQUESTS -->
+<section class="state-view flex flex-col items-center justify-center text-center py-xxl animate-in fade-in duration-500" id="state-no-requests">
+<div class="w-full aspect-[16/9] mb-xl rounded-xl overflow-hidden shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A high-quality 3D digital illustration of a stylized delivery scooter parked on a quiet, clean urban street corner during a bright morning. The scene is bathed in soft, warm sunlight with a clear blue sky. The scooter is bright red, contrasting with the minimalist white and grey architecture of the buildings. The atmosphere is peaceful and professional, conveying a moment of readiness and calm efficiency." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4MxaijuONS9P6oDPL5hZZy4-9g3Xr_m0i5g7B-LA8ni74Y8Jxo0baLUw1Akjly1K3FF8331w1NIFGc6d4uumt0ajDZenJYnXpJFmjBJlvvvSYOmfn9tcRuz7khusg46fURdRjQPbiLd3QmcJGvwbs-bQGEvPvFqR81GE4qDqIjB1rJ-ED6EscQ9q0IMu9T2mJmLOvQCdY9IGZe_SdeM3c6jZCjSbDbFSeZ2ZLlUV4_k4CDZGZ7fXR"/>
+</div>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-text-primary mb-sm">No Delivery Requests Available</h2>
+<p class="text-body-md text-text-secondary max-w-sm">We're looking for orders in your area. Hang tight, new requests usually appear every few minutes.</p>
+<div class="mt-xl flex items-center gap-sm text-primary font-label-md">
+<span class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+</span>
+                Scanning for nearby orders...
+            </div>
+</section>
+<!-- STATE 2: LOADING -->
+<section class="state-view hidden space-y-xl animate-in fade-in duration-500" id="state-loading">
+<div class="space-y-md">
+<div class="h-6 w-48 skeleton rounded-lg mb-sm"></div>
+<!-- Skeleton Card 1 -->
+<div class="bg-surface-container-lowest border border-border rounded-xl p-md shadow-sm">
+<div class="flex justify-between mb-md">
+<div class="flex gap-md">
+<div class="w-12 h-12 rounded-lg skeleton"></div>
+<div class="space-y-sm">
+<div class="h-4 w-32 skeleton rounded"></div>
+<div class="h-3 w-20 skeleton rounded"></div>
+</div>
+</div>
+<div class="h-6 w-16 skeleton rounded-full"></div>
+</div>
+<div class="space-y-sm mb-md">
+<div class="h-3 w-full skeleton rounded"></div>
+<div class="h-3 w-3/4 skeleton rounded"></div>
+</div>
+<div class="flex gap-sm">
+<div class="h-10 flex-1 skeleton rounded-lg"></div>
+<div class="h-10 flex-1 skeleton rounded-lg"></div>
+</div>
+</div>
+<!-- Skeleton Card 2 -->
+<div class="bg-surface-container-lowest border border-border rounded-xl p-md shadow-sm">
+<div class="flex justify-between mb-md">
+<div class="flex gap-md">
+<div class="w-12 h-12 rounded-lg skeleton"></div>
+<div class="space-y-sm">
+<div class="h-4 w-40 skeleton rounded"></div>
+<div class="h-3 w-24 skeleton rounded"></div>
+</div>
+</div>
+<div class="h-6 w-16 skeleton rounded-full"></div>
+</div>
+<div class="space-y-sm mb-md">
+<div class="h-3 w-full skeleton rounded"></div>
+<div class="h-3 w-5/6 skeleton rounded"></div>
+</div>
+<div class="flex gap-sm">
+<div class="h-10 flex-1 skeleton rounded-lg"></div>
+<div class="h-10 flex-1 skeleton rounded-lg"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- STATE 3: ERROR -->
+<section class="state-view hidden flex flex-col items-center justify-center text-center py-xxl animate-in fade-in duration-500" id="state-error">
+<div class="w-64 h-64 mb-xl relative">
+<div class="absolute inset-0 bg-error-container/20 rounded-full animate-pulse"></div>
+<div class="relative flex items-center justify-center h-full">
+<span class="material-symbols-outlined text-[80px] text-error">wifi_off</span>
+</div>
+</div>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-text-primary mb-sm">Something went wrong</h2>
+<p class="text-body-md text-text-secondary max-w-xs mb-xl">We couldn't connect to the server. Please check your internet connection and try again.</p>
+<button class="bg-primary hover:bg-primary-dark text-on-primary font-label-md px-xxl py-md rounded-full shadow-md active:scale-95 transition-all flex items-center gap-sm" onclick="location.reload()">
+<span class="material-symbols-outlined text-[20px]">refresh</span>
+                Retry
+            </button>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-md py-sm bg-surface dark:bg-surface-container-lowest border-t border-outline-variant dark:border-outline shadow-sm rounded-t-xl">
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-full px-4 py-1 hover:bg-surface-container-high dark:hover:bg-surface-container-low transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-text-secondary dark:text-outline-variant px-4 py-1 hover:bg-surface-container-high dark:hover:bg-surface-container-low transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">delivery_dining</span>
+<span class="font-label-md text-label-md">Deliveries</span>
+</a>
+<a class="flex flex-col items-center justify-center text-text-secondary dark:text-outline-variant px-4 py-1 hover:bg-surface-container-high dark:hover:bg-surface-container-low transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Earnings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-text-secondary dark:text-outline-variant px-4 py-1 hover:bg-surface-container-high dark:hover:bg-surface-container-low transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        function showState(stateId) {
+            // Hide all states
+            document.querySelectorAll('.state-view').forEach(view => {
+                view.classList.add('hidden');
+            });
+            
+            // Show target state
+            const target = document.getElementById(`state-${stateId}`);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+
+            // Update button styles
+            const buttons = ['no-requests', 'loading', 'error'];
+            buttons.forEach(btnId => {
+                const btn = document.getElementById(`btn-${btnId}`);
+                if (btnId === stateId) {
+                    btn.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+                    btn.classList.add('bg-primary-container', 'text-on-primary-container');
+                } else {
+                    btn.classList.remove('bg-primary-container', 'text-on-primary-container');
+                    btn.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+                }
+            });
+        }
+    </script>
+</body></html>

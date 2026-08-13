@@ -1,0 +1,225 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>COZY Delivery - Welcome</title>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#8ef4eb",
+                    "on-tertiary-fixed-variant": "#00504c",
+                    "tertiary": "#006762",
+                    "on-background": "#271717",
+                    "on-primary-container": "#fffbff",
+                    "background": "#fff8f7",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#ffe9e8",
+                    "surface-bright": "#fff8f7",
+                    "inverse-surface": "#3e2c2b",
+                    "on-surface": "#271717",
+                    "on-primary-fixed": "#410007",
+                    "surface-variant": "#f9dcda",
+                    "on-tertiary-fixed": "#00201e",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#ffb3b1",
+                    "surface-container-high": "#ffe1e0",
+                    "secondary-fixed": "#ffdbc8",
+                    "primary-dark": "#C81E2A",
+                    "outline": "#8f6f6e",
+                    "text-primary": "#1C1C1C",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "text-secondary": "#6E6E6E",
+                    "surface-container-low": "#fff0ef",
+                    "surface-tint": "#bb162c",
+                    "tertiary-container": "#00837c",
+                    "success": "#2E7D32",
+                    "on-primary-fixed-variant": "#92001c",
+                    "on-primary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "error": "#D32F2F",
+                    "surface-dim": "#f0d3d2",
+                    "on-secondary-container": "#5f2b00",
+                    "on-surface-variant": "#5b403f",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed-dim": "#71d7cf",
+                    "secondary": "#984800",
+                    "warning": "#F5A623",
+                    "on-secondary-fixed": "#311300",
+                    "surface-container-lowest": "#ffffff",
+                    "surface": "#F8F8F8",
+                    "outline-variant": "#e4bebc",
+                    "on-secondary-fixed-variant": "#733500",
+                    "on-tertiary-container": "#f3fffd",
+                    "surface-container-highest": "#f9dcda",
+                    "secondary-container": "#fd811a",
+                    "border": "#E5E5E5",
+                    "primary-fixed": "#ffdad8",
+                    "on-tertiary": "#ffffff",
+                    "text-muted": "#9E9E9E",
+                    "primary-container": "#db313f",
+                    "inverse-on-surface": "#ffedeb",
+                    "secondary-fixed-dim": "#ffb689",
+                    "primary": "#b7122a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "xs": "4px",
+                    "lg": "16px",
+                    "md": "12px",
+                    "gutter": "12px",
+                    "xl": "24px",
+                    "screen-edge": "16px",
+                    "base": "4px",
+                    "xxl": "32px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "caption": ["Inter"],
+                    "title-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "800"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-md-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            overflow-x: hidden;
+        }
+        .btn-press:active {
+            transform: scale(0.96);
+        }
+        /* Subtle entrance animation */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface" style="background-color: rgb(255, 255, 255);">
+<!-- Top Navigation Anchor (Simulated Shell without standard borders) -->
+<header class="w-full top-0 sticky bg-surface-container-lowest flex justify-between items-center px-screen-edge h-14 z-50">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">menu</span>
+</div>
+<div class="font-headline-lg-mobile text-headline-lg-mobile text-primary font-bold">COZY</div>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-on-surface-variant">account_circle</span>
+</div>
+</header>
+<main class="min-h-[calc(100vh-56px)] flex flex-col justify-center px-screen-edge pb-xxl relative">
+<!-- Visual Atmosphere Background Element -->
+<div class="absolute top-10 right-0 -z-10 opacity-10">
+<div class="w-64 h-64 bg-primary rounded-full blur-[100px]"></div>
+</div>
+<div class="max-w-md mx-auto w-full flex flex-col items-center text-center">
+<!-- Brand Logo -->
+<div class="mb-xl animate-fade-up" style="animation-delay: 0.1s;">
+<div class="w-24 h-24 p-xs bg-surface-container-low rounded-xl shadow-sm border border-outline-variant flex items-center justify-center">
+<img alt="COZY Restaurant Partner Logo" class="w-20 h-20 object-contain" src="https://lh3.googleusercontent.com/aida/AP1WRLscIfg7hQStgKeXCz3ozoRiUbcP1z0ni2TH87p0maii_43RMdGJj9SQYf46CU490eJvW0sHLNa2wq887vQnWxwIJmBBHn_9s-q9Rx_AYwJphzZtPCp8oGqBfNPshJf_892p6NH1WajYTyEHUsNlkSCT6anZvBhcv0qSzVaMqZHTN73PT8-Y3zxdu1gr4uiGKAz1gi_EaAnBiJbVfw2nh7HGeRYAeExJYJc21kfGLBN3YX7lmCUjf1vZ6w">
+</div>
+</div>
+<!-- Hero Section -->
+<div class="space-y-sm mb-xxl animate-fade-up" style="animation-delay: 0.2s;">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-text-primary tracking-tight">
+                    Welcome to <span class="text-primary">COZY</span>
+</h1>
+<p class="font-body-md text-text-secondary max-w-[280px] mx-auto">
+                    The premium platform for logistics partners to manage deliveries, track earnings, and grow their reach.
+                </p>
+</div>
+<!-- Call to Action Cluster -->
+<div class="w-full space-y-md animate-fade-up" style="animation-delay: 0.3s;">
+<button class="w-full h-12 bg-primary text-on-primary font-label-md text-label-md rounded-xl shadow-md btn-press transition-all hover:bg-primary-dark">
+                    Login to Dashboard
+                </button>
+<button class="w-full h-12 bg-surface-container-lowest border-2 border-primary text-primary font-label-md text-label-md rounded-xl btn-press transition-all hover:bg-primary/5">
+                    Register as Partner
+                </button>
+</div>
+<!-- Trust Badge / Secondary Info -->
+<div class="mt-xxl grid grid-cols-2 gap-md w-full animate-fade-up" style="animation-delay: 0.4s;">
+<div class="bg-surface-container-low p-md rounded-xl text-left border border-outline-variant/30">
+<span class="material-symbols-outlined text-primary text-[20px] mb-xs">payments</span>
+<p class="font-label-md text-label-md text-text-primary">Daily Payouts</p>
+<p class="font-caption text-caption text-text-muted">Instant transfer to bank</p>
+</div>
+<div class="bg-surface-container-low p-md rounded-xl text-left border border-outline-variant/30">
+<span class="material-symbols-outlined text-primary text-[20px] mb-xs">support_agent</span>
+<p class="font-label-md text-label-md text-text-primary">24/7 Support</p>
+<p class="font-caption text-caption text-text-muted">Help whenever you need</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Links -->
+<footer class="w-full py-xl px-screen-edge flex flex-col items-center gap-xs">
+<div class="flex gap-lg">
+<a class="font-caption text-caption text-text-muted hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<div class="w-1 h-1 bg-outline-variant rounded-full mt-2"></div>
+<a class="font-caption text-caption text-text-muted hover:text-primary transition-colors" href="#">Terms &amp; Conditions</a>
+</div>
+<p class="font-caption text-caption text-text-muted opacity-60">© 2024 COZY Delivery Solutions</p>
+</footer>
+<!-- Micro-interaction Script -->
+<script>
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.classList.add('scale-95');
+            });
+            button.addEventListener('mouseup', () => {
+                button.classList.remove('scale-95');
+            });
+            button.addEventListener('mouseleave', () => {
+                button.classList.remove('scale-95');
+            });
+        });
+
+        // Simple observer for entrance animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-up');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.animate-fade-up').forEach(el => observer.observe(el));
+    </script>
+
+
+</body></html>

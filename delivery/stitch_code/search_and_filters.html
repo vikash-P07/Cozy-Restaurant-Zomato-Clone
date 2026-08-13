@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Delivery Pro - Search &amp; Filters</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#ffe9e8",
+                    "error-container": "#ffdad6",
+                    "tertiary-container": "#00837c",
+                    "surface-tint": "#bb162c",
+                    "on-tertiary-container": "#f3fffd",
+                    "on-background": "#271717",
+                    "surface-container-highest": "#f9dcda",
+                    "on-primary-container": "#fffbff",
+                    "on-tertiary-fixed": "#00201e",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#fff0ef",
+                    "secondary-container": "#fd811a",
+                    "inverse-primary": "#ffb3b1",
+                    "on-secondary-fixed-variant": "#733500",
+                    "on-surface": "#271717",
+                    "on-secondary-fixed": "#311300",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "on-tertiary": "#ffffff",
+                    "surface": "#F8F8F8",
+                    "text-secondary": "#6E6E6E",
+                    "text-muted": "#9E9E9E",
+                    "on-tertiary-fixed-variant": "#00504c",
+                    "on-surface-variant": "#5b403f",
+                    "on-primary-fixed-variant": "#92001c",
+                    "surface-variant": "#f9dcda",
+                    "border": "#E5E5E5",
+                    "secondary-fixed-dim": "#ffb689",
+                    "primary-dark": "#C81E2A",
+                    "outline": "#8f6f6e",
+                    "tertiary-fixed": "#8ef4eb",
+                    "primary-fixed": "#ffdad8",
+                    "error": "#D32F2F",
+                    "warning": "#F5A623",
+                    "success": "#2E7D32",
+                    "tertiary-fixed-dim": "#71d7cf",
+                    "surface-container-high": "#ffe1e0",
+                    "secondary": "#984800",
+                    "surface-dim": "#f0d3d2",
+                    "on-secondary-container": "#5f2b00",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#410007",
+                    "inverse-on-surface": "#ffedeb",
+                    "tertiary": "#006762",
+                    "primary-container": "#db313f",
+                    "background": "#fff8f7",
+                    "primary": "#b7122a",
+                    "inverse-surface": "#3e2c2b",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed": "#ffdbc8",
+                    "surface-bright": "#fff8f7",
+                    "text-primary": "#1C1C1C",
+                    "outline-variant": "#e4bebc"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xxl": "32px",
+                    "lg": "16px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "screen-edge": "16px",
+                    "md": "12px",
+                    "gutter": "12px",
+                    "xl": "24px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "title-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "caption": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bottom-sheet-overlay {
+            background-color: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(4px);
+            transition: opacity 0.3s ease;
+        }
+        .bottom-sheet {
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .bottom-sheet.active {
+            transform: translateY(0);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col">
+<!-- Top App Bar -->
+<header class="w-full top-0 sticky bg-background z-40">
+<div class="flex justify-between items-center px-screen-edge h-16 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a friendly delivery agent in their 30s wearing a modern red logistics uniform. High-key studio lighting with a clean white background, reflecting a professional and trustworthy corporate aesthetic. High resolution, sharp focus, vibrant colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_G9Dv-lwP10BQD8GJ6LFsatfrA_r0ISQw2mh_tiAWLrNjESTGt45pZibszXpm5VmCSJAo9YDWkajoYpxq2Fz5U2Gzj3ikXcdDXYxhTho5ykdP6O9pzUtdbqwfPLMpuJEtW3pNvvSPoIYY5vVpLsQC___QheawZzXntI90Lcs3TG0e5qomxIMr_hwxeFRnHKw-9BjSLQGsCImG-2xuz3xJsSo06EO3aHvq3nCGYhzQmqYa7ETYaA24"/>
+</div>
+<h1 class="font-headline-md text-headline-md text-primary tracking-tight">Delivery Pro</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-variant/50 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-screen-edge pb-32 max-w-7xl mx-auto w-full">
+<!-- Search Section -->
+<section class="mt-4">
+<div class="relative group">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="w-full h-14 bg-surface rounded-full pl-12 pr-12 border-none focus:ring-2 focus:ring-primary/20 text-body-md font-body-md placeholder:text-text-muted transition-all duration-200" placeholder="Search orders, restaurants..." type="text"/>
+<button class="absolute inset-y-0 right-4 flex items-center text-primary hover:text-primary-dark" id="openFilters">
+<span class="material-symbols-outlined">tune</span>
+</button>
+</div>
+<!-- Recent Searches -->
+<div class="mt-6">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-title-sm text-title-sm text-on-surface">Recent Searches</h2>
+<button class="text-caption font-label-md text-primary">Clear</button>
+</div>
+<div class="flex flex-wrap gap-2">
+<div class="flex items-center gap-2 px-4 py-2 bg-surface-container rounded-full border border-outline-variant hover:bg-surface-container-high transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-sm">history</span>
+<span class="text-label-md">#ORD-90210</span>
+</div>
+<div class="flex items-center gap-2 px-4 py-2 bg-surface-container rounded-full border border-outline-variant hover:bg-surface-container-high transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-sm">history</span>
+<span class="text-label-md">Spicy Bistro</span>
+</div>
+</div>
+</div>
+<!-- Search Results (Bento/Card Layout) -->
+<div class="mt-8">
+<h2 class="font-title-sm text-title-sm text-on-surface mb-4">Matching Deliveries</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+<!-- Result Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-sm hover:shadow-md transition-all duration-200 active:scale-[0.98]">
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="text-caption font-label-md text-text-muted">#ORD-90210</span>
+<h3 class="font-title-sm text-title-sm mt-0.5">Spicy Bistro</h3>
+</div>
+<span class="px-2 py-1 bg-success/10 text-success text-[10px] font-bold rounded-full uppercase tracking-wider">Completed</span>
+</div>
+<div class="flex items-center gap-3 mb-4">
+<div class="w-12 h-12 rounded-lg overflow-hidden bg-surface">
+<img class="w-full h-full object-cover" data-alt="A macro photography shot of a gourmet spicy chicken burger with melting cheese and fresh lettuce on a toasted bun. Professional food styling, warm lighting, vibrant colors, emphasizing freshness and quality. Modern culinary aesthetic on a white plate." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQBC5L71-1YM9NQjAYP7NpwFQ8XVV5prpG1dCiswp6GIhmRPxuDkLkNP0tjsZhPCEd8OpXv6a-fMwOMxuty8V17A4ZDbzLmTHRpFw2tjIdDp0R3BL7MmX8bYzfCjWj2touj514LE1kTKjL5G1CRnPKoorgirPp8Dx9iHR4CUpbnvgxJcwt0icjqLshq2LP1UzvrKIUSKS6ZQ1NkTEsCz3BuTl8Uh5xssKizjBdueubkR3kUvNdQeu4"/>
+</div>
+<div class="flex-1">
+<p class="text-body-md text-on-surface-variant line-clamp-1">2x Ghost Pepper Wings, 1x Thai Iced Tea</p>
+<p class="text-caption text-text-muted mt-0.5">Today, 2:45 PM â¢ $32.50</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 py-2 rounded-lg bg-surface-container text-primary font-label-md text-label-md hover:bg-surface-container-high transition-colors">Details</button>
+<button class="flex-1 py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-dark transition-colors">Reorder</button>
+</div>
+</div>
+<!-- Result Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-sm hover:shadow-md transition-all duration-200 active:scale-[0.98]">
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="text-caption font-label-md text-text-muted">#ORD-89421</span>
+<h3 class="font-title-sm text-title-sm mt-0.5">The Green Bowl</h3>
+</div>
+<span class="px-2 py-1 bg-error/10 text-error text-[10px] font-bold rounded-full uppercase tracking-wider">Cancelled</span>
+</div>
+<div class="flex items-center gap-3 mb-4">
+<div class="w-12 h-12 rounded-lg overflow-hidden bg-surface">
+<img class="w-full h-full object-cover" data-alt="A vibrant salad bowl filled with roasted sweet potatoes, kale, chickpeas, and a drizzle of tahini dressing. High-contrast top-down view, bright natural lighting, professional food photography style with fresh ingredients and a modern, healthy aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnUKQZsPLvLCEXI8ADy45Y_cQ75RM5eYwSRRoep9ACYOlWL4MVMkPeVoZTcuqs9-jYYyB98uMptoFsczMnR6SP3sl5TLLHv1gXyWt3J54jCV7a2jAwhs7427Z1Lw0uXfEWAUwXJg3iSwQJNGgUE3XzuDX-ixZYqkvQzRCSyyIefr9X1M0GxzrOc3JDkR-pXRNo9sMVO-HYp5lJVFhnWSRXKe5aM2CKwAIOlTJ6f4f4rPWeQSgaSiPR"/>
+</div>
+<div class="flex-1">
+<p class="text-body-md text-on-surface-variant line-clamp-1">1x Mediterranean Harvest, 1x Kale Smoothie</p>
+<p class="text-caption text-text-muted mt-0.5">Yesterday, 1:20 PM â¢ $24.80</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="w-full py-2 rounded-lg bg-surface-container text-primary font-label-md text-label-md hover:bg-surface-container-high transition-colors">Support</button>
+</div>
+</div>
+<!-- Result Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-sm hover:shadow-md transition-all duration-200 active:scale-[0.98]">
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="text-caption font-label-md text-text-muted">#ORD-88210</span>
+<h3 class="font-title-sm text-title-sm mt-0.5">Noodle House</h3>
+</div>
+<span class="px-2 py-1 bg-success/10 text-success text-[10px] font-bold rounded-full uppercase tracking-wider">Completed</span>
+</div>
+<div class="flex items-center gap-3 mb-4">
+<div class="w-12 h-12 rounded-lg overflow-hidden bg-surface">
+<img class="w-full h-full object-cover" data-alt="Close-up of steaming hot ramen noodles being lifted by chopsticks from a black ceramic bowl. Rich amber broth, soft-boiled egg, and green scallions. Moody, cinematic lighting with steam rising. Sophisticated corporate culinary photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfwztrnu6Pebuuhg5qpKJHAPWZmMvFK-UiWY5SxIX_UiEglCjGmnjqKu3t5-cXDwUSB-lrNBsRFxAhJ0RL7Vmv4a9mUtB9HHZ8X86rKK6LqZoFvYvfl4NGP1d2xE8B-KRK8YQud67a9ElowzGGkNXEwYa0MdOet2S7fbmWsBahXGxYjmlFXaWxqEM0T-JAuYUAHmPRQMvxJzarjqo8HD3y0J2mb-L3hbNw0rqmx9WlsFRpDvAZzIOG"/>
+</div>
+<div class="flex-1">
+<p class="text-body-md text-on-surface-variant line-clamp-1">1x Tonkotsu Ramen, 1x Gyoza</p>
+<p class="text-caption text-text-muted mt-0.5">Aug 14, 7:15 PM â¢ $19.00</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 py-2 rounded-lg bg-surface-container text-primary font-label-md text-label-md hover:bg-surface-container-high transition-colors">Details</button>
+<button class="flex-1 py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-dark transition-colors">Reorder</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Filter Bottom Sheet -->
+<div class="fixed inset-0 z-[60] bottom-sheet-overlay opacity-0 pointer-events-none" id="filterOverlay">
+<div class="fixed inset-x-0 bottom-0 z-[70] bottom-sheet bg-background rounded-t-[32px] max-h-[795px] overflow-hidden flex flex-col shadow-2xl">
+<!-- Drag Handle -->
+<div class="w-full flex justify-center pt-4 pb-2">
+<div class="w-12 h-1.5 bg-outline-variant rounded-full"></div>
+</div>
+<div class="px-screen-edge pb-6 overflow-y-auto hide-scrollbar flex-1">
+<div class="flex justify-between items-center mb-6 sticky top-0 bg-background py-2">
+<h3 class="font-headline-md text-headline-md">Filter Deliveries</h3>
+<button class="w-10 h-10 rounded-full bg-surface flex items-center justify-center text-on-surface-variant active:scale-90 transition-transform" id="closeFilters">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Date Range -->
+<div class="mb-8">
+<h4 class="font-title-sm text-title-sm mb-4">Date Range</h4>
+<div class="grid grid-cols-2 gap-3">
+<button class="px-4 py-3 rounded-xl border border-primary bg-primary/5 text-primary text-label-md font-label-md text-center">Today</button>
+<button class="px-4 py-3 rounded-xl border border-outline-variant hover:border-primary/50 text-on-surface-variant text-label-md font-label-md text-center">Yesterday</button>
+<button class="px-4 py-3 rounded-xl border border-outline-variant hover:border-primary/50 text-on-surface-variant text-label-md font-label-md text-center">Last 7 Days</button>
+<button class="px-4 py-3 rounded-xl border border-outline-variant hover:border-primary/50 text-on-surface-variant text-label-md font-label-md text-center">Last 30 Days</button>
+<button class="col-span-2 px-4 py-3 rounded-xl border border-outline-variant hover:border-primary/50 text-on-surface-variant text-label-md font-label-md flex justify-between items-center">
+<span>Custom Range</span>
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+</button>
+</div>
+</div>
+<!-- Status Options -->
+<div class="mb-8">
+<h4 class="font-title-sm text-title-sm mb-4">Delivery Status</h4>
+<div class="space-y-3">
+<label class="flex items-center justify-between p-4 rounded-xl border border-outline-variant bg-surface cursor-pointer hover:bg-surface-variant/20 transition-colors">
+<span class="text-body-md font-label-md">Completed</span>
+<input checked="" class="w-5 h-5 rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between p-4 rounded-xl border border-outline-variant bg-surface cursor-pointer hover:bg-surface-variant/20 transition-colors">
+<span class="text-body-md font-label-md">Cancelled</span>
+<input class="w-5 h-5 rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between p-4 rounded-xl border border-outline-variant bg-surface cursor-pointer hover:bg-surface-variant/20 transition-colors">
+<span class="text-body-md font-label-md">Failed</span>
+<input class="w-5 h-5 rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+</label>
+</div>
+</div>
+</div>
+<!-- Footer Buttons -->
+<div class="p-screen-edge border-t border-outline-variant bg-surface-container-lowest flex gap-4">
+<button class="flex-1 py-4 text-primary font-label-md text-label-md border border-primary rounded-xl hover:bg-primary/5 active:scale-95 transition-all">Clear All</button>
+<button class="flex-2 w-full py-4 bg-primary text-on-primary font-label-md text-label-md rounded-xl shadow-lg hover:bg-primary-dark active:scale-95 transition-all">Apply Filters</button>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-20 bg-surface-container-lowest pb-safe px-4 z-50 border-t border-outline-variant shadow-md">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-container-high rounded-full transition-all duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-5 py-1 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+<span class="font-label-md text-label-md">Deliveries</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-container-high rounded-full transition-all duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Earnings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-container-high rounded-full transition-all duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        const filterOverlay = document.getElementById('filterOverlay');
+        const bottomSheet = filterOverlay.querySelector('.bottom-sheet');
+        const openBtn = document.getElementById('openFilters');
+        const closeBtn = document.getElementById('closeFilters');
+
+        function toggleFilters(show) {
+            if (show) {
+                filterOverlay.classList.remove('pointer-events-none');
+                filterOverlay.classList.add('opacity-100');
+                bottomSheet.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            } else {
+                filterOverlay.classList.add('opacity-0');
+                bottomSheet.classList.remove('active');
+                setTimeout(() => {
+                    filterOverlay.classList.add('pointer-events-none');
+                    filterOverlay.classList.remove('opacity-100');
+                    document.body.style.overflow = '';
+                }, 300);
+            }
+        }
+
+        openBtn.addEventListener('click', () => toggleFilters(true));
+        closeBtn.addEventListener('click', () => toggleFilters(false));
+        filterOverlay.addEventListener('click', (e) => {
+            if (e.target === filterOverlay) toggleFilters(false);
+        });
+
+        // Initialize sheet open state to match prompt (active filter sheet)
+        window.addEventListener('load', () => {
+            setTimeout(() => toggleFilters(true), 500);
+        });
+    </script>
+</body></html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Help &amp; Support</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(229, 229, 229, 0.5);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-pill {
+            transition: transform 0.1s ease-out;
+        }
+        .active-pill:active {
+            transform: scale(0.95);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline-variant": "#e4bebc",
+                      "secondary-fixed-dim": "#ffb689",
+                      "surface-dim": "#f0d3d2",
+                      "secondary-fixed": "#ffdbc8",
+                      "on-primary-container": "#fffbff",
+                      "primary-fixed": "#ffdad8",
+                      "border": "#E5E5E5",
+                      "inverse-surface": "#3e2c2b",
+                      "tertiary": "#006762",
+                      "secondary": "#984800",
+                      "inverse-on-surface": "#ffedeb",
+                      "error": "#D32F2F",
+                      "surface-container-low": "#fff0ef",
+                      "primary-container": "#db313f",
+                      "secondary-container": "#fd811a",
+                      "text-primary": "#1C1C1C",
+                      "tertiary-fixed-dim": "#71d7cf",
+                      "on-primary": "#ffffff",
+                      "surface-container-high": "#ffe1e0",
+                      "background": "#ffffff",
+                      "on-tertiary-container": "#f3fffd",
+                      "text-secondary": "#6E6E6E",
+                      "on-secondary-fixed-variant": "#733500",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-container": "#5f2b00",
+                      "surface": "#F8F8F8",
+                      "surface-variant": "#f9dcda",
+                      "on-surface-variant": "#5b403f",
+                      "on-background": "#271717",
+                      "surface-container-highest": "#f9dcda",
+                      "success": "#2E7D32",
+                      "surface-container": "#ffe9e8",
+                      "surface-tint": "#bb162c",
+                      "on-secondary-fixed": "#311300",
+                      "on-tertiary-fixed": "#00201e",
+                      "outline": "#8f6f6e",
+                      "on-error-container": "#93000a",
+                      "tertiary-fixed": "#8ef4eb",
+                      "warning": "#F5A623",
+                      "primary-dark": "#C81E2A",
+                      "inverse-primary": "#ffb3b1",
+                      "primary-fixed-dim": "#ffb3b1",
+                      "on-tertiary-fixed-variant": "#00504c",
+                      "text-muted": "#9E9E9E",
+                      "on-error": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-bright": "#fff8f7",
+                      "on-primary-fixed": "#410007",
+                      "error-container": "#ffdad6",
+                      "on-surface": "#271717",
+                      "primary": "#b7122a",
+                      "on-primary-fixed-variant": "#92001c",
+                      "tertiary-container": "#00837c",
+                      "on-tertiary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "24px",
+                      "md": "12px",
+                      "gutter": "12px",
+                      "sm": "8px",
+                      "xs": "4px",
+                      "screen-edge": "16px",
+                      "base": "4px",
+                      "lg": "16px",
+                      "xxl": "32px"
+              },
+              "fontFamily": {
+                      "label-md": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "title-sm": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "caption": ["Inter"]
+              },
+              "fontSize": {
+                      "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface antialiased min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-background dark:bg-background border-b border-border dark:border-outline-variant w-full top-0 sticky z-50 flex justify-between items-center px-screen-edge h-14 w-full">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary dark:text-inverse-primary hover:bg-surface-container-low transition-colors rounded-full p-2 active:scale-95 duration-100">arrow_back</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary">Help &amp; Support</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="material-symbols-outlined text-primary dark:text-inverse-primary hover:bg-surface-container-low transition-colors rounded-full p-2 active:scale-95 duration-100">notifications</button>
+</div>
+</header>
+<main class="flex-grow w-full max-w-4xl mx-auto px-screen-edge py-xl">
+<!-- Hero Search Section -->
+<section class="mb-xxl text-center">
+<h2 class="font-headline-lg text-headline-lg text-text-primary mb-md">How can we help you?</h2>
+<p class="font-body-md text-body-md text-text-secondary mb-xl">Find answers to your questions or get in touch with our support team.</p>
+<div class="relative max-w-lg mx-auto">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-text-muted">search</span>
+<input class="w-full bg-surface border-none rounded-full py-4 pl-12 pr-6 font-body-md focus:ring-2 focus:ring-primary/20 transition-shadow shadow-sm" placeholder="Search for FAQs, orders, or issues..." type="text"/>
+</div>
+</section>
+<!-- Main Bento Support Options -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg mb-xxl">
+<!-- Live Chat (Primary) -->
+<button class="active-pill col-span-1 lg:col-span-2 group relative overflow-hidden bg-primary-container p-xl rounded-xl flex flex-col justify-between text-left h-48 shadow-lg">
+<div class="relative z-10">
+<span class="material-symbols-outlined text-on-primary-container text-4xl mb-md" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+<h3 class="font-title-sm text-title-sm text-on-primary-container">Live Chat</h3>
+<p class="font-caption text-caption text-on-primary-container/80 mt-1">Typical response time: <span class="font-bold">Under 2 mins</span></p>
+</div>
+<div class="flex items-center gap-2 text-on-primary-container font-label-md mt-auto relative z-10">
+                    Start Chatting <span class="material-symbols-outlined">arrow_forward</span>
+</div>
+<!-- Abstract BG Decor -->
+<div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-2xl group-hover:scale-125 transition-transform"></div>
+</button>
+<!-- Call Support -->
+<button class="active-pill bg-white border border-border p-xl rounded-xl flex flex-col justify-between text-left h-48 hover:shadow-md transition-shadow">
+<div>
+<span class="material-symbols-outlined text-secondary text-4xl mb-md">call</span>
+<h3 class="font-title-sm text-title-sm text-text-primary">Call Support</h3>
+<p class="font-caption text-caption text-text-secondary mt-1">Available 24/7 for urgent help</p>
+</div>
+<div class="flex items-center gap-2 text-primary font-label-md mt-auto">
+                    Call Now <span class="material-symbols-outlined">chevron_right</span>
+</div>
+</button>
+<!-- Raise Ticket -->
+<button class="active-pill bg-white border border-border p-xl rounded-xl flex flex-col justify-between text-left h-48 hover:shadow-md transition-shadow">
+<div>
+<span class="material-symbols-outlined text-tertiary text-4xl mb-md">confirmation_number</span>
+<h3 class="font-title-sm text-title-sm text-text-primary">Support Ticket</h3>
+<p class="font-caption text-caption text-text-secondary mt-1">Trackable formal requests</p>
+</div>
+<div class="flex items-center gap-2 text-primary font-label-md mt-auto">
+                    Raise Ticket <span class="material-symbols-outlined">chevron_right</span>
+</div>
+</button>
+<!-- Email Support -->
+<button class="active-pill bg-white border border-border p-xl rounded-xl flex flex-col justify-between text-left h-48 hover:shadow-md transition-shadow">
+<div>
+<span class="material-symbols-outlined text-primary text-4xl mb-md">mail</span>
+<h3 class="font-title-sm text-title-sm text-text-primary">Email Us</h3>
+<p class="font-caption text-caption text-text-secondary mt-1">Response within 24 hours</p>
+</div>
+<div class="flex items-center gap-2 text-primary font-label-md mt-auto">
+                    Send Email <span class="material-symbols-outlined">chevron_right</span>
+</div>
+</button>
+<!-- FAQs (Large/Bento) -->
+<button class="active-pill col-span-1 lg:col-span-1 bg-surface-container-low p-xl rounded-xl flex flex-col justify-between text-left h-48 border border-outline-variant/30">
+<div>
+<span class="material-symbols-outlined text-on-surface-variant text-4xl mb-md">help</span>
+<h3 class="font-title-sm text-title-sm text-text-primary">Help Center</h3>
+<p class="font-caption text-caption text-text-secondary mt-1">Browse through our extensive knowledge base</p>
+</div>
+<div class="flex items-center gap-2 text-primary font-label-md mt-auto">
+                    View FAQs <span class="material-symbols-outlined">chevron_right</span>
+</div>
+</button>
+</div>
+<!-- Featured FAQs -->
+<section class="mb-xxl">
+<div class="flex justify-between items-end mb-lg">
+<div>
+<h2 class="font-title-sm text-title-sm text-text-primary">Popular Questions</h2>
+<p class="font-caption text-caption text-text-secondary">Quick solutions for common issues</p>
+</div>
+<button class="text-primary font-label-md hover:underline">See all</button>
+</div>
+<div class="space-y-md">
+<details class="group bg-white border border-border rounded-xl p-md cursor-pointer transition-all hover:border-primary/30">
+<summary class="flex justify-between items-center list-none">
+<span class="font-body-md text-body-md font-semibold text-text-primary">How do I track my delivery in real-time?</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="pt-md text-text-secondary font-body-md leading-relaxed">
+                        Go to "My Deliveries" from the bottom navigation bar. Select your active order to see the real-time location of your delivery agent on the map.
+                    </div>
+</details>
+<details class="group bg-white border border-border rounded-xl p-md cursor-pointer transition-all hover:border-primary/30">
+<summary class="flex justify-between items-center list-none">
+<span class="font-body-md text-body-md font-semibold text-text-primary">What happens if my order is delayed?</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="pt-md text-text-secondary font-body-md leading-relaxed">
+                        If an order is delayed beyond the estimated time, we automatically apply a "Late Delivery Credit" to your account. You can also contact support directly via Live Chat for an immediate update.
+                    </div>
+</details>
+<details class="group bg-white border border-border rounded-xl p-md cursor-pointer transition-all hover:border-primary/30">
+<summary class="flex justify-between items-center list-none">
+<span class="font-body-md text-body-md font-semibold text-text-primary">Can I change my delivery address after ordering?</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="pt-md text-text-secondary font-body-md leading-relaxed">
+                        Address changes are possible only before the delivery agent picks up the order. Once picked up, please contact our support team immediately to see if a reroute is feasible.
+                    </div>
+</details>
+</div>
+</section>
+<!-- Illustrative Element (Atmospheric) -->
+<div class="w-full h-48 bg-surface rounded-3xl relative overflow-hidden flex items-center justify-center mb-xxl">
+<div class="absolute inset-0 opacity-10">
+<div class="w-full h-full bg-cover bg-center" data-alt="A clean, minimalist pattern of soft, rounded geometric shapes in shades of light gray and subtle red. The style is modern, corporate, and trustworthy, with high-quality gradients and a spacious, airy feel that complements a professional help center application UI." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDcXQLGEb_vkMP4phevuLsmLtAoHlUtqX_el_9-UP_8LWM9E8JSKLhJMpbjPH5H95qXbHtFGFHkdLMMz9mgK6cipF6Qe_7VNQGVk7FBQ64_xzXt446oZttGnPeLpUBnkDutaMavUuoafGoB0StyG1PpG3vlB8ofrXh_DheHpK7ySp534K_DDzVabp3nzTntUVtFnyA8zcJpvdtg3RmrcBhTU1QetuPP8FVhnwtEUcOqhao6f24Xjy22')"></div>
+</div>
+<div class="relative z-10 text-center px-lg">
+<span class="material-symbols-outlined text-primary text-5xl mb-md">sentiment_satisfied</span>
+<h4 class="font-title-sm text-title-sm text-text-primary">Still have questions?</h4>
+<p class="font-caption text-caption text-text-secondary">Our team is here for you 24/7</p>
+</div>
+</div>
+</main>
+<!-- Footer Links -->
+<footer class="w-full py-xl px-screen-edge border-t border-border mt-auto bg-white">
+<div class="max-w-4xl mx-auto flex flex-col md:flex-row justify-between items-center gap-lg">
+<div class="flex gap-lg">
+<a class="font-label-md text-label-md text-text-secondary hover:text-primary transition-colors" href="#">Terms &amp; Conditions</a>
+<a class="font-label-md text-label-md text-text-secondary hover:text-primary transition-colors" href="#">Privacy Policy</a>
+</div>
+<p class="font-caption text-caption text-text-muted">Â© 2024 Earnings App Inc. All rights reserved.</p>
+</div>
+</footer>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-16 px-4 bg-background border-t border-border z-50 md:hidden">
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="font-label-md text-label-md">Deliveries</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Earnings</span>
+</button>
+<button class="flex flex-col items-center justify-center text-primary bg-primary-fixed-dim/20 rounded-full px-4 py-1 scale-90 duration-150 ease-out">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</button>
+</nav>
+<!-- Spacer for Bottom Nav (Mobile) -->
+<div class="h-16 md:hidden"></div>
+<script>
+        // Micro-interactions for buttons
+        document.querySelectorAll('.active-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Future expansion: Handle specific routing or modals
+                console.log('Action triggered');
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Partner Dashboard - Loading State</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary": "#984800",
+                    "on-secondary-fixed-variant": "#733500",
+                    "outline-variant": "#e4bebc",
+                    "surface-container-lowest": "#ffffff",
+                    "primary": "#b7122a",
+                    "inverse-primary": "#ffb3b1",
+                    "surface-container": "#ffe9e8",
+                    "success": "#2E7D32",
+                    "on-tertiary-fixed-variant": "#00504c",
+                    "text-secondary": "#6E6E6E",
+                    "tertiary-fixed-dim": "#71d7cf",
+                    "secondary-fixed": "#ffdbc8",
+                    "on-surface-variant": "#5b403f",
+                    "on-tertiary-container": "#f3fffd",
+                    "on-background": "#271717",
+                    "surface-container-low": "#fff0ef",
+                    "outline": "#8f6f6e",
+                    "on-primary-fixed": "#410007",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "warning": "#F5A623",
+                    "primary-container": "#db313f",
+                    "on-tertiary": "#ffffff",
+                    "border": "#E5E5E5",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed": "#311300",
+                    "surface-tint": "#bb162c",
+                    "inverse-surface": "#3e2c2b",
+                    "primary-fixed": "#ffdad8",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed-variant": "#92001c",
+                    "on-primary-container": "#fffbff",
+                    "surface-bright": "#fff8f7",
+                    "surface-container-highest": "#f9dcda",
+                    "error": "#D32F2F",
+                    "surface-container-high": "#ffe1e0",
+                    "inverse-on-surface": "#ffedeb",
+                    "on-tertiary-fixed": "#00201e",
+                    "on-surface": "#271717",
+                    "primary-dark": "#C81E2A",
+                    "on-secondary": "#ffffff",
+                    "surface": "#F8F8F8",
+                    "secondary-container": "#fd811a",
+                    "background": "#fff8f7",
+                    "tertiary-container": "#00837c",
+                    "text-muted": "#9E9E9E",
+                    "on-secondary-container": "#5f2b00",
+                    "tertiary-fixed": "#8ef4eb",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#ffb689",
+                    "tertiary": "#006762",
+                    "text-primary": "#1C1C1C",
+                    "error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "12px",
+                    "xxl": "32px",
+                    "gutter": "12px",
+                    "xl": "24px",
+                    "base": "4px",
+                    "lg": "16px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "screen-edge": "16px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "title-sm": ["Inter"],
+                    "caption": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        @keyframes pulse-skeleton {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        .animate-skeleton {
+            animation: pulse-skeleton 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface" style="background-color: #FFFFFF;">
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 w-full z-50 bg-background dark:bg-on-background flex justify-between items-center px-screen-edge py-md"><div class="flex items-center gap-md"><div class="w-10 h-10 rounded-full bg-surface-container-highest animate-skeleton"></div><div class="flex flex-col"><div class="h-4 w-32 bg-surface-container-highest rounded-full animate-skeleton mb-1"></div><div class="h-3 w-20 bg-surface-container-highest/60 rounded-full animate-skeleton"></div></div></div><div class="flex gap-md"><div class="w-10 h-10 rounded-full bg-surface-container-highest animate-skeleton flex items-center justify-center"><span class="material-symbols-outlined text-outline-variant">search</span></div><div class="w-10 h-10 rounded-full bg-surface-container-highest animate-skeleton flex items-center justify-center"><span class="material-symbols-outlined text-outline-variant">notifications</span></div></div></header>
+<main class="pt-24 pb-32 px-screen-edge space-y-xl max-w-2xl mx-auto"><!-- Summary Section --><section class="space-y-md"><div class="h-5 w-32 bg-surface-container-highest rounded-full animate-skeleton"></div><div class="grid grid-cols-2 gap-md"><div class="bg-surface-container-low border border-outline-variant p-md rounded-xl space-y-md h-32 flex flex-col justify-between"><div class="w-8 h-8 rounded-lg bg-surface-container-highest animate-skeleton"></div><div class="space-y-sm"><div class="h-3 w-16 bg-surface-container-highest rounded-full animate-skeleton"></div><div class="h-5 w-24 bg-surface-container-highest rounded-full animate-skeleton"></div></div></div><div class="bg-surface-container-low border border-outline-variant p-md rounded-xl space-y-md h-32 flex flex-col justify-between"><div class="w-8 h-8 rounded-lg bg-surface-container-highest animate-skeleton"></div><div class="space-y-sm"><div class="h-3 w-16 bg-surface-container-highest rounded-full animate-skeleton"></div><div class="h-5 w-24 bg-surface-container-highest rounded-full animate-skeleton"></div></div></div></div></section><!-- Active Orders Section --><section class="space-y-md"><div class="flex items-center justify-between"><div class="h-5 w-40 bg-surface-container-highest rounded-full animate-skeleton"></div><div class="h-3 w-16 bg-surface-container-highest rounded-full animate-skeleton"></div></div><div class="bg-white border border-outline-variant rounded-xl p-md space-y-md"><div class="flex items-start gap-md"><div class="w-16 h-16 rounded-lg bg-surface-container-highest animate-skeleton shrink-0"></div><div class="flex-1 space-y-sm"><div class="h-4 w-3/4 bg-surface-container-highest rounded-full animate-skeleton"></div><div class="h-3 w-1/2 bg-surface-container-highest/60 rounded-full animate-skeleton"></div><div class="pt-base flex gap-sm"><div class="h-5 w-20 bg-surface-container-highest/40 rounded-full animate-skeleton"></div><div class="h-5 w-20 bg-surface-container-highest/40 rounded-full animate-skeleton"></div></div></div></div><div class="h-10 w-full bg-primary/10 rounded-lg animate-skeleton"></div></div></section><!-- Quick Actions --><section class="space-y-md"><div class="h-5 w-32 bg-surface-container-highest rounded-full animate-skeleton"></div><div class="grid grid-cols-4 gap-md"><div class="flex flex-col items-center gap-sm"><div class="w-12 h-12 rounded-2xl bg-surface-container-highest animate-skeleton"></div><div class="h-2 w-10 bg-surface-container-highest rounded-full animate-skeleton"></div></div><div class="flex flex-col items-center gap-sm"><div class="w-12 h-12 rounded-2xl bg-surface-container-highest animate-skeleton"></div><div class="h-2 w-10 bg-surface-container-highest rounded-full animate-skeleton"></div></div><div class="flex flex-col items-center gap-sm"><div class="w-12 h-12 rounded-2xl bg-surface-container-highest animate-skeleton"></div><div class="h-2 w-10 bg-surface-container-highest rounded-full animate-skeleton"></div></div><div class="flex flex-col items-center gap-sm"><div class="w-12 h-12 rounded-2xl bg-surface-container-highest animate-skeleton"></div><div class="h-2 w-10 bg-surface-container-highest rounded-full animate-skeleton"></div></div></div></section><!-- FAB --><div class="fixed right-6 bottom-24 z-40"><div class="w-14 h-14 bg-primary/20 rounded-2xl animate-skeleton shadow-sm flex items-center justify-center"><span class="material-symbols-outlined text-primary/40">add</span></div></div></main>
+<!-- BottomNavBar Shell -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-md py-sm bg-surface rounded-t-xl shadow-sm border-t border-outline-variant">
+<!-- Home Active -->
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1">
+<span class="material-symbols-outlined" data-weight="fill">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</div>
+<!-- Deliveries Inactive -->
+<div class="flex flex-col items-center justify-center text-text-secondary px-4 py-1 opacity-50">
+<span class="material-symbols-outlined">delivery_dining</span>
+<span class="font-label-md text-label-md">Deliveries</span>
+</div>
+<!-- Earnings Inactive -->
+<div class="flex flex-col items-center justify-center text-text-secondary px-4 py-1 opacity-50">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Earnings</span>
+</div>
+<!-- Profile Inactive -->
+<div class="flex flex-col items-center justify-center text-text-secondary px-4 py-1 opacity-50">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</div>
+</nav>
+<script>
+        // Micro-interaction: Mimic data loading finishing after 4 seconds
+        setTimeout(() => {
+            console.log("Skeleton simulation: In a real app, content would replace these blocks now.");
+            // You could toggle classes here to reveal real UI if it were present.
+        }, 4000);
+
+        // Simple scroll visibility for header
+        let lastScroll = 0;
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > lastScroll && currentScroll > 50) {
+                header.classList.add('-translate-y-full');
+                header.classList.add('transition-transform');
+            } else {
+                header.classList.remove('-translate-y-full');
+            }
+            lastScroll = currentScroll;
+        });
+    </script>
+</body></html>

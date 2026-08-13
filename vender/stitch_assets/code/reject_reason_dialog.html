@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>COZY Restaurant Partner - Reject Order</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#f0d3d2",
+                    "tertiary-fixed": "#8ef4eb",
+                    "tertiary-container": "#00837c",
+                    "surface-tint": "#bb162c",
+                    "on-tertiary-container": "#f3fffd",
+                    "inverse-surface": "#3e2c2b",
+                    "secondary-fixed-dim": "#ffb689",
+                    "inverse-primary": "#ffb3b1",
+                    "surface-container-highest": "#f9dcda",
+                    "on-secondary-container": "#5f2b00",
+                    "on-primary-fixed-variant": "#92001c",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#e4bebc",
+                    "surface-container-low": "#fff0ef",
+                    "inverse-on-surface": "#ffedeb",
+                    "secondary": "#984800",
+                    "surface-variant": "#f9dcda",
+                    "on-surface-variant": "#5b403f",
+                    "primary": "#b7122a",
+                    "on-error": "#ffffff",
+                    "on-surface": "#271717",
+                    "tertiary": "#006762",
+                    "tertiary-fixed-dim": "#71d7cf",
+                    "outline": "#8f6f6e",
+                    "text-muted": "#9E9E9E",
+                    "secondary-container": "#fd811a",
+                    "on-background": "#271717",
+                    "border": "#E5E5E5",
+                    "secondary-fixed": "#ffdbc8",
+                    "on-error-container": "#93000a",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "text-secondary": "#6E6E6E",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-container": "#fffbff",
+                    "primary-fixed": "#ffdad8",
+                    "on-primary-fixed": "#410007",
+                    "surface-container-high": "#ffe1e0",
+                    "on-primary": "#ffffff",
+                    "error": "#D32F2F",
+                    "text-primary": "#1C1C1C",
+                    "surface-bright": "#fff8f7",
+                    "on-secondary-fixed": "#311300",
+                    "surface-container": "#ffe9e8",
+                    "success": "#2E7D32",
+                    "on-secondary-fixed-variant": "#733500",
+                    "warning": "#F5A623",
+                    "on-tertiary-fixed": "#00201e",
+                    "on-tertiary": "#ffffff",
+                    "background": "#fff8f7",
+                    "primary-dark": "#C81E2A",
+                    "on-secondary": "#ffffff",
+                    "surface": "#F8F8F8",
+                    "primary-container": "#db313f",
+                    "on-tertiary-fixed-variant": "#00504c"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "24px",
+                    "sm": "8px",
+                    "md": "12px",
+                    "lg": "16px",
+                    "xxl": "32px",
+                    "base": "4px",
+                    "xs": "4px",
+                    "gutter": "12px",
+                    "screen-edge": "16px"
+            },
+            "fontFamily": {
+                    "title-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "caption": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .order-card-transition {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .modal-overlay {
+            backdrop-filter: blur(4px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md text-body-md min-h-screen">
+<!-- Top App Bar (Background Content) -->
+<header class="fixed top-0 w-full bg-surface-container-lowest border-b border-outline-variant flex items-center justify-between px-screen-edge h-16 w-full z-10">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary">menu</span>
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary">Orders</h1>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a restaurant manager in a clean white chef's coat, set against a blurred background of a modern commercial kitchen with soft warm lighting. The style is bright and professional, maintaining high-end corporate aesthetics with a clean, trustworthy atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxdZLWhRr9v-7Gmf383G64QrdvtOlDgDH9IxxqYK_ivwK5WJwN8GWh_yorikKTGe1IyvmjPjBZbB0XhzczBFh-_WBd_tYj1c89VWJcofNAQqYds1uMgqgMHN_Aa260Xz03sGgbrx8qQrZXQvtUdELM9Tk8ztJb6M0bdUZf5yYA2BdTkliOC4qxFPL3QAJz7e8jxG4AXlxXFfV07rhzpjXgdfdOYNAf013FDzChKuiUwvz4wefcpJp4nK7qGOxkQttPxcgMXnMY2KY"/>
+</div>
+</div>
+</header>
+<!-- Main Content (Background Content) -->
+<main class="pt-20 pb-24 px-screen-edge max-w-4xl mx-auto opacity-40 select-none pointer-events-none">
+<div class="space-y-lg">
+<!-- Active Order Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-lg shadow-sm">
+<div class="flex justify-between items-start mb-md">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">ORDER ID</p>
+<h2 class="font-title-sm text-title-sm text-on-surface">#4920</h2>
+</div>
+<span class="bg-warning/20 text-on-secondary-container px-3 py-1 rounded-full font-label-md text-label-md">Pending</span>
+</div>
+<div class="flex items-center gap-md mb-lg">
+<div class="w-12 h-12 rounded-lg overflow-hidden bg-surface-variant">
+<img class="w-full h-full object-cover" data-alt="A high-quality, appetite-driven photograph of a gourmet cheeseburger with melting cheddar, fresh lettuce, and ripe tomatoes on a toasted brioche bun. The lighting is soft and warm, highlighting the textures of the food against a clean, neutral background in a modern food-app style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPmrdJUfUTxyH7Gl8H9Ge4mBlX93Td8KkAVobn_kd5XyotPvY1t4lMpBNbM7ezK2smaIIOJZV0Iido1Gp8hAZYROcQOcMBVtkiqHGTaidnJwJqibQdYUR7q1Qoh5L-WWwS7UXLwSsDxpQECh_xwMojctl-Z8fi1sEo1vRuzSUs4mh3UvG_aMl2W0cbG41eMoAgVsWDayq7AsdIUjnWKSMOlxl6QyGpcDsE3hyBmQmUTLTtWn5xEuC3_KxABceJUlKP4sWZFi1RvRA"/>
+</div>
+<div>
+<p class="font-title-sm text-title-sm">2x Classic Cheese Burger</p>
+<p class="font-caption text-caption text-on-surface-variant">Extra Cheese, No Onions</p>
+</div>
+</div>
+<div class="flex gap-md">
+<button class="flex-1 py-3 bg-primary text-on-primary rounded-lg font-label-md text-label-md">Accept Order</button>
+<button class="flex-1 py-3 border border-primary text-primary rounded-lg font-label-md text-label-md">Reject</button>
+</div>
+</div>
+<!-- Other Orders for Context -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-lg shadow-sm opacity-50">
+<div class="flex justify-between items-start mb-md">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">ORDER ID</p>
+<h2 class="font-title-sm text-title-sm text-on-surface">#4919</h2>
+</div>
+<span class="bg-success/20 text-success px-3 py-1 rounded-full font-label-md text-label-md">Preparing</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Reject Order Dialog Overlay -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center p-screen-edge modal-overlay bg-on-surface/40">
+<div class="bg-surface-container-lowest w-full max-w-md rounded-xl shadow-xl overflow-hidden scale-98 animate-in fade-in zoom-in duration-200">
+<!-- Modal Header -->
+<div class="px-xl pt-xl pb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Reject Order #4920</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">Please select a reason for rejecting this order. This help us improve the service.</p>
+</div>
+<!-- Modal Content (Options) -->
+<div class="px-xl py-md space-y-md">
+<form class="space-y-sm" id="rejectForm">
+<label class="flex items-center p-md rounded-lg border border-outline-variant hover:bg-surface-container-low cursor-pointer transition-colors group">
+<input class="w-5 h-5 text-primary focus:ring-primary border-outline-variant" name="reason" type="radio" value="stock"/>
+<span class="ml-md font-title-sm text-title-sm text-on-surface">Item Out of Stock</span>
+</label>
+<label class="flex items-center p-md rounded-lg border border-outline-variant hover:bg-surface-container-low cursor-pointer transition-colors group">
+<input class="w-5 h-5 text-primary focus:ring-primary border-outline-variant" name="reason" type="radio" value="busy"/>
+<span class="ml-md font-title-sm text-title-sm text-on-surface">Restaurant Busy</span>
+</label>
+<label class="flex items-center p-md rounded-lg border border-outline-variant hover:bg-surface-container-low cursor-pointer transition-colors group">
+<input class="w-5 h-5 text-primary focus:ring-primary border-outline-variant" name="reason" type="radio" value="closed"/>
+<span class="ml-md font-title-sm text-title-sm text-on-surface">Kitchen Closed</span>
+</label>
+<label class="flex items-center p-md rounded-lg border border-outline-variant hover:bg-surface-container-low cursor-pointer transition-colors group">
+<input class="w-5 h-5 text-primary focus:ring-primary border-outline-variant" name="reason" type="radio" value="delivery"/>
+<span class="ml-md font-title-sm text-title-sm text-on-surface">Delivery Partner Unavailable</span>
+</label>
+<label class="flex items-center p-md rounded-lg border border-outline-variant hover:bg-surface-container-low cursor-pointer transition-colors group">
+<input class="w-5 h-5 text-primary focus:ring-primary border-outline-variant" name="reason" type="radio" value="other"/>
+<span class="ml-md font-title-sm text-title-sm text-on-surface">Other</span>
+</label>
+<!-- Text Field -->
+<div class="mt-lg">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs" for="comments">Additional comments (Optional)</label>
+<textarea class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-md font-body-md text-body-md focus:ring-2 focus:ring-primary focus:border-transparent outline-none resize-none placeholder:text-outline" id="comments" placeholder="Write more details here..." rows="3"></textarea>
+</div>
+</form>
+</div>
+<!-- Modal Footer (Actions) -->
+<div class="p-xl bg-surface-container-low flex flex-col sm:flex-row gap-md">
+<button class="flex-1 py-3 px-xl border border-outline text-on-surface-variant rounded-lg font-label-md text-label-md hover:bg-surface-container-high transition-all active:scale-95" onclick="window.history.back()">
+                    Cancel
+                </button>
+<button class="flex-1 py-3 px-xl bg-[#E23744] text-white rounded-lg font-label-md text-label-md hover:bg-primary transition-all active:scale-95 shadow-md" form="rejectForm" type="submit">
+                    Submit Rejection
+                </button>
+</div>
+</div>
+</div>
+<!-- Navigation (Suppressed/Hidden as per Transactional Task mandate, but included BottomNavBar definition for potential state shifts if this were a full flow) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-2 pb-2 bg-surface-container-lowest border-t border-outline-variant opacity-20 pointer-events-none">
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-md text-label-md">Orders</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">restaurant_menu</span>
+<span class="font-label-md text-label-md">Menu</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Earnings</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</div>
+</nav>
+<script>
+        // Simple Interaction logic for demo
+        document.getElementById('rejectForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const selectedReason = document.querySelector('input[name="reason"]:checked');
+            if(!selectedReason) {
+                alert('Please select a reason for rejection');
+                return;
+            }
+            
+            // Interaction feedback
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Submitting...';
+            btn.classList.add('opacity-80', 'pointer-events-none');
+            
+            setTimeout(() => {
+                alert('Order #4920 has been rejected.');
+                // In a real app: window.location.reload() or UI state update
+            }, 1000);
+        });
+
+        // Toggle selected styling for radio parent containers
+        const radios = document.querySelectorAll('input[name="reason"]');
+        radios.forEach(radio => {
+            radio.addEventListener('change', () => {
+                radios.forEach(r => r.closest('label').classList.remove('border-primary', 'bg-surface-container-high'));
+                if(radio.checked) {
+                    radio.closest('label').classList.add('border-primary', 'bg-surface-container-high');
+                }
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Address Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#271717",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#00504c",
+                        "tertiary-fixed-dim": "#71d7cf",
+                        "border": "#E5E5E5",
+                        "on-background": "#271717",
+                        "surface-container-low": "#fff0ef",
+                        "outline": "#8f6f6e",
+                        "on-primary-fixed-variant": "#92001c",
+                        "secondary": "#984800",
+                        "on-primary-container": "#fffbff",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#3e2c2b",
+                        "primary": "#b7122a",
+                        "text-secondary": "#6E6E6E",
+                        "surface": "#F8F8F8",
+                        "on-secondary": "#ffffff",
+                        "text-primary": "#1C1C1C",
+                        "on-primary-fixed": "#410007",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#ffb3b1",
+                        "secondary-container": "#fd811a",
+                        "surface-container-high": "#ffe1e0",
+                        "surface-variant": "#f9dcda",
+                        "tertiary-container": "#00837c",
+                        "surface-container-highest": "#f9dcda",
+                        "surface-tint": "#bb162c",
+                        "secondary-fixed-dim": "#ffb689",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#5b403f",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#733500",
+                        "on-tertiary-fixed": "#00201e",
+                        "on-secondary-fixed": "#311300",
+                        "error": "#D32F2F",
+                        "surface-container": "#ffe9e8",
+                        "on-tertiary-container": "#f3fffd",
+                        "tertiary": "#006762",
+                        "text-muted": "#9E9E9E",
+                        "tertiary-fixed": "#8ef4eb",
+                        "primary-container": "#db313f",
+                        "primary-dark": "#C81E2A",
+                        "inverse-on-surface": "#ffedeb",
+                        "surface-bright": "#fff8f7",
+                        "background": "#fff8f7",
+                        "surface-dim": "#f0d3d2",
+                        "secondary-fixed": "#ffdbc8",
+                        "on-secondary-container": "#5f2b00",
+                        "primary-fixed": "#ffdad8",
+                        "outline-variant": "#e4bebc",
+                        "success": "#2E7D32",
+                        "inverse-primary": "#ffb3b1",
+                        "warning": "#F5A623",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "16px",
+                        "xxl": "32px",
+                        "md": "12px",
+                        "xl": "24px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "screen-edge": "16px",
+                        "gutter": "12px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "title-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "caption": ["Inter"],
+                        "body-md": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-interaction:active { transform: scale(0.95); transition: transform 0.1s; }
+        .input-focus-ring:focus { outline: none; border-color: #b7122a; ring: 2px; ring-color: #ffdad8; }
+        .map-gradient-overlay {
+            background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(0,0,0,0.1) 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-lowest text-on-surface min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface-container-lowest border-b border-outline-variant flex items-center px-screen-edge h-14">
+<button class="mr-4 active-interaction text-primary">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-on-surface">Address Details</h1>
+</header>
+<main class="flex-grow pt-14 pb-20 px-screen-edge">
+<!-- Map Preview Card -->
+<section class="mt-xl">
+<div class="relative w-full aspect-video rounded-xl overflow-hidden shadow-sm border border-outline-variant group">
+<div class="absolute inset-0 bg-surface-variant flex items-center justify-center" data-alt="A clean, minimalist vector map illustration of a bustling urban city center with simplified street grids, building outlines, and a prominent red location pin in the center. The style is professional and corporate, using a palette of soft grays, whites, and vibrant primary red accents for the marker. Lighting is even and bright, evoking a high-quality logistics application interface." data-location="Mumbai City Center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD7RRChqb7zjfzfo_YYL_OKayAEo520jSeHdjHAoQhwWeAJZxaWIzPLKZTNvtH9YodOG44inxtH9DVpomdOa8Bb1b4HmfS76_w1wuJhORgXGOH6McLiYgj6HCqQ0fJmZl7-4xxd8z71sFJ0sBQxSzDbAt7tMJCB8SsGqJDth5bdiFewtTLbLY7-g1q3xoG9ZpYLRpHtmt3jTeAlo9axd5belhTClh8rA7vksGKmsjKQroeQcdO7Dk9w')">
+</div>
+<div class="absolute inset-0 map-gradient-overlay"></div>
+<div class="absolute bottom-md right-md">
+<button class="bg-primary text-on-primary px-lg py-sm rounded-full flex items-center gap-xs shadow-lg active-interaction">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">my_location</span>
+<span class="font-label-md text-label-md">Use Current Location</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Form Section -->
+<section class="mt-xxl space-y-xl">
+<!-- Current Address -->
+<div class="space-y-sm">
+<label class="block font-title-sm text-title-sm text-on-surface-variant">Current Address</label>
+<textarea class="w-full bg-surface border border-outline-variant rounded-xl p-md font-body-md text-body-md focus:border-primary focus:ring-1 focus:ring-primary-fixed outline-none transition-all" placeholder="House No, Building Name, Street" rows="3"></textarea>
+</div>
+<!-- Asymmetric Bento Grid for City/State/Pincode -->
+<div class="grid grid-cols-2 gap-md">
+<div class="col-span-2 space-y-sm">
+<label class="block font-title-sm text-title-sm text-on-surface-variant">State</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface border border-outline-variant rounded-xl px-md py-3 font-body-md text-body-md focus:border-primary focus:ring-1 focus:ring-primary-fixed outline-none transition-all">
+<option>Select State</option>
+<option>Maharashtra</option>
+<option>Karnataka</option>
+<option>Delhi</option>
+</select>
+<span class="material-symbols-outlined absolute right-md top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+</div>
+<div class="space-y-sm">
+<label class="block font-title-sm text-title-sm text-on-surface-variant">City</label>
+<input class="w-full bg-surface border border-outline-variant rounded-xl px-md py-3 font-body-md text-body-md focus:border-primary focus:ring-1 focus:ring-primary-fixed outline-none transition-all" placeholder="e.g. Mumbai" type="text"/>
+</div>
+<div class="space-y-sm">
+<label class="block font-title-sm text-title-sm text-on-surface-variant">Pincode</label>
+<input class="w-full bg-surface border border-outline-variant rounded-xl px-md py-3 font-body-md text-body-md focus:border-primary focus:ring-1 focus:ring-primary-fixed outline-none transition-all" placeholder="6-digits" type="number"/>
+</div>
+</div>
+</section>
+<!-- Decorative Info Chip -->
+<div class="mt-xl p-md bg-surface-container-low rounded-xl border border-outline-variant flex items-start gap-md">
+<span class="material-symbols-outlined text-primary">info</span>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Providing accurate address details helps us verify your location faster for the onboarding process.
+            </p>
+</div>
+</main>
+<!-- Bottom Action CTA -->
+<footer class="fixed bottom-0 w-full bg-surface-container-lowest border-t border-outline-variant p-screen-edge z-50">
+<button class="w-full bg-primary text-on-primary h-12 rounded-xl font-title-sm text-title-sm flex items-center justify-center active-interaction shadow-md">
+            Continue
+        </button>
+</footer>
+<!-- BottomNavBar (Hidden per instructions for transactional screen) -->
+<!-- Suppressed: BottomNavBar -->
+<script>
+        // Simple micro-interaction for input fields
+        document.querySelectorAll('input, textarea, select').forEach(el => {
+            el.addEventListener('focus', () => {
+                el.parentElement.classList.add('scale-[1.01]');
+                el.parentElement.style.transition = 'transform 0.2s ease';
+            });
+            el.addEventListener('blur', () => {
+                el.parentElement.classList.remove('scale-[1.01]');
+            });
+        });
+    </script>
+</body></html>

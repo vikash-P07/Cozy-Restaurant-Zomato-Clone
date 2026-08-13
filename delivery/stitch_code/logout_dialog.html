@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#e4bebc",
+                    "secondary-fixed-dim": "#ffb689",
+                    "surface-dim": "#f0d3d2",
+                    "secondary-fixed": "#ffdbc8",
+                    "on-primary-container": "#fffbff",
+                    "primary-fixed": "#ffdad8",
+                    "border": "#E5E5E5",
+                    "inverse-surface": "#3e2c2b",
+                    "tertiary": "#006762",
+                    "secondary": "#984800",
+                    "inverse-on-surface": "#ffedeb",
+                    "error": "#D32F2F",
+                    "surface-container-low": "#fff0ef",
+                    "primary-container": "#db313f",
+                    "secondary-container": "#fd811a",
+                    "text-primary": "#1C1C1C",
+                    "tertiary-fixed-dim": "#71d7cf",
+                    "on-primary": "#ffffff",
+                    "surface-container-high": "#ffe1e0",
+                    "background": "#fff8f7",
+                    "on-tertiary-container": "#f3fffd",
+                    "text-secondary": "#6E6E6E",
+                    "on-secondary-fixed-variant": "#733500",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-container": "#5f2b00",
+                    "surface": "#F8F8F8",
+                    "surface-variant": "#f9dcda",
+                    "on-surface-variant": "#5b403f",
+                    "on-background": "#271717",
+                    "surface-container-highest": "#f9dcda",
+                    "success": "#2E7D32",
+                    "surface-container": "#ffe9e8",
+                    "surface-tint": "#bb162c",
+                    "on-secondary-fixed": "#311300",
+                    "on-tertiary-fixed": "#00201e",
+                    "outline": "#8f6f6e",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed": "#8ef4eb",
+                    "warning": "#F5A623",
+                    "primary-dark": "#C81E2A",
+                    "inverse-primary": "#ffb3b1",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "on-tertiary-fixed-variant": "#00504c",
+                    "text-muted": "#9E9E9E",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#fff8f7",
+                    "on-primary-fixed": "#410007",
+                    "error-container": "#ffdad6",
+                    "on-surface": "#271717",
+                    "primary": "#b7122a",
+                    "on-primary-fixed-variant": "#92001c",
+                    "tertiary-container": "#00837c",
+                    "on-tertiary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "24px",
+                    "md": "12px",
+                    "gutter": "12px",
+                    "sm": "8px",
+                    "xs": "4px",
+                    "screen-edge": "16px",
+                    "base": "4px",
+                    "lg": "16px",
+                    "xxl": "32px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "title-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "caption": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        
+        /* Custom Bottom Sheet Animation */
+        .bottom-sheet-transition {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .backdrop-transition {
+            transition: opacity 0.3s linear;
+        }
+        
+        .hidden-sheet {
+            transform: translateY(100%);
+        }
+        .visible-sheet {
+            transform: translateY(0);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md text-body-md overflow-hidden">
+<!-- Header Section (Simulating Page Content) -->
+<header class="bg-background border-b border-border sticky top-0 w-full z-10">
+<div class="flex justify-between items-center px-screen-edge h-14">
+<span class="font-headline-md text-headline-md font-bold text-primary">Earnings</span>
+<div class="flex gap-4">
+<button class="material-symbols-outlined text-primary hover:bg-surface-container-low p-2 rounded-full transition-colors" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-primary hover:bg-surface-container-low p-2 rounded-full transition-colors" data-icon="menu">menu</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas (Background content to show the overlay effect) -->
+<main class="p-screen-edge space-y-xl h-screen">
+<section class="bg-surface border border-border p-lg rounded-xl">
+<div class="flex items-center justify-between mb-md">
+<h2 class="font-title-sm text-title-sm text-text-primary">Total Balance</h2>
+<span class="text-success font-bold text-headline-md">$2,450.80</span>
+</div>
+<div class="h-32 rounded-lg bg-surface-container flex items-center justify-center border border-dashed border-outline">
+<span class="text-on-surface-variant font-label-md text-label-md">Weekly Performance Graph</span>
+</div>
+</section>
+<!-- Dummy Interaction Points -->
+<div class="grid grid-cols-2 gap-md">
+<div class="bg-surface-container-low p-lg rounded-xl flex flex-col items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-label-md text-label-md">Payouts</span>
+</div>
+<div class="bg-surface-container-low p-lg rounded-xl flex flex-col items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="history">history</span>
+<span class="font-label-md text-label-md">History</span>
+</div>
+</div>
+<!-- Trigger Button for Demo -->
+<div class="pt-xl text-center">
+<button class="bg-primary text-on-primary px-xl py-md rounded-full font-label-md text-label-md shadow-md active:scale-95 duration-100 transition-all" onclick="toggleLogoutSheet()">
+                Trigger Logout Dialog
+            </button>
+</div>
+</main>
+<!-- OVERLAY COMPONENT: Bottom Sheet / Dialog -->
+<div class="fixed inset-0 bg-black/40 backdrop-transition opacity-0 pointer-events-none z-[60]" id="logout-backdrop" onclick="toggleLogoutSheet()"></div>
+<div class="fixed bottom-0 left-0 w-full bg-background rounded-t-[28px] shadow-2xl z-[70] bottom-sheet-transition hidden-sheet md:max-w-md md:left-1/2 md:-translate-x-1/2 md:bottom-md md:rounded-xl" id="logout-sheet">
+<!-- Drag Handle for Mobile -->
+<div class="w-full flex justify-center pt-md pb-xs md:hidden">
+<div class="w-8 h-1 bg-outline-variant rounded-full"></div>
+</div>
+<div class="px-screen-edge pt-md pb-xl space-y-xl">
+<div class="text-center space-y-xs">
+<div class="w-12 h-12 bg-error-container text-on-error-container rounded-full flex items-center justify-center mx-auto mb-md">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-text-primary">Logout from account?</h3>
+<p class="font-body-md text-body-md text-text-secondary px-md">
+                    Are you sure you want to log out? Choose how you'd like to end your session.
+                </p>
+</div>
+<div class="space-y-sm">
+<!-- Action: Logout Current Device -->
+<button class="w-full flex items-center gap-lg p-lg bg-surface hover:bg-surface-container-high transition-colors rounded-xl border border-border group active:scale-[0.98]">
+<div class="w-10 h-10 rounded-full bg-primary-fixed-dim/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="smartphone">smartphone</span>
+</div>
+<div class="text-left flex-1">
+<span class="block font-label-md text-label-md text-text-primary">Logout Current Device</span>
+<span class="block font-caption text-caption text-text-muted">Exit from this phone only</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant" data-icon="chevron_right">chevron_right</span>
+</button>
+<!-- Action: Logout All Devices -->
+<button class="w-full flex items-center gap-lg p-lg bg-surface hover:bg-surface-container-high transition-colors rounded-xl border border-border group active:scale-[0.98]">
+<div class="w-10 h-10 rounded-full bg-secondary-container/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="devices">devices</span>
+</div>
+<div class="text-left flex-1">
+<span class="block font-label-md text-label-md text-text-primary">Logout All Devices</span>
+<span class="block font-caption text-caption text-text-muted">Ends all active sessions globally</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant" data-icon="chevron_right">chevron_right</span>
+</button>
+<!-- Action: Cancel -->
+<button class="w-full py-md font-label-md text-label-md text-primary hover:bg-surface-container-low rounded-full transition-all mt-md active:scale-95" onclick="toggleLogoutSheet()">
+                    Cancel
+                </button>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation (Shared Component) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-16 px-4 bg-background border-t border-border z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span>
+<span class="font-label-md text-label-md">Deliveries</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary bg-primary-fixed-dim/20 rounded-full px-4 py-1 active:scale-90 duration-150 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="payments" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-label-md text-label-md">Earnings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        function toggleLogoutSheet() {
+            const sheet = document.getElementById('logout-sheet');
+            const backdrop = document.getElementById('logout-backdrop');
+            
+            if (sheet.classList.contains('hidden-sheet')) {
+                sheet.classList.remove('hidden-sheet');
+                sheet.classList.add('visible-sheet');
+                backdrop.classList.remove('opacity-0', 'pointer-events-none');
+                backdrop.classList.add('opacity-100');
+            } else {
+                sheet.classList.add('hidden-sheet');
+                sheet.classList.remove('visible-sheet');
+                backdrop.classList.add('opacity-0', 'pointer-events-none');
+                backdrop.classList.remove('opacity-100');
+            }
+        }
+
+        // Initialize with sheet open for visual confirmation of the prompt's request
+        window.onload = () => {
+            setTimeout(toggleLogoutSheet, 500);
+        };
+    </script>
+</body></html>

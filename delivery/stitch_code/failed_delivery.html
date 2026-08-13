@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Delivery Details - Failed Delivery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#bb162c",
+                    "on-tertiary-fixed": "#00201e",
+                    "surface-container-highest": "#f9dcda",
+                    "inverse-surface": "#3e2c2b",
+                    "secondary-container": "#fd811a",
+                    "primary-container": "#db313f",
+                    "surface": "#F8F8F8",
+                    "on-secondary-fixed": "#311300",
+                    "on-background": "#271717",
+                    "outline-variant": "#e4bebc",
+                    "error": "#D32F2F",
+                    "background": "#fff8f7",
+                    "inverse-on-surface": "#ffedeb",
+                    "surface-bright": "#fff8f7",
+                    "tertiary-fixed-dim": "#71d7cf",
+                    "tertiary-fixed": "#8ef4eb",
+                    "on-tertiary": "#ffffff",
+                    "warning": "#F5A623",
+                    "tertiary": "#006762",
+                    "primary-dark": "#C81E2A",
+                    "tertiary-container": "#00837c",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "surface-container-high": "#ffe1e0",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#fffbff",
+                    "on-secondary-fixed-variant": "#733500",
+                    "error-container": "#ffdad6",
+                    "primary-fixed": "#ffdad8",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#ffb689",
+                    "on-primary": "#ffffff",
+                    "primary": "#b7122a",
+                    "surface-dim": "#f0d3d2",
+                    "surface-container-low": "#fff0ef",
+                    "on-surface-variant": "#5b403f",
+                    "surface-container": "#ffe9e8",
+                    "on-primary-fixed-variant": "#92001c",
+                    "on-primary-fixed": "#410007",
+                    "text-secondary": "#6E6E6E",
+                    "inverse-primary": "#ffb3b1",
+                    "on-secondary-container": "#5f2b00",
+                    "on-tertiary-container": "#f3fffd",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "secondary-fixed": "#ffdbc8",
+                    "text-primary": "#1C1C1C",
+                    "outline": "#8f6f6e",
+                    "on-tertiary-fixed-variant": "#00504c",
+                    "border": "#E5E5E5",
+                    "on-surface": "#271717",
+                    "text-muted": "#9E9E9E",
+                    "success": "#2E7D32",
+                    "secondary": "#984800",
+                    "surface-variant": "#f9dcda"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "screen-edge": "16px",
+                    "base": "4px",
+                    "xs": "4px",
+                    "xl": "24px",
+                    "gutter": "12px",
+                    "sm": "8px",
+                    "md": "12px",
+                    "lg": "16px",
+                    "xxl": "32px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "title-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "caption": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "headline-md-mobile": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["20px", {"lineHeight": "28px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .radio-custom:checked + label {
+            border-color: #b7122a;
+            background-color: #fff0ef;
+        }
+        .radio-custom:checked + label .radio-indicator {
+            border-color: #b7122a;
+            background-color: #b7122a;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+<!-- Top App Bar -->
+<header class="w-full top-0 sticky bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline z-40">
+<div class="flex items-center justify-between px-screen-edge h-14 w-full">
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-container-high transition-colors active:scale-95 duration-100 p-1 rounded-full">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed">arrow_back</span>
+</button>
+<h1 class="font-headline-md-mobile text-headline-md-mobile text-primary dark:text-primary-fixed">Delivery Details</h1>
+</div>
+<button class="hover:bg-surface-container-high transition-colors active:scale-95 duration-100 p-1 rounded-full">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed">help</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow px-screen-edge py-xl pb-32">
+<!-- Status Header -->
+<div class="mb-xl text-center">
+<div class="inline-flex items-center justify-center w-16 h-16 bg-error-container rounded-full mb-md">
+<span class="material-symbols-outlined text-error text-[32px]">report_problem</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile mb-xs">Unable to deliver?</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Please provide a reason for the failed delivery attempt. This will be shared with the restaurant and customer.</p>
+</div>
+<!-- Order Snapshot Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md mb-xl flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-cover bg-center overflow-hidden shrink-0" data-alt="A macro close-up of a premium delivery paper bag with a clean, red brand logo. The lighting is soft and professional, emphasizing a modern corporate delivery service aesthetic. The background is a clean white kitchen surface, conveying reliability and high-quality logistics standards." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBBy4vOQwTniSG5n8cTWFqpav7_O-Rrdr3JZ6ov8PJjfDtBFFcYcU8kP9RwKP_0eWp782hm_eWb7fkB4lMXquQyJjf3QIe6KPYkJ3TMYX55mpSFZFUfPZ5qY3BJH88Hoqit-w7UDGADeCq4xnYz-Q0-O9IT09ZctrnOOSuHvHAgR2quIMeu30dXU0x3q30ZJO70nx9DWHC9IaAmdOFH0wSLZMngvA9E-JIq5c2T5pAAPCxyqUrSI8mp')">
+</div>
+<div>
+<p class="font-label-md text-label-md">Order #88321</p>
+<p class="font-caption text-caption text-on-surface-variant">2 Items â¢ Starbucks Coffee</p>
+</div>
+</div>
+<!-- Reason Selection -->
+<div class="space-y-md">
+<h3 class="font-title-sm text-title-sm px-xs">Select Reason</h3>
+<div class="grid gap-md">
+<!-- Reason Item 1 -->
+<div class="relative">
+<input checked="" class="hidden radio-custom" id="reason1" name="failed_reason" type="radio" value="not_available"/>
+<label class="flex items-center justify-between p-lg border border-outline-variant rounded-xl cursor-pointer hover:bg-surface-container transition-all active:scale-[0.98] duration-100 bg-surface-container-lowest" for="reason1">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant">person_off</span>
+<span class="font-body-md text-body-md">Customer Not Available</span>
+</div>
+<div class="radio-indicator w-5 h-5 rounded-full border-2 border-outline flex items-center justify-center">
+<div class="w-2.5 h-2.5 rounded-full bg-white"></div>
+</div>
+</label>
+</div>
+<!-- Reason Item 2 -->
+<div class="relative">
+<input class="hidden radio-custom" id="reason2" name="failed_reason" type="radio" value="wrong_address"/>
+<label class="flex items-center justify-between p-lg border border-outline-variant rounded-xl cursor-pointer hover:bg-surface-container transition-all active:scale-[0.98] duration-100 bg-surface-container-lowest" for="reason2">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant">wrong_location</span>
+<span class="font-body-md text-body-md">Wrong Address</span>
+</div>
+<div class="radio-indicator w-5 h-5 rounded-full border-2 border-outline flex items-center justify-center">
+<div class="w-2.5 h-2.5 rounded-full bg-white"></div>
+</div>
+</label>
+</div>
+<!-- Reason Item 3 -->
+<div class="relative">
+<input class="hidden radio-custom" id="reason3" name="failed_reason" type="radio" value="cancelled"/>
+<label class="flex items-center justify-between p-lg border border-outline-variant rounded-xl cursor-pointer hover:bg-surface-container transition-all active:scale-[0.98] duration-100 bg-surface-container-lowest" for="reason3">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant">cancel</span>
+<span class="font-body-md text-body-md">Order Cancelled</span>
+</div>
+<div class="radio-indicator w-5 h-5 rounded-full border-2 border-outline flex items-center justify-center">
+<div class="w-2.5 h-2.5 rounded-full bg-white"></div>
+</div>
+</label>
+</div>
+<!-- Reason Item 4 -->
+<div class="relative">
+<input class="hidden radio-custom" id="reason4" name="failed_reason" type="radio" value="other"/>
+<label class="flex items-center justify-between p-lg border border-outline-variant rounded-xl cursor-pointer hover:bg-surface-container transition-all active:scale-[0.98] duration-100 bg-surface-container-lowest" for="reason4">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant">more_horiz</span>
+<span class="font-body-md text-body-md">Other</span>
+</div>
+<div class="radio-indicator w-5 h-5 rounded-full border-2 border-outline flex items-center justify-center">
+<div class="w-2.5 h-2.5 rounded-full bg-white"></div>
+</div>
+</label>
+</div>
+</div>
+</div>
+<!-- Additional Note -->
+<div class="mt-xl">
+<label class="block font-title-sm text-title-sm px-xs mb-sm">Additional Details (Optional)</label>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl p-md font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none min-h-[100px]" placeholder="Explain why the delivery could not be completed..."></textarea>
+</div>
+<!-- Primary Action -->
+<div class="mt-xxl">
+<button class="w-full h-12 bg-primary text-on-primary font-label-md rounded-xl shadow-lg hover:bg-primary-dark transition-all active:scale-95 duration-100 flex items-center justify-center gap-sm">
+                Submit Report
+            </button>
+<button class="w-full mt-md h-12 bg-transparent text-primary font-label-md rounded-xl border border-primary hover:bg-surface-container-high transition-all active:scale-95 duration-100">
+                Cancel
+            </button>
+</div>
+</main>
+<!-- Bottom Nav Bar -->
+<nav class="fixed bottom-0 left-0 right-0 flex justify-around items-center px-2 py-2 w-full pb-safe bg-surface dark:bg-surface-container-lowest border-t border-outline-variant dark:border-outline shadow-lg z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all active:scale-90 duration-200 px-4 py-1.5" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-1.5 transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">directions_bike</span>
+<span class="font-label-md text-label-md">Deliveries</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all active:scale-90 duration-200 px-4 py-1.5" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Earnings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all active:scale-90 duration-200 px-4 py-1.5" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for the submit button
+        document.querySelector('button.bg-primary').addEventListener('click', function() {
+            const btn = this;
+            const originalContent = btn.innerHTML;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Processing...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = '<span class="material-symbols-outlined">check_circle</span> Submitted';
+                btn.classList.replace('bg-primary', 'bg-success');
+                setTimeout(() => {
+                    alert('Delivery report submitted successfully.');
+                    btn.innerHTML = originalContent;
+                    btn.classList.replace('bg-success', 'bg-primary');
+                    btn.disabled = false;
+                }, 1000);
+            }, 1500);
+        });
+    </script>
+</body></html>

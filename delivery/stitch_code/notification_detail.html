@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Notification Detail - Delivery Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#ffe9e8",
+                    "error-container": "#ffdad6",
+                    "tertiary-container": "#00837c",
+                    "surface-tint": "#bb162c",
+                    "on-tertiary-container": "#f3fffd",
+                    "on-background": "#271717",
+                    "surface-container-highest": "#f9dcda",
+                    "on-primary-container": "#fffbff",
+                    "on-tertiary-fixed": "#00201e",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#fff0ef",
+                    "secondary-container": "#fd811a",
+                    "inverse-primary": "#ffb3b1",
+                    "on-secondary-fixed-variant": "#733500",
+                    "on-surface": "#271717",
+                    "on-secondary-fixed": "#311300",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "on-tertiary": "#ffffff",
+                    "surface": "#F8F8F8",
+                    "text-secondary": "#6E6E6E",
+                    "text-muted": "#9E9E9E",
+                    "on-tertiary-fixed-variant": "#00504c",
+                    "on-surface-variant": "#5b403f",
+                    "on-primary-fixed-variant": "#92001c",
+                    "surface-variant": "#f9dcda",
+                    "border": "#E5E5E5",
+                    "secondary-fixed-dim": "#ffb689",
+                    "primary-dark": "#C81E2A",
+                    "outline": "#8f6f6e",
+                    "tertiary-fixed": "#8ef4eb",
+                    "primary-fixed": "#ffdad8",
+                    "error": "#D32F2F",
+                    "warning": "#F5A623",
+                    "success": "#2E7D32",
+                    "tertiary-fixed-dim": "#71d7cf",
+                    "surface-container-high": "#ffe1e0",
+                    "secondary": "#984800",
+                    "surface-dim": "#f0d3d2",
+                    "on-secondary-container": "#5f2b00",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#410007",
+                    "inverse-on-surface": "#ffedeb",
+                    "tertiary": "#006762",
+                    "primary-container": "#db313f",
+                    "background": "#fff8f7",
+                    "primary": "#b7122a",
+                    "inverse-surface": "#3e2c2b",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed": "#ffdbc8",
+                    "surface-bright": "#fff8f7",
+                    "text-primary": "#1C1C1C",
+                    "outline-variant": "#e4bebc"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xxl": "32px",
+                    "lg": "16px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "screen-edge": "16px",
+                    "md": "12px",
+                    "gutter": "12px",
+                    "xl": "24px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "title-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "caption": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff; /* Pure white as requested */
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .animate-pop-in {
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen text-on-surface">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-background dark:bg-background z-50">
+<div class="flex justify-between items-center px-screen-edge h-16 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform duration-150 p-2 hover:bg-surface-variant/50 rounded-full">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md-mobile md:text-headline-md text-primary">Notification Detail</h1>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a friendly delivery agent wearing a red uniform polo shirt. The lighting is bright and airy with a clean corporate background, reflecting a trustworthy and reliable service persona for Delivery Pro. The image has a polished, high-end feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwn4REd0IvxLKKsaqNuwle1KGs9k8rNLeKspOjVGoT2DM524roxVW_RtMNLK3M-SQWNcOcaeNqukWZ_5EI8chqBokNAflVOD6B_he4OvckX3ZnGXfQ6_F1Eaij2rLRe13OHyPBTffJKOWn1j4t132ZI-w1enWoC6QIGFrWRqibXPSiGzxMmfNzpba8FBnQEN7nIWGh_Gg8l_5gJR7BDy7r-R9SF4VO3OPFn1wabaWCOexhRK8_xCI_"/>
+</div>
+</div>
+</header>
+<main class="max-w-md mx-auto px-screen-edge pt-8 pb-32">
+<!-- Hero Status Icon -->
+<div class="flex flex-col items-center text-center mb-xl">
+<div class="w-24 h-24 bg-surface-container rounded-full flex items-center justify-center mb-lg animate-pop-in">
+<div class="relative">
+<span class="material-symbols-outlined text-primary text-[48px]" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<div class="absolute -bottom-1 -right-1 bg-success text-white rounded-full p-1 border-4 border-white">
+<span class="material-symbols-outlined text-[16px] font-bold">check</span>
+</div>
+</div>
+</div>
+<h2 class="font-headline-lg text-headline-lg-mobile text-primary tracking-tight mb-xs">Weekly Earnings Settled</h2>
+<p class="font-body-md text-on-surface-variant max-w-[280px]">Your earnings of $450.20 for Oct 16-22 have been transferred.</p>
+</div>
+<!-- Details Card -->
+<div class="bg-surface rounded-xl p-lg border border-border mb-xl shadow-sm">
+<h3 class="font-label-md text-primary mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">info</span>
+                Transfer Details
+            </h3>
+<div class="space-y-sm">
+<div class="flex justify-between items-center">
+<span class="font-body-md text-text-muted">Timestamp</span>
+<span class="font-title-sm text-on-surface">Oct 23, 2023 â¢ 09:42 AM</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-md text-text-muted">Reference ID</span>
+<span class="font-title-sm text-on-surface">#SET-99201-AX</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-md text-text-muted">Destination Bank</span>
+<span class="font-title-sm text-on-surface text-right">Chase Savings (**** 4291)</span>
+</div>
+</div>
+</div>
+<!-- Financial Breakdown Table -->
+<div class="mb-xl">
+<h3 class="font-label-md text-primary mb-md uppercase tracking-wider text-[11px]">Financial Summary</h3>
+<div class="overflow-hidden border border-border rounded-xl">
+<table class="w-full text-left bg-white">
+<tbody class="divide-y divide-border">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-md font-body-md text-on-surface">Base Earnings</td>
+<td class="p-md text-right font-title-sm text-on-surface">$380.00</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-md font-body-md text-on-surface">Incentives &amp; Tips</td>
+<td class="p-md text-right font-title-sm text-on-surface">$70.20</td>
+</tr>
+<tr class="bg-primary-container/5">
+<td class="p-md font-label-md text-primary">Total Amount</td>
+<td class="p-md text-right font-headline-md text-primary">$450.20</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Primary Action -->
+<button class="w-full bg-primary text-on-primary font-label-md py-4 rounded-full shadow-md active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+            View Wallet
+            <span class="material-symbols-outlined">trending_flat</span>
+</button>
+<!-- Help Section -->
+<div class="mt-xl text-center">
+<p class="font-caption text-text-muted">Questions about this settlement?</p>
+<a class="font-label-md text-primary underline underline-offset-4 decoration-1" href="#">Contact Support</a>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-20 bg-surface-container-lowest pb-safe px-4 shadow-md border-t border-border dark:border-outline-variant z-50">
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 transition-all duration-200 active:scale-90 hover:bg-surface-container-high">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 transition-all duration-200 active:scale-90 hover:bg-surface-container-high">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="font-label-md text-label-md">Deliveries</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-5 py-1 transition-all duration-200 active:scale-90 shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-label-md text-label-md">Earnings</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 transition-all duration-200 active:scale-90 hover:bg-surface-container-high">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</div>
+</nav>
+<script>
+        // Micro-interaction for feedback
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const originalScale = btn.style.transform;
+                btn.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    btn.style.transform = originalScale;
+                }, 100);
+            });
+        });
+    </script>
+</body></html>

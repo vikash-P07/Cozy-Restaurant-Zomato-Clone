@@ -1,0 +1,165 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title class="">COZY Delivery Partner - Splash</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "tertiary": "#006762",
+                        "on-primary-fixed-variant": "#92001c",
+                        "primary-dark": "#C81E2A",
+                        "text-secondary": "#6E6E6E",
+                        "secondary": "#984800",
+                        "primary-fixed": "#ffdad8",
+                        "surface-bright": "#fff8f7",
+                        "background": "#fff8f7",
+                        "surface-container-low": "#fff0ef",
+                        "tertiary-container": "#00837c",
+                        "on-background": "#271717",
+                        "tertiary-fixed": "#8ef4eb",
+                        "surface-container-highest": "#f9dcda",
+                        "primary": "#b7122a",
+                        "on-tertiary-fixed-variant": "#00504c",
+                        "surface-container": "#ffe9e8",
+                        "error": "#D32F2F",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#fffbff",
+                        "secondary-fixed": "#ffdbc8",
+                        "outline-variant": "#e4bebc",
+                        "on-tertiary-fixed": "#00201e",
+                        "on-secondary-container": "#5f2b00",
+                        "warning": "#F5A623",
+                        "surface": "#F8F8F8",
+                        "on-secondary-fixed": "#311300",
+                        "on-secondary-fixed-variant": "#733500",
+                        "on-primary-fixed": "#410007",
+                        "text-muted": "#9E9E9E",
+                        "on-surface-variant": "#5b403f",
+                        "primary-fixed-dim": "#ffb3b1",
+                        "surface-container-high": "#ffe1e0",
+                        "text-primary": "#1C1C1C",
+                        "success": "#2E7D32",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#71d7cf",
+                        "outline": "#8f6f6e",
+                        "secondary-container": "#fd811a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#bb162c",
+                        "inverse-on-surface": "#ffedeb",
+                        "inverse-surface": "#3e2c2b",
+                        "on-surface": "#271717",
+                        "surface-dim": "#f0d3d2",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#f3fffd",
+                        "primary-container": "#db313f",
+                        "surface-variant": "#f9dcda",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#ffb689",
+                        "border": "#E5E5E5",
+                        "inverse-primary": "#ffb3b1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "screen-edge": "16px",
+                        "xs": "4px",
+                        "xxl": "32px",
+                        "xl": "24px",
+                        "md": "12px",
+                        "lg": "16px",
+                        "gutter": "12px",
+                        "base": "4px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "title-sm": ["Inter"],
+                        "caption": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-md-mobile": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["22px", {"lineHeight": "28px", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest min-h-screen overflow-hidden">
+<!-- Splash Screen Container -->
+<main class="relative h-screen w-full flex flex-col items-center justify-center bg-white fade-in">
+<!-- Top Section: Background Graphic Space -->
+<div class="w-full flex-1 flex flex-col items-center justify-center px-screen-edge max-w-lg">
+<!-- Central Large Illustration -->
+<div class="relative w-full aspect-square md:aspect-auto md:h-[60vh] flex items-center justify-center mb-xl">
+<img class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMgdqhqGHEiYMoiAAaEOdu_UK7rAC_04WYzecebFJTkrmNmi0una7ZSNXgxAZc3sK9oqHTInqjK4lblrL8uZUmp5mQPr9dN730JkG4fI_bMs-N8Z0gsWLFTcuqYZThytIM2q0TTFLQ06yLmeN3vbRMwyAsgZsg3ryLbw1u-meH3swBa3UHwnpiJtKgyiiF0eh9PeVC7c8BYExGfO45moCGsa757glQldnfzTTsfVQxY8olVsxuaLnU">
+</div>
+<!-- Branding Section -->
+<div class="flex flex-col items-center text-center">
+<div class="flex items-center gap-sm mb-xs">
+<span class="material-symbols-outlined text-primary text-[32px]" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary font-bold tracking-tight">COZY Delivery Partner</h1>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xs leading-relaxed">
+                    Reliable logistics, empowering your journey across the city.
+                </p>
+</div>
+</div>
+<!-- Progress Indicator (Atmospheric micro-interaction) -->
+<div class="w-48 h-1 bg-surface-container rounded-full overflow-hidden mb-xxl relative">
+<div class="absolute left-0 top-0 h-full bg-primary rounded-full transition-all duration-[3000ms] ease-out w-0" id="loader-bar" style="width: 100%;"></div>
+</div>
+<!-- Footer: Version Info -->
+<footer class="pb-xl">
+<span class="font-caption text-caption text-text-muted opacity-60">v1.0.4</span>
+</footer>
+</main>
+<script>
+        // Simple loading bar animation for splash screen atmosphere
+        window.addEventListener('DOMContentLoaded', () => {
+            const bar = document.getElementById('loader-bar');
+            setTimeout(() => {
+                if (bar) bar.style.width = '100%';
+            }, 100);
+        });
+
+        // Suppression Logic: This screen is transactional/splash, 
+        // so we do not include TopAppBar or BottomNavBar as per the instruction hierarchy.
+    </script>
+
+
+</body></html>

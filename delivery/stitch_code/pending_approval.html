@@ -1,0 +1,215 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Account Under Verification - COZY Delivery</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#8ef4eb",
+                    "on-tertiary-fixed-variant": "#00504c",
+                    "tertiary": "#006762",
+                    "on-background": "#271717",
+                    "on-primary-container": "#fffbff",
+                    "background": "#fff8f7",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#ffe9e8",
+                    "surface-bright": "#fff8f7",
+                    "inverse-surface": "#3e2c2b",
+                    "on-surface": "#271717",
+                    "on-primary-fixed": "#410007",
+                    "surface-variant": "#f9dcda",
+                    "on-tertiary-fixed": "#00201e",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#ffb3b1",
+                    "surface-container-high": "#ffe1e0",
+                    "secondary-fixed": "#ffdbc8",
+                    "primary-dark": "#C81E2A",
+                    "outline": "#8f6f6e",
+                    "text-primary": "#1C1C1C",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "text-secondary": "#6E6E6E",
+                    "surface-container-low": "#fff0ef",
+                    "surface-tint": "#bb162c",
+                    "tertiary-container": "#00837c",
+                    "success": "#2E7D32",
+                    "on-primary-fixed-variant": "#92001c",
+                    "on-primary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "error": "#D32F2F",
+                    "surface-dim": "#f0d3d2",
+                    "on-secondary-container": "#5f2b00",
+                    "on-surface-variant": "#5b403f",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed-dim": "#71d7cf",
+                    "secondary": "#984800",
+                    "warning": "#F5A623",
+                    "on-secondary-fixed": "#311300",
+                    "surface-container-lowest": "#ffffff",
+                    "surface": "#F8F8F8",
+                    "outline-variant": "#e4bebc",
+                    "on-secondary-fixed-variant": "#733500",
+                    "on-tertiary-container": "#f3fffd",
+                    "surface-container-highest": "#f9dcda",
+                    "secondary-container": "#fd811a",
+                    "border": "#E5E5E5",
+                    "primary-fixed": "#ffdad8",
+                    "on-tertiary": "#ffffff",
+                    "text-muted": "#9E9E9E",
+                    "primary-container": "#db313f",
+                    "inverse-on-surface": "#ffedeb",
+                    "secondary-fixed-dim": "#ffb689",
+                    "primary": "#b7122a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "xs": "4px",
+                    "lg": "16px",
+                    "md": "12px",
+                    "gutter": "12px",
+                    "xl": "24px",
+                    "screen-edge": "16px",
+                    "base": "4px",
+                    "xxl": "32px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "caption": ["Inter"],
+                    "title-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-md-mobile": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.85; transform: scale(1.02); }
+        }
+        .animate-verify {
+            animation: pulse-soft 3s ease-in-out infinite;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface min-h-screen flex flex-col font-body-md bg-surface-container-lowest">
+<!-- TopAppBar -->
+<header class="bg-surface-container-lowest dark:bg-on-background w-full top-0 sticky border-b border-outline-variant flex justify-between items-center px-screen-edge h-14 z-50">
+<div class="flex items-center gap-4">
+<button class="text-primary dark:text-primary-fixed hover:bg-surface-container-low transition-colors p-2 rounded-full Active: scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary font-bold">COZY Delivery</h1>
+</div>
+<div class="flex items-center">
+<button class="text-primary dark:text-primary-fixed hover:bg-surface-container-low transition-colors p-2 rounded-full Active: scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-grow flex items-center justify-center px-screen-edge py-xxl">
+<div class="max-w-lg w-full flex flex-col items-center text-center space-y-xl">
+<!-- Illustration Section -->
+<div class="relative w-full aspect-video rounded-xl overflow-hidden shadow-sm bg-surface-container-low border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A high-quality professional 3D isometric illustration of a sleek digital tablet showing a document with a green checkmark. In the background, soft abstract shapes in the brand's primary red and neutral whites float in a clean, corporate space. The lighting is bright and optimistic, emphasizing a secure and trustworthy verification process. The overall aesthetic is modern, minimalist, and utilizes a corporate color palette of red and light gray." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCywAF9Db8N1qxemopcRngjevDRUutV58r7iUI2IEaa8llkne3e6E_eca-Cyfz1oWbVvrTqTtr5eGGZyFkwxrxJmeRii9bWg643ZKUGJFFowaQDNWUmZl708ewTC3cMu3znWKAREneeG9iX9qopkfVfT3oVUGVDSUAX5E-KsOwAEvO5jIh_2mFGUyxScgdl426MbDJAThezgpieA9_IIKDxAK8FftGvqXS9wvC8tkuAkSXvloE4gYfW">
+<!-- Animated Overlay for 'Verifying' Feel -->
+<div class="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent flex items-center justify-center">
+<div class="bg-surface-container-lowest/90 backdrop-blur-md px-lg py-sm rounded-full border border-primary/20 flex items-center gap-2 animate-verify shadow-lg">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-label-md text-label-md text-primary">Verification in Progress</span>
+</div>
+</div>
+</div>
+<!-- Content Section -->
+<div class="space-y-sm">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Your account is under verification</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm mx-auto">
+                    The admin will verify your account details shortly. This process usually takes 24-48 business hours. We'll notify you once you're ready to start.
+                </p>
+</div>
+<!-- Steps/Info Bento Card -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md w-full">
+<div class="bg-surface-container-low p-lg rounded-xl flex items-start gap-md text-left border border-outline-variant/30">
+<div class="bg-primary/10 p-sm rounded-lg text-primary shrink-0">
+<span class="material-symbols-outlined">task</span>
+</div>
+<div>
+<h4 class="font-title-sm text-title-sm">Profile Review</h4>
+<p class="font-caption text-caption text-on-surface-variant">Our team is reviewing your uploaded documents and details.</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-lg rounded-xl flex items-start gap-md text-left border border-outline-variant/30">
+<div class="bg-tertiary/10 p-sm rounded-lg text-tertiary shrink-0">
+<span class="material-symbols-outlined">notifications_active</span>
+</div>
+<div>
+<h4 class="font-title-sm text-title-sm">Instant Alert</h4>
+<p class="font-caption text-caption text-on-surface-variant">You will receive a push notification as soon as access is granted.</p>
+</div>
+</div>
+</div>
+<!-- Action Button -->
+<div class="pt-lg w-full flex flex-col gap-md">
+<button class="w-full bg-primary text-on-primary h-12 rounded-xl font-label-md text-label-md shadow-md hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-2" onclick="handleLogout()">
+<span class="material-symbols-outlined">logout</span>
+                    Logout
+                </button>
+<p class="font-caption text-caption text-on-surface-variant">
+                    Need help? Contact <a class="text-primary font-bold underline decoration-primary/30" href="#">Support Agent</a>
+</p>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Suppressed for focused verification state) -->
+<!-- The BottomNavBar is hidden here to focus the user on the current pending state, prioritizing the canvas as per the "Task-Focused" rule -->
+<script>
+        function handleLogout() {
+            // Visual feedback for logout action
+            const btn = event.currentTarget;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">refresh</span> Logging out...';
+            setTimeout(() => {
+                window.location.reload(); // Simple reload to simulate state change/logout
+            }, 800);
+        }
+
+        // Simple check to ensure we are in light mode as requested
+        document.documentElement.classList.add('light');
+    </script>
+
+
+</body></html>

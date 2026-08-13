@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-dim": "#f0d3d2",
+            "tertiary-fixed": "#8ef4eb",
+            "tertiary-container": "#00837c",
+            "surface-tint": "#bb162c",
+            "on-tertiary-container": "#f3fffd",
+            "inverse-surface": "#3e2c2b",
+            "secondary-fixed-dim": "#ffb689",
+            "inverse-primary": "#ffb3b1",
+            "surface-container-highest": "#f9dcda",
+            "on-secondary-container": "#5f2b00",
+            "on-primary-fixed-variant": "#92001c",
+            "error-container": "#ffdad6",
+            "outline-variant": "#e4bebc",
+            "surface-container-low": "#fff0ef",
+            "inverse-on-surface": "#ffedeb",
+            "secondary": "#984800",
+            "surface-variant": "#f9dcda",
+            "on-surface-variant": "#5b403f",
+            "primary": "#b7122a",
+            "on-error": "#ffffff",
+            "on-surface": "#271717",
+            "tertiary": "#006762",
+            "tertiary-fixed-dim": "#71d7cf",
+            "outline": "#8f6f6e",
+            "text-muted": "#9E9E9E",
+            "secondary-container": "#fd811a",
+            "on-background": "#271717",
+            "border": "#E5E5E5",
+            "secondary-fixed": "#ffdbc8",
+            "on-error-container": "#93000a",
+            "primary-fixed-dim": "#ffb3b1",
+            "text-secondary": "#6E6E6E",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-container": "#fffbff",
+            "primary-fixed": "#ffdad8",
+            "on-primary-fixed": "#410007",
+            "surface-container-high": "#ffe1e0",
+            "on-primary": "#ffffff",
+            "error": "#D32F2F",
+            "text-primary": "#1C1C1C",
+            "surface-bright": "#fff8f7",
+            "on-secondary-fixed": "#311300",
+            "surface-container": "#ffe9e8",
+            "success": "#2E7D32",
+            "on-secondary-fixed-variant": "#733500",
+            "warning": "#F5A623",
+            "on-tertiary-fixed": "#00201e",
+            "on-tertiary": "#ffffff",
+            "background": "#fff8f7",
+            "primary-dark": "#C81E2A",
+            "on-secondary": "#ffffff",
+            "surface": "#F8F8F8",
+            "primary-container": "#db313f",
+            "on-tertiary-fixed-variant": "#00504c"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "xl": "24px",
+            "sm": "8px",
+            "md": "12px",
+            "lg": "16px",
+            "xxl": "32px",
+            "base": "4px",
+            "xs": "4px",
+            "gutter": "12px",
+            "screen-edge": "16px"
+          },
+          "fontFamily": {
+            "title-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "caption": ["Inter"],
+            "headline-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+            "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+            "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+            "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+            "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+            "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .active-nav-pill {
+      position: relative;
+    }
+    .active-nav-pill::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      width: 20px;
+      height: 4px;
+      border-radius: 2px;
+      background-color: currentColor;
+    }
+    .empty-state-card {
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .empty-state-card:hover {
+      transform: translateY(-4px);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-lowest font-body-md text-on-surface antialiased">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 flex items-center justify-between px-screen-edge h-16 w-full border-b border-outline-variant bg-surface-container-lowest">
+<div class="flex items-center gap-md">
+<button class="p-2 hover:bg-surface-variant/50 rounded-full scale-98 active:opacity-80 transition-all">
+<span class="material-symbols-outlined text-primary" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary">Orders</h1>
+</div>
+<button class="p-2 hover:bg-surface-variant/50 rounded-full scale-98 active:opacity-80 transition-all">
+<span class="material-symbols-outlined text-primary" data-icon="notifications">notifications</span>
+</button>
+</header>
+<!-- Main Canvas -->
+<main class="min-h-screen pt-24 pb-32 px-screen-edge flex flex-col items-center justify-center text-center max-w-lg mx-auto">
+<!-- Hero Illustration Section -->
+<div class="relative w-full aspect-square mb-xl flex items-center justify-center">
+<!-- Decorative back glow -->
+<div class="absolute inset-0 bg-primary/5 blur-3xl rounded-full"></div>
+<!-- Primary Illustration -->
+<div class="relative z-10 w-64 h-64 md:w-80 md:h-80 empty-state-card overflow-hidden rounded-3xl">
+<img class="w-full h-full object-cover" data-alt="A professional 3D isometric illustration of a clean, minimalist kitchen counter with polished white marble surfaces. The lighting is soft and warm, reflecting the modern appetite-driven aesthetic with subtle red and orange accents in the background. A single empty, pristine cardboard delivery box sits neatly in the center, symbolizing a fresh start and readiness for new business. High-end rendering style with soft shadows and tactile clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0FXPGcu4GOgdd8kkyj_F25N2vbaRWk22ASxkH8TznfR9xWzXvnM4msak5xE5LbNVoV4IKYOFpQTjR7DvWq8zCT7VQRpPVKbfWy2hKx7K1eTlla330uP76-STm2MLFFuuQkUZw04FuCSenYUHjpCXYwWfOWbKp-y0is_om06rUIlQM6TkrjOtO0fiHtwSOEl3loN0FmhcHkexZLIR1R2rIUNIKVDdB5nqRhERj-RCCtvfC5pYXf24Xf-OD4r06Wy0hxu3xEWCqGmo"/>
+</div>
+<!-- Floating accent element -->
+<div class="absolute -top-4 -right-4 bg-secondary-container p-4 rounded-2xl shadow-lg scale-95 animate-bounce" style="animation-duration: 3s;">
+<span class="material-symbols-outlined text-on-secondary-container text-3xl" data-icon="restaurant">restaurant</span>
+</div>
+</div>
+<!-- Empty State Text -->
+<div class="space-y-md animate-in fade-in slide-in-from-bottom-4 duration-700 fill-mode-forwards">
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-black tracking-tight">No new orders yet.</h2>
+<p class="font-body-md text-body-md text-on-surface-variant px-lg max-w-sm mx-auto">
+        Your new orders will appear here as soon as customers place them.
+      </p>
+</div>
+<!-- CTA Section -->
+<div class="mt-xxl w-full flex flex-col gap-md">
+<button class="bg-primary text-on-primary h-12 px-xxl rounded-xl font-label-md text-label-md flex items-center justify-center gap-sm scale-98 active:opacity-80 transition-all shadow-md hover:shadow-lg">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+        Check History
+      </button>
+<button class="border border-outline text-primary h-12 px-xxl rounded-xl font-label-md text-label-md flex items-center justify-center gap-sm hover:bg-surface-variant/50 transition-all">
+        Go to Menu
+      </button>
+</div>
+<!-- Quick Status Chips (Contextual) -->
+<div class="mt-xxl flex flex-wrap justify-center gap-sm opacity-60">
+<div class="flex items-center gap-xs px-md py-1.5 bg-surface-container rounded-full border border-outline-variant">
+<div class="w-2 h-2 rounded-full bg-success"></div>
+<span class="text-caption font-caption text-on-surface-variant">Store is Open</span>
+</div>
+<div class="flex items-center gap-xs px-md py-1.5 bg-surface-container rounded-full border border-outline-variant">
+<span class="material-symbols-outlined text-[14px] text-primary" data-icon="timer">timer</span>
+<span class="text-caption font-caption text-on-surface-variant">Avg. Prep: 15m</span>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-2 pb-2 bg-surface-container-lowest border-t border-outline-variant shadow-md rounded-t-xl">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-transform duration-150 scale-95 p-2 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<!-- Orders (Active) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 transition-transform duration-150 scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span class="font-label-md text-label-md">Orders</span>
+</a>
+<!-- Menu -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-transform duration-150 scale-95 p-2 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="restaurant_menu">restaurant_menu</span>
+<span class="font-label-md text-label-md">Menu</span>
+</a>
+<!-- Earnings -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-transform duration-150 scale-95 p-2 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-md text-label-md">Earnings</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-transform duration-150 scale-95 p-2 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<script>
+    // Subtle parallax or interaction script for the illustration
+    document.addEventListener('mousemove', (e) => {
+      const card = document.querySelector('.empty-state-card');
+      if (card) {
+        const xAxis = (window.innerWidth / 2 - e.pageX) / 40;
+        const yAxis = (window.innerHeight / 2 - e.pageY) / 40;
+        card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg) translateY(-4px)`;
+      }
+    });
+
+    // Reset transform on mouse leave
+    window.addEventListener('mouseout', () => {
+      const card = document.querySelector('.empty-state-card');
+      if (card) {
+        card.style.transform = `rotateY(0deg) rotateX(0deg)`;
+      }
+    });
+  </script>
+</body></html>

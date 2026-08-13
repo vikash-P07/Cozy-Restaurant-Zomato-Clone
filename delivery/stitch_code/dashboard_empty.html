@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Rider Dashboard - COZY Delivery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary": "#984800",
+                    "on-secondary-fixed-variant": "#733500",
+                    "outline-variant": "#e4bebc",
+                    "surface-container-lowest": "#ffffff",
+                    "primary": "#b7122a",
+                    "inverse-primary": "#ffb3b1",
+                    "surface-container": "#ffe9e8",
+                    "success": "#2E7D32",
+                    "on-tertiary-fixed-variant": "#00504c",
+                    "text-secondary": "#6E6E6E",
+                    "tertiary-fixed-dim": "#71d7cf",
+                    "secondary-fixed": "#ffdbc8",
+                    "on-surface-variant": "#5b403f",
+                    "on-tertiary-container": "#f3fffd",
+                    "on-background": "#271717",
+                    "surface-container-low": "#fff0ef",
+                    "outline": "#8f6f6e",
+                    "on-primary-fixed": "#410007",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "warning": "#F5A623",
+                    "primary-container": "#db313f",
+                    "on-tertiary": "#ffffff",
+                    "border": "#E5E5E5",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed": "#311300",
+                    "surface-tint": "#bb162c",
+                    "inverse-surface": "#3e2c2b",
+                    "primary-fixed": "#ffdad8",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed-variant": "#92001c",
+                    "on-primary-container": "#fffbff",
+                    "surface-bright": "#fff8f7",
+                    "surface-container-highest": "#f9dcda",
+                    "error": "#D32F2F",
+                    "surface-dim": "#f0d3d2",
+                    "surface-variant": "#f9dcda",
+                    "surface-container-high": "#ffe1e0",
+                    "inverse-on-surface": "#ffedeb",
+                    "on-tertiary-fixed": "#00201e",
+                    "on-surface": "#271717",
+                    "primary-dark": "#C81E2A",
+                    "on-secondary": "#ffffff",
+                    "surface": "#F8F8F8",
+                    "secondary-container": "#fd811a",
+                    "background": "#fff8f7",
+                    "tertiary-container": "#00837c",
+                    "text-muted": "#9E9E9E",
+                    "on-secondary-container": "#5f2b00",
+                    "tertiary-fixed": "#8ef4eb",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#ffb689",
+                    "tertiary": "#006762",
+                    "text-primary": "#1C1C1C",
+                    "error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "12px",
+                    "xxl": "32px",
+                    "gutter": "12px",
+                    "xl": "24px",
+                    "base": "4px",
+                    "lg": "16px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "screen-edge": "16px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "title-sm": ["Inter"],
+                    "caption": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .shimmer {
+            background: linear-gradient(90deg, #f0f0f0 25%, #f8f8f8 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-24" style="background-color: #FFFFFF;">
+<!-- TopAppBar -->
+<header class="bg-background dark:bg-on-background flex justify-between items-center px-screen-edge py-md w-full sticky top-0 z-50">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden border-2 border-primary-fixed">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a friendly delivery rider wearing a modern red uniform against a clean, soft-lit studio background. The lighting is warm and inviting, emphasizing a trustworthy and reliable persona. The aesthetic is high-key and polished, fitting a corporate delivery application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqiKhicxii4eJvAmvAb-L_B7cgNXb350vXyY9Z8V5Sf1OtDIqLMpbpEiHjXNDIHHovozsWUiRqcvc1uCjwoVdaYhli6DsbEzX5B2roQfw7EZkZuBsuOmA5vcuyL0ZcENqhHBoNNX41P7ukDwNzcofjrikiOaVu6cqYBX_wSky3hB91y7e9t8BNg2egH_OQAheapXvpQejlrEpsj-xV_OSS6Cwgrv5L1H1Wf-4X2s8-lLKfZsrYI-7y"/>
+</div>
+<h1 class="font-title-sm text-title-sm text-primary dark:text-primary-fixed-dim">Good morning, Rider</h1>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant dark:text-outline-variant hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200">
+            notifications
+        </button>
+</header>
+<main class="px-screen-edge space-y-xl mt-md">
+<!-- Rider Status Card (Offline/Empty) -->
+<section class="bg-surface border border-outline-variant rounded-xl p-lg flex flex-col items-center text-center space-y-md">
+<div class="w-16 h-16 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[32px]">cloud_off</span>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">You're currently offline</h2>
+<p class="font-body-md text-body-md text-text-secondary">Go online to start receiving delivery requests in your area.</p>
+</div>
+<button class="w-full bg-primary text-on-primary py-md rounded-full font-label-md text-label-md shadow-sm hover:bg-primary-dark active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">bolt</span>
+                GO ONLINE
+            </button>
+</section>
+<!-- Today's Summary (Zero State) -->
+<section class="space-y-md">
+<div class="flex justify-between items-center">
+<h3 class="font-title-sm text-title-sm">Today's Summary</h3>
+<span class="font-caption text-caption text-text-muted">Oct 24, 2023</span>
+</div>
+<div class="grid grid-cols-3 gap-gutter">
+<div class="bg-surface rounded-xl p-sm text-center border border-transparent hover:border-outline-variant transition-colors">
+<p class="font-caption text-caption text-text-secondary">Earnings</p>
+<p class="font-headline-md text-headline-md text-on-surface">$0.00</p>
+</div>
+<div class="bg-surface rounded-xl p-sm text-center border border-transparent hover:border-outline-variant transition-colors">
+<p class="font-caption text-caption text-text-secondary">Orders</p>
+<p class="font-headline-md text-headline-md text-on-surface">0</p>
+</div>
+<div class="bg-surface rounded-xl p-sm text-center border border-transparent hover:border-outline-variant transition-colors">
+<p class="font-caption text-caption text-text-secondary">Online</p>
+<p class="font-headline-md text-headline-md text-on-surface">0h</p>
+</div>
+</div>
+</section>
+<!-- Current Delivery (Empty State Illustration) -->
+<section class="bg-surface-container-low rounded-xl p-xl border-2 border-dashed border-outline-variant flex flex-col items-center text-center space-y-md">
+<div class="w-full h-40 relative rounded-lg overflow-hidden mb-sm">
+<img class="w-full h-full object-cover opacity-60" data-alt="A minimalist and COZY illustration of a quiet neighborhood street with soft pastel colors. A delivery bicycle is parked neatly beside a white picket fence under a bright, sunny sky. The scene is calm, clean, and optimistic, conveying a sense of readiness and peaceful waiting. Corporate modern art style with rounded geometry." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDW--PeWU6TJznhcxG2ExP6iMhX11VckXObgfUQWI9uznyqstY5T4mMriRMFDOPU_nHFoOZoOffbwE5BQbacJ9V22IA4IAz4gnM3aaOihQxRrV28lpH4aUT4M1CF87KhPlXHahROEc7rP8Mf2pJSEFv7DFixl31q-s0oxISHc6iMvW3n2O358fjrHC7bPXhStu5DoqKVpDgbV_z61iFEZMEl19b6kZoyYNInHbltKzESzZMvSICAJJO"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent"></div>
+</div>
+<div class="max-w-[240px]">
+<h3 class="font-title-sm text-title-sm text-on-surface">No active deliveries</h3>
+<p class="font-body-md text-body-md text-text-secondary mt-xs">You'll see new requests here once you're online and near popular spots.</p>
+</div>
+<button class="text-primary font-label-md text-label-md flex items-center gap-1 hover:underline">
+                View Heatmap <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</section>
+<!-- Performance Grid -->
+<section class="space-y-md">
+<h3 class="font-title-sm text-title-sm">Performance</h3>
+<div class="grid grid-cols-2 gap-gutter">
+<!-- Weekly Earnings -->
+<div class="bg-surface-container rounded-xl p-lg space-y-sm">
+<div class="flex items-center gap-2 text-on-secondary-fixed-variant">
+<span class="material-symbols-outlined text-sm">calendar_view_week</span>
+<span class="font-label-md text-label-md">Weekly</span>
+</div>
+<p class="font-headline-lg text-headline-lg">$0.00</p>
+<div class="h-1 w-full bg-outline-variant rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container w-0"></div>
+</div>
+</div>
+<!-- Monthly Earnings -->
+<div class="bg-surface-container-highest rounded-xl p-lg space-y-sm">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">payments</span>
+<span class="font-label-md text-label-md">Monthly</span>
+</div>
+<p class="font-headline-lg text-headline-lg">$0.00</p>
+<div class="h-1 w-full bg-outline rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-0"></div>
+</div>
+</div>
+<!-- Total Deliveries -->
+<div class="bg-surface border border-outline-variant rounded-xl p-lg flex flex-col justify-between aspect-square">
+<span class="material-symbols-outlined text-primary">local_shipping</span>
+<div>
+<p class="font-headline-md text-headline-md">0</p>
+<p class="font-caption text-caption text-text-secondary">Total Deliveries</p>
+</div>
+</div>
+<!-- Completion Rate -->
+<div class="bg-surface border border-outline-variant rounded-xl p-lg flex flex-col justify-between aspect-square">
+<span class="material-symbols-outlined text-success">task_alt</span>
+<div>
+<p class="font-headline-md text-headline-md">--%</p>
+<p class="font-caption text-caption text-text-secondary">Completion Rate</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Actions -->
+<section class="space-y-md">
+<h3 class="font-title-sm text-title-sm">Quick Actions</h3>
+<div class="grid grid-cols-4 gap-sm">
+<button class="flex flex-col items-center gap-sm group">
+<div class="w-14 h-14 bg-surface rounded-full flex items-center justify-center border border-outline-variant group-active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-primary">map</span>
+</div>
+<span class="font-caption text-caption text-on-surface">Zones</span>
+</button>
+<button class="flex flex-col items-center gap-sm group">
+<div class="w-14 h-14 bg-surface rounded-full flex items-center justify-center border border-outline-variant group-active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-primary">history</span>
+</div>
+<span class="font-caption text-caption text-on-surface">History</span>
+</button>
+<button class="flex flex-col items-center gap-sm group">
+<div class="w-14 h-14 bg-surface rounded-full flex items-center justify-center border border-outline-variant group-active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-primary">support_agent</span>
+</div>
+<span class="font-caption text-caption text-on-surface">Support</span>
+</button>
+<button class="flex flex-col items-center gap-sm group">
+<div class="w-14 h-14 bg-surface rounded-full flex items-center justify-center border border-outline-variant group-active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-primary">settings</span>
+</div>
+<span class="font-caption text-caption text-on-surface">Vehicle</span>
+</button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-md py-sm bg-surface dark:bg-surface-container-lowest border-t border-outline-variant dark:border-outline shadow-sm rounded-t-xl">
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-full px-4 py-1 hover:bg-surface-container-high dark:hover:bg-surface-container-low transition-colors active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-text-secondary dark:text-outline-variant px-4 py-1 hover:bg-surface-container-high dark:hover:bg-surface-container-low transition-colors active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">delivery_dining</span>
+<span class="font-label-md text-label-md">Deliveries</span>
+</a>
+<a class="flex flex-col items-center justify-center text-text-secondary dark:text-outline-variant px-4 py-1 hover:bg-surface-container-high dark:hover:bg-surface-container-low transition-colors active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Earnings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-text-secondary dark:text-outline-variant px-4 py-1 hover:bg-surface-container-high dark:hover:bg-surface-container-low transition-colors active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction: Toggle Status
+        const statusBtn = document.querySelector('button.bg-primary');
+        const statusIcon = statusBtn?.querySelector('.material-symbols-outlined');
+        const statusText = statusBtn?.childNodes[2]; 
+        const statusCard = document.querySelector('section.bg-surface');
+        const statusHeaderIcon = statusCard?.querySelector('.w-16 span');
+        const statusTitle = statusCard?.querySelector('h2');
+        const statusDesc = statusCard?.querySelector('p');
+
+        let isOnline = false;
+
+        statusBtn?.addEventListener('click', () => {
+            isOnline = !isOnline;
+            
+            if (isOnline) {
+                statusBtn.classList.replace('bg-primary', 'bg-success');
+                statusText.textContent = ' GO OFFLINE';
+                statusIcon.textContent = 'power_settings_new';
+                
+                statusHeaderIcon.textContent = 'radar';
+                statusHeaderIcon.parentElement.classList.replace('text-on-surface-variant', 'text-success');
+                statusHeaderIcon.classList.add('animate-pulse');
+                
+                statusTitle.textContent = "Looking for orders...";
+                statusDesc.textContent = "Stay near the city center to increase your chances of finding a delivery.";
+            } else {
+                statusBtn.classList.replace('bg-success', 'bg-primary');
+                statusText.textContent = ' GO ONLINE';
+                statusIcon.textContent = 'bolt';
+                
+                statusHeaderIcon.textContent = 'cloud_off';
+                statusHeaderIcon.parentElement.classList.replace('text-success', 'text-on-surface-variant');
+                statusHeaderIcon.classList.remove('animate-pulse');
+                
+                statusTitle.textContent = "You're currently offline";
+                statusDesc.textContent = "Go online to start receiving delivery requests in your area.";
+            }
+        });
+    </script>
+</body></html>

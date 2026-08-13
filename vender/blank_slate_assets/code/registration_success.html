@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Registration Success | Restaurant Onboarding</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "text-muted": "#9E9E9E",
+                    "surface-container-highest": "#f9dcda",
+                    "primary": "#b7122a",
+                    "primary-dark": "#C81E2A",
+                    "inverse-on-surface": "#ffedeb",
+                    "secondary": "#984800",
+                    "surface-container-low": "#fff0ef",
+                    "on-tertiary-container": "#f3fffd",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#00504c",
+                    "surface-tint": "#bb162c",
+                    "surface-container-high": "#ffe1e0",
+                    "secondary-fixed": "#ffdbc8",
+                    "secondary-container": "#fd811a",
+                    "on-primary-fixed-variant": "#92001c",
+                    "surface": "#F8F8F8",
+                    "text-primary": "#1C1C1C",
+                    "success": "#2E7D32",
+                    "inverse-surface": "#3e2c2b",
+                    "on-primary-container": "#fffbff",
+                    "background": "#fff8f7",
+                    "on-secondary": "#ffffff",
+                    "warning": "#F5A623",
+                    "tertiary-fixed-dim": "#71d7cf",
+                    "secondary-fixed-dim": "#ffb689",
+                    "on-tertiary": "#ffffff",
+                    "primary-container": "#db313f",
+                    "tertiary": "#006762",
+                    "primary-fixed": "#ffdad8",
+                    "tertiary-fixed": "#8ef4eb",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#8f6f6e",
+                    "on-error-container": "#93000a",
+                    "tertiary-container": "#00837c",
+                    "on-surface-variant": "#5b403f",
+                    "on-surface": "#271717",
+                    "text-secondary": "#6E6E6E",
+                    "on-primary-fixed": "#410007",
+                    "on-background": "#271717",
+                    "on-secondary-fixed-variant": "#733500",
+                    "on-secondary-fixed": "#311300",
+                    "inverse-primary": "#ffb3b1",
+                    "error": "#D32F2F",
+                    "surface-variant": "#f9dcda",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#f0d3d2",
+                    "surface-bright": "#fff8f7",
+                    "border": "#E5E5E5",
+                    "error-container": "#ffdad6",
+                    "surface-container": "#ffe9e8",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "outline-variant": "#e4bebc",
+                    "on-tertiary-fixed": "#00201e",
+                    "on-secondary-container": "#5f2b00"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "24px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "base": "4px",
+                    "screen-edge": "16px",
+                    "gutter": "12px",
+                    "lg": "16px",
+                    "xxl": "32px",
+                    "md": "12px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "title-sm": ["Inter"],
+                    "caption": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            background-color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex flex-col min-h-screen text-on-surface">
+<!-- TopAppBar -->
+<header class="flex items-center w-full px-screen-edge h-16 bg-surface border-b border-outline-variant z-50 fixed top-0 left-0">
+<div class="flex items-center gap-md">
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-transform duration-100 active:scale-95">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Restaurant Onboarding</h1>
+</div>
+</header>
+<canvas class="confetti-canvas" id="confetti"></canvas>
+<main class="flex-grow flex flex-col items-center justify-center px-screen-edge pt-24 pb-32 max-w-2xl mx-auto w-full relative z-10">
+<!-- Large Success Illustration -->
+<div class="mb-xl w-full flex justify-center fade-in-up" style="animation-delay: 0.1s;">
+<div class="relative w-64 h-64 md:w-80 md:h-80 flex items-center justify-center">
+<div class="absolute inset-0 bg-primary opacity-5 rounded-full animate-pulse"></div>
+<img class="w-full h-full object-contain relative z-20" data-alt="A premium 3D illustration of a chef's hat resting on a golden document with a large green checkmark floating next to it. The style is modern, soft, and glossy, using a clean palette of whites, deep reds, and vibrant greens. Soft studio lighting creates gentle shadows on a clean white background, conveying a high-end corporate success theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4FTLiBV94md0zKJXJkpmGVaN_qsycq0dZMENBRY2GajuqWB9uxu1rNZkkUyatjqVISaFzl4r9WHYxLGjK-XCV7FI4Y3vQSB6DX_hdQPAeZqwFABex_rTgzlSryHzMJLRJnT_qyABKfyUJeLSkRSa72lObg5xX2yYWQx6MonvWL80yT8PH4lTtAeF3JnnxUQmWCraDShMFhPFZJLKNey39l9Z0A7KQckVCjzdwTKb3IypQRpTENLkVYi79WiUN_FgYbQQtKqGDBRw"/>
+<!-- Decorative Elements -->
+<div class="absolute -top-4 -right-4 w-12 h-12 bg-warning rounded-full opacity-20 blur-xl"></div>
+<div class="absolute -bottom-8 -left-4 w-20 h-20 bg-primary rounded-full opacity-10 blur-2xl"></div>
+</div>
+</div>
+<!-- Headline & Subtitle -->
+<div class="text-center mb-xxl fade-in-up" style="animation-delay: 0.3s;">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-sm">Registration Submitted Successfully</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mx-auto">Your application has been sent for Admin verification.</p>
+</div>
+<!-- Status Card -->
+<div class="w-full bg-surface-container-low border border-outline-variant rounded-xl p-xl mb-xxl fade-in-up" style="animation-delay: 0.5s;">
+<div class="flex items-start gap-lg">
+<div class="p-md bg-warning bg-opacity-10 rounded-full">
+<span class="material-symbols-outlined text-warning" style="font-variation-settings: 'FILL' 1;">pending_actions</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-label-md text-label-md text-on-surface">Pending Approval</span>
+<span class="px-3 py-1 bg-warning bg-opacity-20 text-on-secondary-fixed-variant font-caption text-caption rounded-full">In Review</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Estimated Review Time: 24-48 Hours</p>
+<!-- Progress Indicator -->
+<div class="mt-lg w-full bg-surface-variant h-1 rounded-full overflow-hidden">
+<div class="h-full bg-warning w-2/3 animate-[shimmer_2s_infinite]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Detailed Info Cards (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md w-full fade-in-up" style="animation-delay: 0.7s;">
+<div class="p-lg bg-surface border border-outline-variant rounded-xl flex items-center gap-md">
+<span class="material-symbols-outlined text-secondary">mail</span>
+<div>
+<p class="font-label-md text-label-md">Check your inbox</p>
+<p class="font-caption text-caption text-text-secondary">We sent a confirmation mail</p>
+</div>
+</div>
+<div class="p-lg bg-surface border border-outline-variant rounded-xl flex items-center gap-md">
+<span class="material-symbols-outlined text-secondary">support_agent</span>
+<div>
+<p class="font-label-md text-label-md">Need assistance?</p>
+<p class="font-caption text-caption text-text-secondary">Our partner team is here to help</p>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Action Section) -->
+<footer class="fixed bottom-0 w-full z-50 flex justify-center items-center px-lg py-md bg-surface-container-lowest shadow-md rounded-t-xl mb-safe">
+<div class="max-w-md w-full">
+<button class="w-full flex items-center justify-center bg-primary text-on-primary font-label-md text-label-md h-12 rounded-full hover:bg-primary-dark transition-all duration-200 active:scale-95 shadow-lg gap-sm" onclick="window.location.href='/login'">
+<span>Go to Login</span>
+<span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<p class="text-center mt-sm font-caption text-caption text-text-muted">You will be notified once your account is active.</p>
+</div>
+</footer>
+<script>
+        // Micro-interaction: Simple confetti effect for celebration
+        const canvas = document.getElementById('confetti');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = -10;
+                this.size = Math.random() * 8 + 4;
+                this.speedY = Math.random() * 3 + 2;
+                this.speedX = Math.random() * 2 - 1;
+                this.color = ['#b7122a', '#984800', '#2E7D32', '#F5A623'][Math.floor(Math.random() * 4)];
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = Math.random() * 5;
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.rotation += this.rotationSpeed;
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation * Math.PI / 180);
+                ctx.fillStyle = this.color;
+                ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size);
+                ctx.restore();
+            }
+        }
+
+        function createConfetti() {
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    particles.push(new Particle());
+                }, i * 20);
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, index) => {
+                p.update();
+                p.draw();
+                if (p.y > canvas.height) particles.splice(index, 1);
+            });
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+        setTimeout(createConfetti, 500);
+
+        // Interaction for Status Bar shimmer
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shimmer {
+                0% { transform: translateX(-100%); }
+                100% { transform: translateX(200%); }
+            }
+        `;
+        document.head.append(style);
+    </script>
+</body></html>

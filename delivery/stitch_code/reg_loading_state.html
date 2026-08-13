@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Registration Loading State</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#271717",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#00504c",
+                    "tertiary-fixed-dim": "#71d7cf",
+                    "border": "#E5E5E5",
+                    "on-background": "#271717",
+                    "surface-container-low": "#fff0ef",
+                    "outline": "#8f6f6e",
+                    "on-primary-fixed-variant": "#92001c",
+                    "secondary": "#984800",
+                    "on-primary-container": "#fffbff",
+                    "on-error": "#ffffff",
+                    "inverse-surface": "#3e2c2b",
+                    "primary": "#b7122a",
+                    "text-secondary": "#6E6E6E",
+                    "surface": "#F8F8F8",
+                    "on-secondary": "#ffffff",
+                    "text-primary": "#1C1C1C",
+                    "on-primary-fixed": "#410007",
+                    "on-error-container": "#93000a",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "secondary-container": "#fd811a",
+                    "surface-container-high": "#ffe1e0",
+                    "surface-variant": "#f9dcda",
+                    "tertiary-container": "#00837c",
+                    "surface-container-highest": "#f9dcda",
+                    "surface-tint": "#bb162c",
+                    "secondary-fixed-dim": "#ffb689",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#5b403f",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#733500",
+                    "on-tertiary-fixed": "#00201e",
+                    "on-secondary-fixed": "#311300",
+                    "error": "#D32F2F",
+                    "surface-container": "#ffe9e8",
+                    "on-tertiary-container": "#f3fffd",
+                    "tertiary": "#006762",
+                    "text-muted": "#9E9E9E",
+                    "tertiary-fixed": "#8ef4eb",
+                    "primary-container": "#db313f",
+                    "primary-dark": "#C81E2A",
+                    "inverse-on-surface": "#ffedeb",
+                    "surface-bright": "#fff8f7",
+                    "background": "#fff8f7",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "16px",
+                    "xxl": "32px",
+                    "md": "12px",
+                    "xl": "24px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "screen-edge": "16px",
+                    "gutter": "12px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "title-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "caption": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 1000px 100%;
+            animation: shimmer 2s infinite linear;
+        }
+
+        .skeleton-dark {
+            background: linear-gradient(90deg, #f9dcda 25%, #ffe9e8 50%, #f9dcda 75%);
+            background-size: 1000px 100%;
+            animation: shimmer 2s infinite linear;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-lowest min-h-screen text-on-surface font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface-container-lowest border-b border-outline-variant flex items-center px-screen-edge h-14 w-full">
+<div class="flex items-center w-full">
+<div class="p-2 rounded-full hover:bg-surface-variant transition-colors active:scale-95 duration-100 ease-in-out cursor-pointer text-primary">
+<span class="material-symbols-outlined">arrow_back</span>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary ml-2">Delivery Partner</h1>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="pt-20 pb-24 px-screen-edge max-w-lg mx-auto">
+<!-- Header Placeholder -->
+<div class="mb-xl">
+<div class="skeleton h-8 w-3/4 rounded-lg mb-sm"></div>
+<div class="skeleton h-4 w-1/2 rounded-lg opacity-60"></div>
+</div>
+<!-- Form Fields Skeletons -->
+<div class="space-y-xl">
+<!-- Form Group 1 -->
+<div class="space-y-md">
+<div class="skeleton h-4 w-24 rounded-sm"></div>
+<div class="skeleton h-14 w-full rounded-xl border border-outline-variant"></div>
+</div>
+<!-- Form Group 2 -->
+<div class="space-y-md">
+<div class="skeleton h-4 w-32 rounded-sm"></div>
+<div class="skeleton h-14 w-full rounded-xl border border-outline-variant"></div>
+</div>
+<!-- Form Group 3 (Grid) -->
+<div class="grid grid-cols-2 gap-md">
+<div class="space-y-md">
+<div class="skeleton h-4 w-16 rounded-sm"></div>
+<div class="skeleton h-14 w-full rounded-xl border border-outline-variant"></div>
+</div>
+<div class="space-y-md">
+<div class="skeleton h-4 w-20 rounded-sm"></div>
+<div class="skeleton h-14 w-full rounded-xl border border-outline-variant"></div>
+</div>
+</div>
+<!-- Document Upload Skeleton -->
+<div class="p-xl border-2 border-dashed border-outline-variant rounded-xl flex flex-col items-center justify-center bg-surface">
+<div class="skeleton h-12 w-12 rounded-full mb-md"></div>
+<div class="skeleton h-5 w-48 rounded-lg mb-xs"></div>
+<div class="skeleton h-3 w-32 rounded-lg opacity-40"></div>
+</div>
+<!-- Agreement Checkbox Skeleton -->
+<div class="flex items-start gap-md pt-md">
+<div class="skeleton h-6 w-6 rounded-lg flex-shrink-0"></div>
+<div class="space-y-xs w-full">
+<div class="skeleton h-4 w-full rounded-sm"></div>
+<div class="skeleton h-4 w-2/3 rounded-sm"></div>
+</div>
+</div>
+</div>
+<!-- Floating Action Button (CTA) Placeholder -->
+<div class="mt-xxl">
+<div class="skeleton h-14 w-full rounded-full shadow-lg bg-primary-fixed"></div>
+</div>
+</main>
+<!-- Bottom Navigation Shell (Suppressed for focused loading, but shown as per schema requirement) -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface-container-lowest border-t border-outline-variant shadow-lg flex justify-around items-center h-16 w-full px-2">
+<!-- Registration Tab (Active) -->
+<div class="flex flex-col items-center justify-center text-primary bg-primary-fixed rounded-xl px-4 py-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">assignment_ind</span>
+<span class="font-label-md text-label-md">Registration</span>
+</div>
+<!-- Earnings Tab -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Earnings</span>
+</div>
+<!-- Profile Tab -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="font-label-md text-label-md">Profile</span>
+</div>
+<!-- Support Tab -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">support_agent</span>
+<span class="font-label-md text-label-md">Support</span>
+</div>
+</nav>
+<!-- Subtle Background Ambient Effect -->
+<div class="fixed inset-0 pointer-events-none z-[-1] opacity-30">
+<div class="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] bg-primary-fixed rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[-10%] left-[-10%] w-[50%] h-[50%] bg-secondary-fixed rounded-full blur-[120px]"></div>
+</div>
+<script>
+        // Micro-interaction: Mimic data loading transition after delay
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Skeleton loader active. Simulating background data fetch...');
+            
+            // Randomly pulsate the primary CTA skeleton for "focus"
+            const cta = document.querySelector('.mt-xxl .skeleton');
+            if (cta) {
+                setInterval(() => {
+                    cta.style.opacity = cta.style.opacity === '0.7' ? '1' : '0.7';
+                }, 1000);
+            }
+        });
+    </script>
+</body></html>

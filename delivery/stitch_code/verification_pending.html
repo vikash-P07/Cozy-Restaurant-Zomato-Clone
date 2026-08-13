@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Verification Pending | Delivery Partner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-surface": "#271717",
+                "on-primary": "#ffffff",
+                "on-tertiary-fixed-variant": "#00504c",
+                "tertiary-fixed-dim": "#71d7cf",
+                "border": "#E5E5E5",
+                "on-background": "#271717",
+                "surface-container-low": "#fff0ef",
+                "outline": "#8f6f6e",
+                "on-primary-fixed-variant": "#92001c",
+                "secondary": "#984800",
+                "on-primary-container": "#fffbff",
+                "on-error": "#ffffff",
+                "inverse-surface": "#3e2c2b",
+                "primary": "#b7122a",
+                "text-secondary": "#6E6E6E",
+                "surface": "#F8F8F8",
+                "on-secondary": "#ffffff",
+                "text-primary": "#1C1C1C",
+                "on-primary-fixed": "#410007",
+                "on-error-container": "#93000a",
+                "primary-fixed-dim": "#ffb3b1",
+                "secondary-container": "#fd811a",
+                "surface-container-high": "#ffe1e0",
+                "surface-variant": "#f9dcda",
+                "tertiary-container": "#00837c",
+                "surface-container-highest": "#f9dcda",
+                "surface-tint": "#bb162c",
+                "secondary-fixed-dim": "#ffb689",
+                "error-container": "#ffdad6",
+                "on-surface-variant": "#5b403f",
+                "on-tertiary": "#ffffff",
+                "on-secondary-fixed-variant": "#733500",
+                "on-tertiary-fixed": "#00201e",
+                "on-secondary-fixed": "#311300",
+                "error": "#D32F2F",
+                "surface-container": "#ffe9e8",
+                "on-tertiary-container": "#f3fffd",
+                "tertiary": "#006762",
+                "text-muted": "#9E9E9E",
+                "tertiary-fixed": "#8ef4eb",
+                "primary-container": "#db313f",
+                "primary-dark": "#C81E2A",
+                "inverse-on-surface": "#ffedeb",
+                "surface-bright": "#fff8f7",
+                "background": "#fff8f7",
+                "surface-dim": "#f0d3d2",
+                "secondary-fixed": "#ffdbc8",
+                "on-secondary-container": "#5f2b00",
+                "primary-fixed": "#ffdad8",
+                "outline-variant": "#e4bebc",
+                "success": "#2E7D32",
+                "inverse-primary": "#ffb3b1",
+                "warning": "#F5A623",
+                "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "lg": "16px",
+                "xxl": "32px",
+                "md": "12px",
+                "xl": "24px",
+                "xs": "4px",
+                "sm": "8px",
+                "screen-edge": "16px",
+                "gutter": "12px",
+                "base": "4px"
+            },
+            "fontFamily": {
+                "title-sm": ["Inter"],
+                "label-md": ["Inter"],
+                "headline-md": ["Inter"],
+                "headline-lg": ["Inter"],
+                "caption": ["Inter"],
+                "body-md": ["Inter"]
+            },
+            "fontSize": {
+                "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bento-glow {
+            background: radial-gradient(circle at center, rgba(183, 18, 42, 0.05) 0%, transparent 70%);
+        }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface-container-lowest border-b border-outline-variant flex items-center px-screen-edge h-14 w-full">
+<button class="mr-4 text-primary active:scale-95 duration-100 ease-in-out">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Delivery Partner</h1>
+</header>
+<main class="flex-1 flex flex-col items-center justify-center px-screen-edge py-xxl mt-14 mb-16 max-w-lg mx-auto w-full">
+<!-- Illustration Container -->
+<div class="relative w-full aspect-square max-w-[320px] mb-xl flex items-center justify-center">
+<div class="absolute inset-0 bento-glow rounded-full"></div>
+<div class="relative z-10 floating">
+<img class="w-full h-auto drop-shadow-2xl" data-alt="A premium 3D isometric illustration of a professional delivery agent sitting patiently on a sleek red futuristic scooter, looking at a floating translucent digital verification shield. The background is a clean white minimalist space with soft ambient shadows. The lighting is bright and modern, utilizing a color palette of vibrant primary red, soft grays, and crisp whites to convey trust and technological efficiency." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAk4ImWE6a629fqVZHpJqIEOjMAxwcmI9O7xO7RIVYbfxFCM7J7UscvubbrrQE38SZB1YVLXnn_XLFYhRCu4K2Yr1lv52gizw0OSpNo0L03UZNXuDo4UCXqS7JpLhqJPJnrPwsh5-sYYDpg2gjC3dORSVE_80aH54IeLcYrzxaPBRJSLdDda0l02P6kXHFy6C0h6_Ixn9_VUQpe2OzHUcmUKsgGCxRXfnSLjmmwCr6lVo9r_z7liky"/>
+</div>
+<!-- Animated Status Badge -->
+<div class="absolute bottom-4 right-4 bg-white shadow-xl rounded-xl p-3 flex items-center gap-sm border border-outline-variant animate-pulse">
+<div class="w-3 h-3 rounded-full bg-warning"></div>
+<span class="font-label-md text-label-md text-on-surface-variant">Reviewing Documents</span>
+</div>
+</div>
+<!-- Content Section -->
+<div class="text-center space-y-md">
+<h2 class="font-headline-lg text-headline-lg text-on-surface leading-tight">
+                Application Submitted Successfully
+            </h2>
+<p class="font-body-md text-body-md text-on-surface-variant px-lg">
+                Your profile is under admin verification. We are currently reviewing your documents to ensure everything meets our delivery standards.
+            </p>
+</div>
+<!-- Info Card -->
+<div class="w-full mt-xxl bg-surface-container rounded-xl p-lg border border-outline-variant relative overflow-hidden">
+<div class="flex items-start gap-md">
+<div class="bg-primary/10 p-2 rounded-lg text-primary">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<div>
+<h3 class="font-title-sm text-title-sm text-on-surface">Estimated approval time</h3>
+<p class="font-label-md text-label-md text-primary font-bold mt-xs">24-48 hours</p>
+</div>
+</div>
+<div class="shimmer absolute inset-0 opacity-20 pointer-events-none"></div>
+</div>
+<!-- Helper Bento Cards -->
+<div class="grid grid-cols-2 gap-md w-full mt-md">
+<div class="bg-surface-container-low p-md rounded-xl border border-outline-variant flex flex-col gap-xs">
+<span class="material-symbols-outlined text-tertiary">verified_user</span>
+<span class="font-label-md text-label-md text-on-surface">Secure Check</span>
+</div>
+<div class="bg-surface-container-low p-md rounded-xl border border-outline-variant flex flex-col gap-xs">
+<span class="material-symbols-outlined text-secondary">support_agent</span>
+<span class="font-label-md text-label-md text-on-surface">24/7 Support</span>
+</div>
+</div>
+<!-- Action Button -->
+<div class="w-full mt-xxl">
+<button class="w-full h-12 bg-surface-variant text-on-surface-variant font-label-md text-label-md rounded-full hover:bg-surface-container-high transition-all active:scale-95 flex items-center justify-center gap-sm border border-outline-variant">
+<span class="material-symbols-outlined">logout</span>
+                Logout
+            </button>
+<p class="text-center font-caption text-caption text-text-muted mt-md">
+                You will be notified once your account is active.
+            </p>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface-container-lowest border-t border-outline-variant shadow-lg flex justify-around items-center h-16 w-full px-2">
+<!-- Registration - ACTIVE -->
+<div class="flex flex-col items-center justify-center text-primary bg-primary-fixed rounded-xl px-4 py-1 active:scale-90 duration-150">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">assignment_ind</span>
+<span class="font-label-md text-label-md">Registration</span>
+</div>
+<!-- Earnings - INACTIVE -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-50 grayscale">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Earnings</span>
+</div>
+<!-- Profile - INACTIVE -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-50 grayscale">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="font-label-md text-label-md">Profile</span>
+</div>
+<!-- Support - INACTIVE -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-50 grayscale">
+<span class="material-symbols-outlined">support_agent</span>
+<span class="font-label-md text-label-md">Support</span>
+</div>
+</nav>
+<script>
+        // Micro-interaction for the logout button
+        document.querySelector('button.bg-surface-variant').addEventListener('click', function() {
+            this.style.opacity = '0.5';
+            this.innerText = 'Logging out...';
+            setTimeout(() => {
+                window.location.reload();
+            }, 800);
+        });
+    </script>
+</body></html>
